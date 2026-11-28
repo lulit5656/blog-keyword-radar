@@ -1,0 +1,728 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+블로그 키워드 레이더 - 수집/빌드 스크립트
+=========================================
+
+네이버 블로그 검색(section.blog.naver.com)의 공개 검색 결과를 실제로 조회해서
+docs/data/radar.json 과 docs/data/history.json 을 만든다.
+
+- 지표는 '실제로 측정된 값'만 기록한다. 측정하지 못한 값은 null 로 두고 화면에서 '-' 로 표시한다.
+- 요청 사이에 간격(기본 0.4초)을 두고, 응답이 없으면 1.5~3초 쉬었다 다시 시도한다(최대 4회).
+- 네이버가 결과 건수를 1,000건에서 자르기 때문에 1,000 이면 capped=true 로 남긴다.
+
+사용 예)
+    python3 scripts/fetch_radar.py                 # 전체 수집(설정 + 오늘 노션 소재)
+    python3 scripts/fetch_radar.py --limit 5       # 키워드 5개만(점검용)
+    python3 scripts/fetch_radar.py --fields 연예   # 분야 제한
+    python3 scripts/fetch_radar.py --no-notch      # 노션 소재 합치지 않기
+"""
+
+import argparse
+import datetime as dt
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.parse
+from collections import Counter
+
+try:
+    from zoneinfo import ZoneInfo
+    KST = ZoneInfo("Asia/Seoul")
+except Exception:  # pragma: no cover
+    KST = dt.timezone(dt.timedelta(hours=9))
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))          # blog-keyword-radar/
+WORKSPACE = os.path.dirname(ROOT)                                            # /workspace
+CONFIG_PATH = os.path.join(ROOT, "config", "keywords.json")
+DOCS_DATA = os.path.join(ROOT, "docs", "data")
+RADAR_PATH = os.path.join(DOCS_DATA, "radar.json")
+HISTORY_PATH = os.path.join(DOCS_DATA, "history.json")
+DOWNLOADS = os.path.join(WORKSPACE, "downloads")
+
+ENDPOINT = "https://section.blog.naver.com/ajax/SearchList.naver"
+REFERER = "https://section.blog.naver.com/Search/Post.naver"
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+
+WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
+
+# ---------------------------------------------------------------- 유틸
+
+
+def now_kst():
+    return dt.datetime.now(KST)
+
+
+CHROMIUM_LIB_HINTS = [
+    os.path.join(WORKSPACE, ".local", "chromium-libs"),
+    os.path.join(WORKSPACE, ".local", "lib", "chromium-libs"),
+]
+
+
+def ensure_browser_libs():
+    """리눅스에서 Chromium 공유 라이브러리를 워크스페이스 안에서 찾을 수 있게 한다."""
+    paths = []
+    for root in CHROMIUM_LIB_HINTS:
+        for sub in ("usr/lib/x86_64-linux-gnu", "lib/x86_64-linux-gnu"):
+            p = os.path.join(root, sub)
+            if os.path.isdir(p):
+                paths.append(p)
+    if not paths:
+        return
+    cur = os.environ.get("LD_LIBRARY_PATH", "")
+    os.environ["LD_LIBRARY_PATH"] = ":".join(paths + ([cur] if cur else []))
+
+
+def date_label(d):
+    return f"{d.month}월 {d.day}일 ({WEEKDAYS[d.weekday()]})"
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+# ---------------------------------------------------------------- HTTP
+
+
+class BrowserFetcher:
+    """검색 페이지를 한 번 열어 두고, 그 안에서 fetch() 로 JSON 을 받아 온다.
+
+    네이버는 XHR 이 아닌 요청을 CSRF 로 거절하기 때문에(curl 직접 호출은 간헐적으로 응답이 끊김)
+    실제 브라우저의 same-origin fetch 를 그대로 쓴다.
+    """
+
+    JS = """
+    async (url) => {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 12000);
+      try {
+        const r = await fetch(url, {
+          credentials: 'include',
+          signal: ctl.signal,
+          headers: {'accept': 'application/json, text/plain, */*'}
+        });
+        return await r.text();
+      } catch (e) {
+        return '';
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    """
+
+    def __init__(self):
+        ensure_browser_libs()
+        from playwright.sync_api import sync_playwright
+
+        self._pw = sync_playwright().start()
+        self.browser = self._pw.chromium.launch(args=["--no-sandbox"])
+        self.ctx = self.browser.new_context(locale="ko-KR", user_agent=UA)
+        self.page = self.ctx.new_page()
+        self.page.set_default_timeout(15000)
+        self.warm()
+
+    def warm(self):
+        try:
+            self.page.goto(f"{REFERER}?keyword=%EA%B2%80%EC%83%89", wait_until="domcontentloaded", timeout=25000)
+            self.page.wait_for_timeout(1200)
+        except Exception:
+            pass
+
+    def get(self, url):
+        for attempt in range(2):
+            try:
+                return self.page.evaluate(self.JS, url)
+            except Exception:
+                if attempt == 0:
+                    self.warm()
+        return ""
+
+    def close(self):
+        for fn in (self.browser.close, self._pw.stop):
+            try:
+                fn()
+            except Exception:
+                pass
+
+
+FETCHER = {"browser": None, "mode": "curl"}
+
+
+def _curl(url, referer):
+    """curl 로 GET. 네이버가 간헐적으로 응답을 끊기 때문에 호출부에서 재시도한다."""
+    cmd = [
+        "curl", "-sS", "--compressed", "-m", "2.5",
+        "-A", UA,
+        "-H", f"Referer: {referer}",
+        "-H", "Accept-Language: ko-KR,ko;q=0.9,en-US;q=0.8",
+        url,
+    ]
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
+        return out.stdout or ""
+    except Exception:
+        return ""
+
+
+def _urllib(url, referer):
+    """curl 이 없는 환경용 대체 경로."""
+    import urllib.request
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Referer": referer,
+        "Accept-Language": "ko-KR,ko;q=0.9",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return r.read().decode("utf-8", "replace")
+    except Exception:
+        return ""
+
+
+def http_get(url, referer):
+    if FETCHER["browser"] is not None:
+        return FETCHER["browser"].get(url)
+    body = _curl(url, referer)
+    if not body.strip():
+        body = _urllib(url, referer)
+    return body
+
+
+def search(keyword, per=30, page=1, order="sim", start_date="", end_date="", retries=8):
+    """네이버 블로그 검색 결과 1페이지를 dict 로 돌려준다. 실패하면 None."""
+    params = [
+        ("countPerPage", per),
+        ("currentPage", page),
+        ("endDate", end_date),
+        ("keyword", keyword),
+        ("orderBy", order),
+        ("startDate", start_date),
+        ("type", "post"),
+    ]
+    query = urllib.parse.urlencode(params, quote_via=urllib.parse.quote_plus)
+    url = f"{ENDPOINT}?{query}"
+    referer = f"{REFERER}?keyword={urllib.parse.quote(keyword)}"
+
+    wait = 0.6
+    for attempt in range(retries):
+        body = http_get(url, referer)
+        start = body.find("{")
+        if start >= 0:
+            try:
+                data = json.loads(body[start:])
+            except json.JSONDecodeError:
+                data = None
+            if data:
+                result = data.get("result")
+                if isinstance(result, dict) and "code" not in result:
+                    return result
+                if isinstance(result, dict) and result.get("code") == "csrf" and FETCHER["browser"]:
+                    FETCHER["browser"].warm()   # 세션이 끊겼으면 다시 열고 재시도
+                    time.sleep(0.5)
+                    continue
+        time.sleep(wait)
+        wait = min(wait + 0.4, 1.8)
+    return None
+
+
+def warmup():
+    """첫 요청이 자주 비어서 돌아온다. 검색 페이지를 한 번 열어 두면 이후가 안정적이다."""
+    if FETCHER["browser"] is not None:
+        FETCHER["browser"].warm()
+        return
+    http_get(f"{REFERER}?keyword=%EA%B2%80%EC%83%89", REFERER)
+    time.sleep(0.3)
+
+
+# ---------------------------------------------------------------- 텍스트
+
+TAG_SUFFIXES = [
+    "으로써", "으로서", "이라고", "라고는", "이라는", "라는", "이라", "라고",
+    "에서도", "에서", "에게", "한테", "부터", "까지", "보다", "처럼", "만큼",
+    "이며", "이고", "인데", "이라면", "한다", "했다", "한다는", "된다", "됐다",
+    "하는", "한", "된", "될", "돼", "위해", "대해", "통해", "관련", "으로",
+    "은", "는", "이", "가", "을", "를", "의", "에", "와", "과", "도", "로",
+    "만", "요", "며", "고", "나", "랑", "께", "엔", "께서", "에서의",
+]
+
+# 제목에 늘 붙는 일반어 — '초점 태그'로는 의미가 없어 뺀다.
+TAG_STOP = {
+    "총정리", "정리", "모음", "리스트", "정보", "방법", "이유", "뜻", "의미",
+    "프로필", "나이", "키", "본명", "학력", "가족", "재산", "근황", "사건",
+    "순위", "비교", "확인", "공개", "발표", "최초", "단독", "속보", "오늘",
+    "내일", "어제", "이번", "지금", "현재", "최신", "업데이트", "완벽", "진짜",
+    "제대로", "다시", "관련", "대해", "대한", "위한", "하는", "있는", "없는",
+    "이런", "그런", "저런", "어떤", "무슨", "몇", "얼마", "여기", "저기",
+    "그리고", "하지만", "그래서", "때문", "경우", "정도", "이상", "이하",
+    "없이", "있이", "같이", "보다", "만큼", "처럼", "만에", "개월", "년째",
+    "짓", "직후", "이후", "이전", "당시", "속내", "소식", "사진", "영상", "모습",
+    "반응", "화제", "관심", "충격", "논란", "고백", "공개", "선언", "폭로",
+    "차이", "수준", "이유가", "이유는", "이유와", "전말", "상황", "내막",
+    "어떻게", "무엇", "누가", "언제", "어디", "왜", "과연", "결국", "사실",
+    "드디어", "벌써", "아직", "이미", "모두", "전체", "하나", "두", "세", "네",
+    "사람", "숫자", "가지", "줄이", "정말", "너무", "완전", "역시", "최고",
+    "the", "and", "for", "with", "a", "an", "of", "to", "in", "is",
+}
+
+# 동사·형용사 활용형(짧은 토큰)은 초점 태그에서 뺐다
+VERB_LIKE = re.compile(r"^[가-힣]{1,2}(은|는|던|을|며|고|지|게|다|요|나|면|죠)$")
+
+_HTML_TAG = re.compile(r"<[^>]+>")
+_TOKEN = re.compile(r"[가-힣]+|[A-Za-z]{2,}|\d+")
+
+
+def clean_text(s):
+    return html.unescape(_HTML_TAG.sub("", s or "")).strip()
+
+
+def strip_suffix(token):
+    for suf in TAG_SUFFIXES:
+        if len(token) > len(suf) + 1 and token.endswith(suf):
+            return token[: -len(suf)]
+    return token
+
+
+def title_tokens(title):
+    out = []
+    for raw in _TOKEN.findall(clean_text(title)):
+        tok = raw if raw.isdigit() or re.match(r"[A-Za-z]", raw) else strip_suffix(raw)
+        if len(tok) < 2:
+            continue
+        if tok.lower() in TAG_STOP or tok in TAG_STOP:
+            continue
+        if tok.isdigit():
+            continue
+        if VERB_LIKE.match(tok):
+            continue
+        out.append(tok)
+    return out
+
+
+def extract_tags(titles, keyword, limit=6, sample=15):
+    """상위 글 제목에서 자주 같이 쓰인 명사·명사구를 뽑는다.
+
+    반환: [{"tag": str, "count": int}] — count 는 표본(sample)개 제목 안에서 나온 횟수.
+    """
+    kw_tokens = set(title_tokens(keyword)) | {t.lower() for t in title_tokens(keyword)}
+    uni = Counter()
+    bi = Counter()
+    for title in titles[:sample]:
+        toks = [t for t in title_tokens(title) if t not in kw_tokens]
+        for t in toks:
+            uni[t] += 1
+        for a, b in zip(toks, toks[1:]):
+            if len(a) + len(b) <= 14:
+                bi[f"{a} {b}"] += 1
+
+    scored = []
+    for phrase, c in bi.items():
+        if c >= 2:
+            scored.append((phrase, c, c * 1.35 + 0.4))
+    for word, c in uni.items():
+        if c >= 2:
+            scored.append((word, c, c * 1.0))
+    # 긴 제목어(한 단어 안에 키워드가 들어간 경우)는 제외
+    scored.sort(key=lambda x: (-x[2], -x[1], len(x[0])))
+
+    picked, used = [], set()
+    for phrase, c, _ in scored:
+        parts = set(phrase.split())
+        if parts & used:
+            continue
+        if len(picked) >= limit:
+            break
+        used |= parts
+        picked.append({"tag": phrase, "count": c})
+    return picked
+
+
+# ---------------------------------------------------------------- 노션 소재
+
+
+FIELD_HEAD = re.compile(r"^#+\s*(?:[^\w가-힣]{0,6})?\s*(연예|건강|경제|리빙)")
+FIELD_MARK = re.compile(r"[\[\(]\s*(연예|건강|경제|리빙)[\s·\]\)]")
+KEYWORD_LINE = re.compile(r"핵심 키워드\s*:\s*(.+)$")
+
+
+def notion_sources(today):
+    """downloads/notion_*.md 중 오늘(없으면 가장 최근) 파일에서 소재 키워드를 뽑는다."""
+    if not os.path.isdir(DOWNLOADS):
+        return []
+    files = []
+    for name in os.listdir(DOWNLOADS):
+        m = re.match(r"notion_(\d{4}-\d{2}-\d{2})_(\d{4})\.md$", name)
+        if not m:
+            continue
+        files.append((m.group(1), m.group(2), os.path.join(DOWNLOADS, name)))
+    if not files:
+        return []
+
+    today_s = today.isoformat()
+    same_day = [f for f in files if f[0] == today_s]
+    picked = same_day or sorted(files)[-1:]
+    picked = sorted(picked, key=lambda x: x[1])[-1:]  # 가장 늦은 회차 1개
+
+    out = []
+    for day, hhmm, path in picked:
+        try:
+            text = open(path, encoding="utf-8").read()
+        except OSError:
+            continue
+        field = None
+        seen = set()
+        for line in text.splitlines():
+            stripped = line.strip()
+            head = FIELD_HEAD.match(stripped)
+            if head:
+                field = head.group(1)
+            mark = FIELD_MARK.search(stripped)
+            if mark:
+                field = mark.group(1)
+            km = KEYWORD_LINE.search(line)
+            if km and field:
+                for kw in re.findall(r"`([^`]+)`", km.group(1)):
+                    kw = kw.strip()
+                    if not kw or kw in seen:
+                        continue
+                    seen.add(kw)
+                    out.append({
+                        "keyword": kw,
+                        "field": field,
+                        "kind": "notion",
+                        "source": f"노션 {day} {hhmm[:2]}:{hhmm[2:]}",
+                    })
+    return out
+
+
+# ---------------------------------------------------------------- 수집
+
+
+def my_rank_in(items, blogs, start_rank):
+    hits = {}
+    for i, item in enumerate(items):
+        bid = (item.get("domainIdOrBlogId") or "").lower()
+        if bid in blogs and bid not in hits:
+            hits[bid] = {
+                "rank": start_rank + i,
+                "title": clean_text(item.get("title")),
+                "url": item.get("postUrl"),
+            }
+    return hits
+
+
+def post_summary(item, rank=None):
+    add = item.get("addDate")
+    date = ""
+    if isinstance(add, (int, float)) and add > 0:
+        date = dt.datetime.fromtimestamp(add / 1000, KST).strftime("%Y-%m-%d")
+    thumbs = item.get("thumbnails") or []
+    return {
+        "rank": rank,
+        "title": clean_text(item.get("title")),
+        "url": item.get("postUrl"),
+        "blog": item.get("domainIdOrBlogId"),
+        "blog_name": item.get("blogName"),
+        "date": date,
+        "thumb": thumbs[0].get("url") if thumbs else None,
+    }
+
+
+def is_capped(total):
+    return isinstance(total, int) and total >= 1000
+
+
+def collect(keyword, meta, blogs, today, yesterday, rank_depth, delay):
+    today_s, yest_s = today.isoformat(), yesterday.isoformat()
+    blogs_l = {b.lower() for b in blogs}
+
+    item = {
+        "keyword": keyword,
+        "field": meta["field"],
+        "kind": meta.get("kind", "config"),
+        "source": meta.get("source", "config"),
+        "status": "ok",
+        "total": None,
+        "total_capped": False,
+        "today": None,
+        "yesterday": None,
+        "my": {},
+        "my_best": None,
+        "checked_depth": 0,
+        "tags": [],
+        "posts": [],
+        "today_posts": [],
+    }
+
+    sim = search(keyword, per=30, page=1, order="sim")
+    if sim is None:
+        item["status"] = "fail"
+        item["note"] = "네이버 블로그 검색 응답 없음(재시도 8회 실패)"
+        print(f"    ! 검색 실패: {keyword}")
+        return item
+
+    total = sim.get("totalCount")
+    item["total"] = total
+    item["total_capped"] = is_capped(total)
+    sim_items = sim.get("searchList") or []
+    item["posts"] = [post_summary(it, r) for r, it in enumerate(sim_items[:5], start=1)]
+    item["tags"] = extract_tags([it.get("title") for it in sim_items], keyword)
+
+    my = my_rank_in(sim_items, blogs_l, 1)
+    depth = len(sim_items)
+    if not my and (total or 0) > 30 and rank_depth >= 60:
+        time.sleep(delay)
+        sim2 = search(keyword, per=30, page=2, order="sim")
+        if sim2:
+            more = sim2.get("searchList") or []
+            my.update(my_rank_in(more, blogs_l, 31))
+            depth += len(more)
+    item["my"] = my
+    item["checked_depth"] = depth
+    if my:
+        best = min(my.items(), key=lambda kv: kv[1]["rank"])
+        item["my_best"] = {
+            "blog": best[0],
+            "rank": best[1]["rank"],
+            "title": best[1]["title"],
+            "url": best[1]["url"],
+        }
+
+    time.sleep(delay)
+    tod = search(keyword, per=7, page=1, order="date", start_date=today_s, end_date=today_s)
+    if tod is not None:
+        item["today"] = tod.get("totalCount")
+        item["today_posts"] = [
+            post_summary(it) for it in (tod.get("searchList") or [])[:6]
+        ]
+        if is_capped(item["today"]):
+            item["today_capped"] = True
+    else:
+        item["status"] = "partial"
+        item["note"] = "오늘 새 글 수 측정 실패"
+
+    time.sleep(delay)
+    yes = search(keyword, per=7, page=1, order="date", start_date=yest_s, end_date=yest_s)
+    if yes is not None:
+        item["yesterday"] = yes.get("totalCount")
+        if is_capped(item["yesterday"]):
+            item["yesterday_capped"] = True
+    else:
+        item["status"] = "partial" if item["status"] == "ok" else item["status"]
+        item["note"] = (item.get("note") or "") + " 어제 새 글 수 측정 실패"
+
+    if item["status"] == "ok" and (item["today"] is None and item["yesterday"] is None):
+        item["status"] = "partial"
+    return item
+
+
+# ---------------------------------------------------------------- 히스토리
+
+
+def load_history():
+    if os.path.exists(HISTORY_PATH):
+        try:
+            return json.load(open(HISTORY_PATH, encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            pass
+    return {"updated_at": None, "dates": {}}
+
+
+def update_history(history, items, today, yesterday, measured_at):
+    dates = history.setdefault("dates", {})
+    today_s, yest_s = today.isoformat(), yesterday.isoformat()
+
+    slot = dates.setdefault(today_s, {"measured_at": measured_at, "keywords": {}})
+    slot["measured_at"] = measured_at
+    for it in items:
+        if it["today"] is None and it["total"] is None:
+            continue
+        slot["keywords"][it["keyword"]] = {
+            "new": it["today"],
+            "new_capped": bool(it.get("today_capped")),
+            "total": it["total"],
+            "total_capped": it["total_capped"],
+            "field": it["field"],
+            "my": {k: v["rank"] for k, v in it["my"].items()},
+        }
+
+    # 어제 새 글 수는 오늘 측정으로도 정확히 알 수 있어 1회 채워 둔다(과거 스냅샷이 없을 때만).
+    prev = dates.setdefault(yest_s, {"measured_at": measured_at, "keywords": {}, "note": "오늘 실행에서 역산한 어제 새 글 수"})
+    prev.setdefault("keywords", {})
+    for it in items:
+        if it["yesterday"] is None:
+            continue
+        cur = prev["keywords"].get(it["keyword"])
+        if cur and cur.get("new") is not None and not cur.get("backfilled_from_today"):
+            continue
+        prev["keywords"][it["keyword"]] = {
+            "new": it["yesterday"],
+            "new_capped": bool(it.get("yesterday_capped")),
+            "total": (cur or {}).get("total"),
+            "total_capped": (cur or {}).get("total_capped", False),
+            "field": it["field"],
+            "my": (cur or {}).get("my", {}),
+            "backfilled_from_today": True,
+        }
+    history["updated_at"] = measured_at
+    return history
+
+
+# ---------------------------------------------------------------- main
+
+
+def build_keyword_plan(config, fields, include_notion, today, max_notion_per_field=2):
+    plan = []
+    seen = set()
+    notion = notion_sources(today) if include_notion else []
+
+    per_field_notion = Counter()
+    for item in notion:
+        if item["field"] not in fields:
+            continue
+        if per_field_notion[item["field"]] >= max_notion_per_field:
+            continue
+        if item["keyword"] in seen:
+            continue
+        per_field_notion[item["field"]] += 1
+        seen.add(item["keyword"])
+        plan.append(item)
+
+    for field in fields:
+        conf = config["keywords"].get(field) or {}
+        for kind in ("core", "watch"):
+            for kw in conf.get(kind, []):
+                if kw in seen:
+                    continue
+                seen.add(kw)
+                plan.append({"keyword": kw, "field": field, "kind": kind, "source": "config"})
+    return plan
+
+
+def main():
+    ap = argparse.ArgumentParser(description="네이버 블로그 검색 기반 키워드 레이더 수집")
+    ap.add_argument("--limit", type=int, default=0, help="키워드 수 제한(점검용)")
+    ap.add_argument("--fields", default="", help="분야 제한(쉼표): 연예,건강,경제,리빙")
+    ap.add_argument("--no-notch", action="store_true", help="노션 소재 키워드 합치지 않기")
+    ap.add_argument("--delay", type=float, default=0.4, help="요청 간격(초)")
+    ap.add_argument("--rank-depth", type=int, default=30, choices=[30, 60], help="내 글 순위 확인 범위(30=1페이지, 60=2페이지까지)")
+    ap.add_argument("--backend", default="auto", choices=["auto", "browser", "curl"], help="수집 경로")
+    ap.add_argument("--merge", action="store_true", help="같은 날 기존 radar.json 과 합치기(분야별로 나춰 돌릴 때)")
+    ap.add_argument("--quiet", action="store_true")
+    args = ap.parse_args()
+
+    if args.backend in ("auto", "browser"):
+        try:
+            FETCHER["browser"] = BrowserFetcher()
+            FETCHER["mode"] = "browser"
+        except Exception as exc:  # 브라우저가 없으면 curl 로 떨어진다
+            if args.backend == "browser":
+                raise
+            log(f"[radar] 브라우저 준비 실패({type(exc).__name__}) → curl 모드로 계속")
+            FETCHER["browser"] = None
+            FETCHER["mode"] = "curl"
+
+    config = json.load(open(CONFIG_PATH, encoding="utf-8"))
+    fields = config["fields"]
+    if args.fields:
+        wanted = [f.strip() for f in args.fields.split(",") if f.strip()]
+        fields = [f for f in fields if f in wanted] or fields
+
+    now = now_kst()
+    today = now.date()
+    yesterday = today - dt.timedelta(days=1)
+    measured_at = now.strftime("%Y-%m-%dT%H:%M:%S%z")
+
+    plan = build_keyword_plan(config, fields, not args.no_notch, today)
+    if args.limit:
+        plan = plan[: args.limit]
+
+    blogs = [b["id"] for b in config["blogs"]]
+    warmup()
+    log(f"[radar] {date_label(today)} · 키워드 {len(plan)}개 · 요청 간격 {args.delay}s · 순위확인 {args.rank_depth}위")
+
+    t0 = time.time()
+    items = []
+    fails_in_row = 0
+    for i, meta in enumerate(plan, start=1):
+        log(f"  ({i}/{len(plan)}) {meta['field']} · {meta['keyword']}")
+        item = collect(meta["keyword"], meta, blogs, today, yesterday, args.rank_depth, args.delay)
+        items.append(item)
+        fails_in_row = fails_in_row + 1 if item["status"] == "fail" else 0
+        if fails_in_row >= 3:
+            log("  … 연속 실패 — 20초 쉬었다 계속")
+            time.sleep(20)
+            fails_in_row = 0
+        time.sleep(args.delay)
+
+    # 같은 날 여러 번 나춰 돌릴 때는 기존 결과와 합친다
+    if args.merge and os.path.exists(RADAR_PATH):
+        try:
+            prev = json.load(open(RADAR_PATH, encoding="utf-8"))
+            if prev.get("date") == today.isoformat():
+                merged = {it["keyword"]: it for it in prev.get("keywords", [])}
+                for it in items:
+                    old = merged.get(it["keyword"])
+                    if old and old.get("status") == "ok" and it["status"] != "ok":
+                        continue          # 이번에 실패한 키워드는 이전 성공값을 지킨다
+                    merged[it["keyword"]] = it
+                order = [m["keyword"] for m in plan if m["keyword"] in merged]
+                rest = [k for k in merged if k not in order]
+                items = [merged[k] for k in order] + [merged[k] for k in rest]
+                log(f"[radar] 기존 {len(prev.get('keywords', []))}개와 합쳐 {len(items)}개")
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    ok = sum(1 for it in items if it["status"] == "ok")
+    partial = sum(1 for it in items if it["status"] == "partial")
+    failed = sum(1 for it in items if it["status"] == "fail")
+    duration = round(time.time() - t0, 1)
+    radar = {
+        "generated_at": measured_at,
+        "generated_at_label": now.strftime("%Y-%m-%d %H:%M"),
+        "date": today.isoformat(),
+        "date_label": date_label(today),
+        "yesterday": yesterday.isoformat(),
+        "yesterday_label": date_label(yesterday),
+        "source": {
+            "engine": "네이버 블로그 검색",
+            "endpoint": ENDPOINT,
+            "fetcher": FETCHER["mode"],
+            "note": "section.blog.naver.com 검색 결과를 실제 조회. 결과 건수가 1,000에서 잘리면 '1,000+'로 표시.",
+        },
+        "stats": {
+            "keywords": len(items),
+            "ok": ok,
+            "partial": partial,
+            "failed": failed,
+            "duration_s": duration,
+            "rank_depth": args.rank_depth,
+        },
+        "blogs": config["blogs"],
+        "keywords": items,
+    }
+
+    os.makedirs(DOCS_DATA, exist_ok=True)
+    with open(RADAR_PATH, "w", encoding="utf-8") as f:
+        json.dump(radar, f, ensure_ascii=False, indent=1)
+
+    history = load_history()
+    history = update_history(history, items, today, yesterday, measured_at)
+    with open(HISTORY_PATH, "w", encoding="utf-8") as f:
+        json.dump(history, f, ensure_ascii=False, indent=1)
+
+    log(f"[radar] 완료 — 정상 {ok} · 부분 {partial} · 실패 {failed} · {duration}s")
+    log(f"[radar] 저장: {RADAR_PATH}")
+    log(f"[radar] 저장: {HISTORY_PATH}")
+
+    if FETCHER["browser"] is not None:
+        FETCHER["browser"].close()
+    return 0 if failed == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

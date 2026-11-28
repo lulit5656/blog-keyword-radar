@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>📡 키워드 레이더 · 네이버 블로그</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-logo" aria-hidden="true">📡</span>
+    <div class="brand-text">
+      <h1>키워드 레이더</h1>
+      <p class="brand-sub" id="dateLabel">데이터 불러오는 중…</p>
+    </div>
+  </div>
+
+  <div class="topbar-tools">
+    <div class="seg" role="tablist" aria-label="보기 선택">
+      <button class="seg-btn is-on" role="tab" aria-selected="true" data-tab="today">오늘</button>
+      <button class="seg-btn" role="tab" aria-selected="false" data-tab="week">주간 추이</button>
+    </div>
+
+    <div class="filter-row" id="fieldFilter" role="group" aria-label="분야 필터">
+      <button class="pill is-on" data-field="전체">전체</button>
+    </div>
+
+    <button class="icon-btn" id="themeToggle" title="라이트/다크 전환" aria-label="라이트/다크 전환">🌙</button>
+  </div>
+</header>
+
+<div class="statusline" id="statusLine" hidden></div>
+
+<main id="viewToday" class="view">
+  <div class="grid-3">
+
+    <!-- 왼쪽: 내 글, 검색에 잡히나 -->
+    <section class="card col col-mine">
+      <div class="card-head">
+        <div>
+          <span class="dot dot-green"></span>
+          <h2>내 글, 검색에 잡히나</h2>
+        </div>
+        <span class="head-note" id="mineSummary"></span>
+      </div>
+
+      <div class="blog-filter" id="blogFilter" role="group" aria-label="블로그 선택"></div>
+
+      <ul class="mine-list" id="mineList"></ul>
+
+      <form class="add-keyword" id="addKeywordForm">
+        <label for="addKeywordInput">추적 키워드 추가</label>
+        <div class="add-row">
+          <input id="addKeywordInput" type="text" placeholder="예: 겨울 가습기 관리" autocomplete="off" />
+          <button type="submit" class="btn btn-accent">추가</button>
+        </div>
+        <p class="hint">내 브라우저에 저장됩니다. 순위는 다음 수집 때 채워집니다.</p>
+      </form>
+    </section>
+
+    <!-- 가운데: 오늘 뭘 쓸까 -->
+    <section class="col col-write">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="dot dot-green"></span>
+            <h2>오늘 뭘 쓸까</h2>
+          </div>
+          <span class="head-note" id="writeSummary"></span>
+        </div>
+        <p class="card-sub">키워드를 누르면 초점 태그와 챗GPT 프롬프트가 열립니다.</p>
+        <ol class="keyword-list" id="keywordList"></ol>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <span class="dot dot-amber"></span>
+            <h2>새 글 TOP</h2>
+          </div>
+          <div class="seg seg-sm" id="chartToggle">
+            <button class="seg-btn is-on" data-series="today">오늘</button>
+            <button class="seg-btn" data-series="yesterday">어제</button>
+          </div>
+        </div>
+        <p class="card-sub" id="chartSub">오늘 올라온 글 수 기준 상위 10개</p>
+        <div class="bars" id="newChart"></div>
+      </div>
+    </section>
+
+    <!-- 오른쪽: 지금 뭐가 뜨나 -->
+    <section class="card col col-rising">
+      <div class="card-head">
+        <div>
+          <span class="dot dot-green"></span>
+          <h2>지금 뭐가 뜨나</h2>
+        </div>
+        <span class="head-note">오늘 − 어제</span>
+      </div>
+      <div class="rising-list" id="risingList"></div>
+    </section>
+  </div>
+</main>
+
+<main id="viewWeek" class="view" hidden>
+  <div class="summary-grid" id="weekSummary"></div>
+
+  <section class="card week-card">
+    <div class="card-head">
+      <div>
+        <span class="dot dot-green"></span>
+        <h2>전체 키워드 7일 추이</h2>
+      </div>
+      <input class="search-input" id="weekSearch" type="search" placeholder="키워드 검색" />
+    </div>
+    <p class="card-sub">숫자는 그날 올라온 새 글 수(네이버 블로그 검색 기준)입니다. 수집 전 날짜는 <b>-</b>.</p>
+    <div class="table-scroll">
+      <table class="week-table" id="weekTable">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- 챗GPT 프롬프트 모달 -->
+<div class="modal" id="promptModal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">📝 챗GPT 맞춤 프롬프트</h3>
+      <button class="icon-btn" data-close="1" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-keyword" id="modalKeyword"></p>
+
+      <div class="modal-block">
+        <span class="modal-label">쓸 블로그</span>
+        <div class="chip-row" id="modalBlogs"></div>
+      </div>
+
+      <div class="modal-block">
+        <span class="modal-label">초점 태그 <small>누르면 프롬프트에 들어갑니다</small></span>
+        <div class="chip-row" id="modalTags"></div>
+      </div>
+
+      <div class="modal-block">
+        <span class="modal-label">복사해서 챗GPT에 붙여넣기</span>
+        <textarea class="prompt-box" id="promptBox" rows="14" spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn" data-close="1">닫기</button>
+      <button class="btn btn-accent" id="copyPrompt">프롬프트 복사</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
