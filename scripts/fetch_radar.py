@@ -11,11 +11,22 @@ docs/data/radar.json 과 docs/data/history.json 을 만든다.
 - 요청 사이에 간격(기본 0.4초)을 두고, 응답이 없으면 1.5~3초 쉬었다 다시 시도한다(최대 4회).
 - 네이버가 결과 건수를 1,000건에서 자르기 때문에 1,000 이면 capped=true 로 남긴다.
 
+상위 글 분석(v2)
+- 키워드마다 네이버 블로그 검색 상위 글 3편의 모바일 페이지를 실제로 열어서
+  · 그 글이 단 실제 태그(tagNames)
+  · 소제목·강조 문장
+  · 사진 수·표 수·인용 수·글자 수·FAQ/출처 유무
+  를 뽑는다. 값이 없으면 null/0 으로 두고 화면에서 '없음'으로 표시한다.
+- 같은 키워드의 네이버 클립검색(숏폼) 결과에서 제목·크리에이터·조회수·해시태그를 뽑는다.
+  응답이 차단되면 빈 배열로 두고 clip_status 에 이유를 남긴다.
+
 사용 예)
     python3 scripts/fetch_radar.py                 # 전체 수집(설정 + 오늘 노션 소재)
     python3 scripts/fetch_radar.py --limit 5       # 키워드 5개만(점검용)
     python3 scripts/fetch_radar.py --fields 연예   # 분야 제한
     python3 scripts/fetch_radar.py --no-notch      # 노션 소재 합치지 않기
+    python3 scripts/fetch_radar.py --no-posts      # 상위 글 상세 분석 빼기
+    python3 scripts/fetch_radar.py --no-clips      # 클립 수집 빼기
 """
 
 import argparse
@@ -48,6 +59,9 @@ ENDPOINT = "https://section.blog.naver.com/ajax/SearchList.naver"
 REFERER = "https://section.blog.naver.com/Search/Post.naver"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+MOBILE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
+             "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+CLIP_ENDPOINT = "https://search.naver.com/search.naver?ssc=tab.clip.all&where=clip&query={query}"
 
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
 
@@ -153,11 +167,11 @@ class BrowserFetcher:
 FETCHER = {"browser": None, "mode": "curl"}
 
 
-def _curl(url, referer):
+def _curl(url, referer, ua=None, timeout=2.5):
     """curl 로 GET. 네이버가 간헐적으로 응답을 끊기 때문에 호출부에서 재시도한다."""
     cmd = [
-        "curl", "-sS", "--compressed", "-m", "2.5",
-        "-A", UA,
+        "curl", "-sS", "--compressed", "-m", str(timeout),
+        "-A", ua or UA,
         "-H", f"Referer: {referer}",
         "-H", "Accept-Language: ko-KR,ko;q=0.9,en-US;q=0.8",
         url,
@@ -341,6 +355,307 @@ def extract_tags(titles, keyword, limit=6, sample=15):
     return picked
 
 
+# ---------------------------------------------------------------- 상위 글 상세
+
+# 해시태그·태그로 쓸 수 없는 쓰레기 값(색상코드, HTML 엔티티 조각, 순수 숫자 등)
+TAG_JUNK = re.compile(r"^(?:#?[0-9a-fA-F]{3,8}|\d{1,4}|x27|x3[0-9]|nbsp|amp|quot|apos|lt|gt|u[0-9a-f]{4})$")
+HANGUL = re.compile(r"[가-힣]")
+
+EMOJI_HEAD = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F"
+                       "\u25B6\u25A0\u25C6\u2022\u25CF\u2714\u2705\u274C\u2757\u2753]")
+NUM_HEAD = re.compile(r"^(\d{1,2}[\.\)]\s|[\u2460-\u2469]|\[[^\]]{1,12}\])")
+SENT_END = re.compile(r"(?:니다|습니다|입니다|해요|예요|이에요|네요|죠|까요|세요|했다|된다|"
+                      r"이다|있다|없다|보세요|주세요|하세요)[\.\?\!\u2026]*$")
+
+_OG_DESC = re.compile(r'<meta property="og:description" content="([^"]*)"', re.S)
+_OG_TITLE = re.compile(r'<meta property="og:title" content="([^"]*)"', re.S)
+_TAG_NAMES = re.compile(r'\\"tagNames\\":\\"(.*?)\\"')
+_PARA = re.compile(r'<p class="se-text-paragraph[^"]*"[^>]*>([\s\S]*?)</p>')
+_QUOTE = re.compile(r'<blockquote class="se-quotation-container">([\s\S]*?)</blockquote>')
+
+
+def _plain(fragment):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+
+def clean_tag(tag):
+    """태그 하나를 정리. 쓸 수 없는 값이면 None."""
+    t = html.unescape(str(tag or "")).strip().lstrip("#").strip()
+    t = re.sub(r"\s+", "", t)
+    if not t or len(t) > 20:
+        return None
+    if TAG_JUNK.match(t):
+        return None
+    if not HANGUL.search(t) and not re.fullmatch(r"[A-Za-z0-9]{2,20}", t):
+        return None
+    return t
+
+
+def extract_sections(body, limit=8):
+    """본문에서 소제목·강조 문장을 뽑는다(emoji 머리, 번호 머리, 대괄호 라벨, 통째로 굵은 줄, 인용구)."""
+    body_nt = re.sub(r"<table[\s\S]*?</table>", "", body)
+    out, seen = [], set()
+
+    def add(text):
+        text = re.sub(r"\s+", " ", text).strip()
+        if not text or len(text) > 45 or not HANGUL.search(text):
+            return
+        if text in seen:
+            return
+        seen.add(text)
+        out.append(text)
+
+    # 인용구(blockquote)는 작성자가 강조한 핵심 문장이다.
+    for block in _QUOTE.findall(body_nt)[:4]:
+        text = " ".join(_plain(p) for p in _PARA.findall(block))
+        text = re.sub(r"\s+", " ", text).strip()
+        if 4 <= len(text) <= 60:
+            add(text)
+
+    for p in _PARA.findall(body_nt):
+        if len(out) >= limit:
+            break
+        t = _plain(p)
+        if not t or len(t) > 45:
+            continue
+        if SENT_END.search(t) or t.endswith((".", "?", "!", "\u2026", "\u00b7")):
+            continue
+        if EMOJI_HEAD.match(t) and len(t) <= 42:
+            add(t)
+            continue
+        if NUM_HEAD.match(t) and len(t) <= 42:
+            add(t)
+            continue
+        bold = "".join(_plain(b) for b in re.findall(r"<(?:b|strong)[^>]*>([\s\S]*?)</(?:b|strong)>", p))
+        if bold and re.sub(r"\s+", "", bold) == re.sub(r"\s+", "", t) and len(t) <= 28:
+            add(t)
+    return out[:limit]
+
+
+def fetch_post_detail(url, delay=0.25, retries=2):
+    """모바일 블로그 페이지에서 실제 태그·소제목·구성(사진/표/인용/글자수)을 뽑는다."""
+    if not url or "/" not in url:
+        return None
+    m = re.match(r"https?://(?:m\.)?blog\.naver\.com/([^/?]+)/(\d+)", url)
+    if not m:
+        return None
+    page_url = f"https://m.blog.naver.com/{m.group(1)}/{m.group(2)}"
+
+    body = ""
+    for attempt in range(retries):
+        body = _curl(page_url, "https://m.blog.naver.com/", ua=MOBILE_UA, timeout=8)
+        redirect = re.search(r"top\.location\.replace\('([^']+)'\)", body or "")
+        if redirect:
+            nxt = redirect.group(1).replace("\\/", "/")
+            body = _curl(html.unescape(nxt), page_url, ua=MOBILE_UA, timeout=8)
+        if body and ("se-main-container" in body or "postViewArea" in body):
+            break
+        time.sleep(delay + 0.4)
+    if not body:
+        return None
+    if "서비스 이용이 제한" in body or "자동 검색을 방지" in body:
+        return {"status": "blocked"}
+    if "se-main-container" not in body and "postViewArea" not in body and "tagNames" not in body:
+        time.sleep(delay)
+        return {"status": "fail"}
+
+    tags = []
+    m = _TAG_NAMES.search(body)
+    if m:
+        try:
+            raw = json.loads('"' + m.group(1) + '"')
+        except (json.JSONDecodeError, ValueError):
+            raw = ""
+        for t in raw.split(","):
+            ct = clean_tag(t)
+            if ct and ct not in tags:
+                tags.append(ct)
+
+    start = body.find("se-main-container")
+    end = body.find("wrap_tag")
+    if start < 0:
+        start = body.find("postViewArea")
+    if end < start or end < 0:
+        end = len(body)
+    content = body[start:end] if start >= 0 else body
+
+    text_all = _plain(re.sub(r"<(script|style)[\s\S]*?</\1>", " ", content))
+    desc = ""
+    md = _OG_DESC.search(body)
+    if md:
+        desc = _plain(md.group(1))
+    if len(desc) > 160:
+        desc = desc[:158].rstrip() + "\u2026"
+
+    detail = {
+        "status": "ok",
+        "tags": tags[:20],
+        "sections": extract_sections(content),
+        "desc": desc,
+        "photos": content.count('class="se-module se-module-image"'),
+        "tables": len(re.findall(r'class="se-component se-table', content)),
+        "quotes": len(re.findall(r'class="se-component se-quotation', content)),
+        "chars": len(re.sub(r"\s+", "", text_all)),
+        "faq": bool(re.search(r"(Q\s*&\s*A|Q&A|자주\s*묻는\s*질문|FAQ|Q\.\s)", text_all)),
+        "source": bool(re.search(r"(출처|참고\s*자료|참고자료)", text_all)),
+    }
+    time.sleep(delay)
+    return detail
+
+
+# ---------------------------------------------------------------- 클립(숏폼)
+
+_CLIP_CARD = 'data-template-id="clipItem"'
+_CLIP_TITLE = re.compile(r'data-heatmap-target="\.title">([\s\S]*?)<span class="lYW4oX0lGF4sOu6U">')
+_CLIP_NAME = re.compile(r'data-nlog-area="cli_clp\.s\.channel"[\s\S]*?'
+                        r'sds-comps-text-type-caption[^>]*>([^<]*)</span>')
+_CLIP_AGE = re.compile(r"(\d+)\s*(초|분|시간|일|주|개월)\s*전")
+_CLIP_VIEWS = re.compile(r"조회\s*([\d,\.]+\s*[만천억]?)")
+_CLIP_HREF = re.compile(r'href="(https://m\.naver\.com/shorts/\?[^"]+)"')
+_CLIP_MEDIA = re.compile(r'data-media-id="([^"]+)"')
+_HASHTAG = re.compile(r"#([0-9A-Za-z가-힣_]{1,20})")
+
+
+def parse_clip_page(page):
+    """클립검색 결과 HTML 에서 카드 단위로 제목·크리에이터·조회수·해시태그를 뽑는다."""
+    items = []
+    for card in page.split(_CLIP_CARD)[1:]:
+        m = _CLIP_TITLE.search(card)
+        if not m:
+            continue
+        title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip()
+        if not title:
+            continue
+        name = _CLIP_NAME.search(card)
+        age = _CLIP_AGE.search(card)
+        views = _CLIP_VIEWS.search(card)
+        href = _CLIP_HREF.search(card)
+        media = _CLIP_MEDIA.search(card)
+        tags = []
+        for raw in _HASHTAG.findall(title):
+            ct = clean_tag(raw)
+            if ct and ct.lower() not in {t.lower() for t in tags}:
+                tags.append(ct)
+        items.append({
+            "title": title,
+            "creator": html.unescape(name.group(1)).strip() if name else "",
+            "age": f"{age.group(1)}{age.group(2)} 전" if age else "",
+            "views": views.group(1).strip() if views else "",
+            "url": html.unescape(href.group(1)) if href else "",
+            "media_id": media.group(1) if media else "",
+            "tags": tags[:8],
+        })
+    return items
+
+
+def collect_clips(keyword, limit=6, delay=1.0):
+    """네이버 클립검색에서 이 키워드의 숏폼을 가져온다. 막히면 빈 결과 + 이유."""
+    url = CLIP_ENDPOINT.format(query=urllib.parse.quote(keyword))
+    page = ""
+    for attempt in range(2):
+        page = _curl(url, "https://search.naver.com/", timeout=12)
+        if page and (_CLIP_CARD in page or "서비스 이용이 제한" in page):
+            break
+        time.sleep(delay)
+    if not page:
+        return [], {"status": "fail", "note": "클립검색 응답 없음"}
+    if "서비스 이용이 제한" in page or "자동 검색을 방지" in page:
+        return [], {"status": "blocked", "note": "네이버 검색 자동화 차단(보안 절차 요구)"}
+    items = parse_clip_page(page)
+    if not items:
+        return [], {"status": "none", "note": "이 키워드의 클립 결과 없음"}
+    return items[:limit], {"status": "ok", "note": ""}
+
+
+# ---------------------------------------------------------------- 추천 태그·인사이트
+
+
+def build_recommended_tags(keyword, details, clips, title_tags, limit=10):
+    """상위 블로그·클립이 실제로 단 태그 + 제목에서 뽑은 초점 태그를 빈도로 조합."""
+    score, order, score_src = Counter(), [], {}
+
+    def bump(tag, weight, src):
+        ct = clean_tag(tag)
+        if not ct:
+            return
+        key = re.sub(r"\s+", "", ct).lower()
+        if key not in score:
+            order.append((key, ct))
+            score[key] = 0.0
+        score[key] += weight
+        score_src.setdefault(key, set()).add(src)
+
+    for d in details or []:
+        for tag in d.get("tags") or []:
+            bump(tag, 2.0, "blog")
+    for c in clips or []:
+        for tag in c.get("tags") or []:
+            bump(tag, 1.0, "clip")
+    for t in (title_tags or []):
+        bump(t.get("tag", ""), 0.8, "title")
+
+    kw_key = re.sub(r"\s+", "", keyword).lower()
+    picked = [{"tag": keyword, "weight": round(score.get(kw_key, 0.0), 1),
+               "src": sorted(score_src.get(kw_key, ["keyword"]))}]
+    ranked = sorted(order, key=lambda kv: (-score[kv[0]], len(kv[1]), kv[1]))
+    for key, disp in ranked:
+        if len(picked) >= limit:
+            break
+        if key == kw_key:
+            continue
+        picked.append({"tag": disp, "weight": round(score[key], 1),
+                       "src": sorted(score_src.get(key, []))})
+    return picked
+
+
+def build_insights(details, clips):
+    """상위 글·클립이 실제로 어떻게 썼는지 측정값만으로 요약한다."""
+    out = []
+    details = [d for d in (details or []) if d.get("status") == "ok"]
+    n = len(details)
+    if n:
+        with_table = sum(1 for d in details if (d.get("tables") or 0) > 0)
+        if with_table:
+            out.append(f"상위 {n}편 중 {with_table}편이 표로 한 번 더 정리했습니다.")
+        photos = [d.get("photos") or 0 for d in details]
+        if max(photos) > 0:
+            if min(photos) == 0:
+                out.append(f"사진은 {max(photos)}장까지 넣었고, 사진 없는 글도 있습니다.")
+            else:
+                out.append(f"사진은 글마다 {min(photos)}~{max(photos)}장 넣었습니다.")
+        heads = [d for d in details if d.get("sections")]
+        if heads:
+            avg = sum(len(d["sections"]) for d in heads) / len(heads)
+            out.append(f"{len(heads)}편이 소제목 평균 {avg:.0f}개로 목차를 만들었습니다.")
+        else:
+            out.append("소제목 없이 문단으로만 이어가는 구성입니다.")
+        faq = sum(1 for d in details if d.get("faq"))
+        if faq:
+            out.append(f"{faq}편이 FAQ·Q&A 형태로 마무리했습니다.")
+        src = sum(1 for d in details if d.get("source"))
+        if src:
+            out.append(f"{src}편이 본문에 출처·참고자료를 남겼습니다.")
+
+        # 소제목에 두 편 이상 같이 나온 말 = 상위 글이 공통으로 잡은 포인트
+        df = Counter()
+        for d in details:
+            seen = set()
+            for s in d.get("sections") or []:
+                for tok in title_tokens(s):
+                    if tok not in seen:
+                        seen.add(tok)
+                        df[tok] += 1
+        common = [(t, c) for t, c in df.most_common(6) if c >= 2]
+        if common:
+            words = ", ".join(f"{t}({c}편)" for t, c in common[:3])
+            out.append(f"소제목에서 겹친 말: {words}")
+
+    if clips:
+        tagged = sum(1 for c in clips if c.get("tags"))
+        out.append(f"클립 {len(clips)}개를 찾았고 그중 {tagged}개가 제목에 해시태그를 달았습니다.")
+    return out
+
+
 # ---------------------------------------------------------------- 노션 소재
 
 
@@ -436,9 +751,12 @@ def is_capped(total):
     return isinstance(total, int) and total >= 1000
 
 
-def collect(keyword, meta, blogs, today, yesterday, rank_depth, delay):
+def collect(keyword, meta, blogs, today, yesterday, rank_depth, delay, analysis=None):
     today_s, yest_s = today.isoformat(), yesterday.isoformat()
     blogs_l = {b.lower() for b in blogs}
+    analysis = analysis or {}
+    n_posts = analysis.get("posts", 0)
+    n_clips = analysis.get("clips", 0)
 
     item = {
         "keyword": keyword,
@@ -456,6 +774,11 @@ def collect(keyword, meta, blogs, today, yesterday, rank_depth, delay):
         "tags": [],
         "posts": [],
         "today_posts": [],
+        "post_details": [],
+        "clips": [],
+        "clip_status": {"status": "skip", "note": ""},
+        "recommended_tags": [],
+        "content_insights": [],
     }
 
     sim = search(keyword, per=30, page=1, order="sim")
@@ -517,6 +840,41 @@ def collect(keyword, meta, blogs, today, yesterday, rank_depth, delay):
 
     if item["status"] == "ok" and (item["today"] is None and item["yesterday"] is None):
         item["status"] = "partial"
+
+    # ---- 상위 글 상세: 태그·소제목·사진/표/인용 구성
+    if n_posts and sim_items:
+        todays_urls = {p.get("url") for p in item["today_posts"] if p.get("url")}
+        cand = []
+        for it in sim_items[:5]:
+            summ = post_summary(it, len(cand) + 1)
+            summ["is_today"] = summ.get("url") in todays_urls
+            cand.append((0 if summ["is_today"] else 1, summ))
+        cand.sort(key=lambda x: x[0])
+        picked = [c[1] for c in cand[:n_posts]]
+        for p in picked:
+            detail = fetch_post_detail(p.get("url") or "", delay=max(delay, 0.2))
+            if not detail:
+                item["post_details"].append({"rank": p.get("rank"), "url": p.get("url"),
+                                             "title": p.get("title"), "blog": p.get("blog"),
+                                             "status": "fail"})
+                continue
+            detail.update({"rank": p.get("rank"), "url": p.get("url"),
+                           "title": p.get("title"), "blog": p.get("blog"),
+                           "blog_name": p.get("blog_name"), "date": p.get("date")})
+            item["post_details"].append(detail)
+
+    # ---- 네이버 클립(숏폼)
+    if n_clips:
+        clips, cstat = collect_clips(keyword, limit=min(n_clips, 8), delay=max(delay, 0.6))
+        item["clips"] = clips
+        item["clip_status"] = cstat
+        time.sleep(max(delay, 0.6))
+
+    # ---- 추천 태그·인사이트
+    item["recommended_tags"] = build_recommended_tags(
+        keyword, item["post_details"], item["clips"], item.get("tags")
+    )
+    item["content_insights"] = build_insights(item["post_details"], item["clips"])
     return item
 
 
@@ -612,8 +970,16 @@ def main():
     ap.add_argument("--rank-depth", type=int, default=30, choices=[30, 60], help="내 글 순위 확인 범위(30=1페이지, 60=2페이지까지)")
     ap.add_argument("--backend", default="auto", choices=["auto", "browser", "curl"], help="수집 경로")
     ap.add_argument("--merge", action="store_true", help="같은 날 기존 radar.json 과 합치기(분야별로 나춰 돌릴 때)")
+    ap.add_argument("--posts", type=int, default=3, help="키워드당 상위 글 상세 수집 편수(0=안 함)")
+    ap.add_argument("--no-posts", action="store_true", help="상위 글 상세 수집 빼기")
+    ap.add_argument("--clips", type=int, default=6, help="키워드당 클립 수(0=안 함)")
+    ap.add_argument("--no-clips", action="store_true", help="클립 수집 빼기")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
+
+    n_posts = 0 if args.no_posts else max(0, args.posts)
+    n_clips = 0 if args.no_clips else max(0, args.clips)
+    analysis = {"posts": n_posts, "clips": n_clips}
 
     if args.backend in ("auto", "browser"):
         try:
@@ -650,7 +1016,7 @@ def main():
     fails_in_row = 0
     for i, meta in enumerate(plan, start=1):
         log(f"  ({i}/{len(plan)}) {meta['field']} · {meta['keyword']}")
-        item = collect(meta["keyword"], meta, blogs, today, yesterday, args.rank_depth, args.delay)
+        item = collect(meta["keyword"], meta, blogs, today, yesterday, args.rank_depth, args.delay, analysis)
         items.append(item)
         fails_in_row = fails_in_row + 1 if item["status"] == "fail" else 0
         if fails_in_row >= 3:
@@ -678,8 +1044,13 @@ def main():
             pass
 
     ok = sum(1 for it in items if it["status"] == "ok")
+    present_fields = [f for f in config["fields"] if any(it["field"] == f for it in items)] or fields
     partial = sum(1 for it in items if it["status"] == "partial")
     failed = sum(1 for it in items if it["status"] == "fail")
+    detail_ok = sum(1 for it in items for d in it.get("post_details", []) if d.get("status") == "ok")
+    detail_n = sum(len(it.get("post_details", [])) for it in items)
+    clip_ok = sum(1 for it in items if it.get("clip_status", {}).get("status") == "ok")
+    clip_n = sum(len(it.get("clips", [])) for it in items)
     duration = round(time.time() - t0, 1)
     radar = {
         "generated_at": measured_at,
@@ -694,6 +1065,15 @@ def main():
             "fetcher": FETCHER["mode"],
             "note": "section.blog.naver.com 검색 결과를 실제 조회. 결과 건수가 1,000에서 잘리면 '1,000+'로 표시.",
         },
+        "analysis": {
+            "posts_per_keyword": n_posts,
+            "clips_per_keyword": n_clips,
+            "post_detail_ok": detail_ok,
+            "post_detail_total": detail_n,
+            "clip_keywords_ok": clip_ok,
+            "clips": clip_n,
+            "note": "상위 글의 태그·소제목은 m.blog.naver.com 실제 페이지, 클립은 네이버 클립검색 결과에서 수집.",
+        },
         "stats": {
             "keywords": len(items),
             "ok": ok,
@@ -703,6 +1083,7 @@ def main():
             "rank_depth": args.rank_depth,
         },
         "blogs": config["blogs"],
+        "fields": present_fields,
         "keywords": items,
     }
 

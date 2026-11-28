@@ -389,9 +389,16 @@ function renderKeywordList() {
 function detailHtml(kw) {
   const tags = (kw.tags || []).slice(0, 6);
   const posts = (kw.posts || []).slice(0, 5);
+  const recTags = (kw.recommended_tags || []).slice(0, 10);
+  const insights = kw.content_insights || [];
   const tagChips = tags.length
     ? tags.map((t) => `<span class="chip">${esc(t.tag)}<span class="count">${t.count}</span></span>`).join('')
     : '<span class="tag-src">상위 글 제목에서 반복되는 말이 적습니다.</span>';
+  const recChips = recTags.length
+    ? recTags
+        .map((t) => `<span class="chip chip-tag">#${esc(t.tag)}</span>`)
+        .join('')
+    : '<span class="tag-src">추천 태그는 다음 수집에서 채워집니다.</span>';
 
   const postItems = posts.length
     ? posts
@@ -411,6 +418,11 @@ function detailHtml(kw) {
 
   return `
     <div class="kw-detail">
+      <div class="detail-label">🏷️ 추천 태그 <small class="lbl-note">상위 글·클립이 실제로 단 태그</small></div>
+      <div class="chip-row">${recChips}</div>
+
+      ${insights.length ? `<ul class="insight-mini">${insights.slice(0, 3).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+
       <div class="detail-label">상위 글에서 많이 쓰인 초점</div>
       <div class="chip-row">${tagChips}</div>
 
@@ -418,8 +430,8 @@ function detailHtml(kw) {
       <ul class="top-posts">${postItems}</ul>
 
       <div class="detail-actions">
+        <button class="btn btn-accent" data-open-prompt="${esc(kw.keyword)}">🔍 상위 글·클립 분석 · 프롬프트</button>
         <a class="btn" href="${naverSearchUrl(kw.keyword, true)}" target="_blank" rel="noopener">오늘 올라온 글 보기 ↗</a>
-        <button class="btn btn-accent" data-open-prompt="${esc(kw.keyword)}">📝 챗GPT 맞춤 프롬프트</button>
       </div>
       <p class="hint">${todayName} 기준 · 전체 ${fmtCount(kw.total, kw.total_capped)}건 · 오늘 새 글 ${fmtCount(kw.today, kw.today_capped)}건${kw.today_capped ? ' (1,000건에서 잘림)' : ''}</p>
       ${note}
@@ -713,11 +725,40 @@ function buildPrompt(kw, blog, tags) {
   const rules = (blog.rules || []).map((r) => `- ${r}`).join('\n');
   const extra = profile.extra.map((r) => `- ${r}`).join('\n');
 
+  const insights = (kw.content_insights || []).map((s) => `- ${s}`).join('\n');
+  const recTags = (kw.recommended_tags || [])
+    .slice(0, 10)
+    .map((t) => `#${t.tag}`)
+    .join(' ');
+  const shapes = (kw.post_details || [])
+    .filter((p) => p.status === 'ok')
+    .slice(0, 3)
+    .map((p) => {
+      const bits = [`사진 ${p.photos ?? 0}장`, `표 ${p.tables ?? 0}`, `소제목 ${(p.sections || []).length}`];
+      const head = (p.sections || []).slice(0, 4).join(' / ');
+      return `- ${p.rank}위: ${bits.join(' · ')}${head ? ` — ${head}` : ''}`;
+    })
+    .join('\n');
+  const clipLine = (kw.clips || [])
+    .slice(0, 3)
+    .map((c) => `- ${c.title}${c.tags && c.tags.length ? ` (#${c.tags.slice(0, 4).join(' #')})` : ''}`)
+    .join('\n');
+
   return `너는 네이버 블로그 '${blog.name}'(${blog.id})의 ${profile.role}야.
 아래 조건대로 ${state.radar.date_label} 기준 새 글을 써 줘. 설명 없이 결과만 출력해.
 
 [키워드] ${kw.keyword}
 [이 키워드 오늘 올라온 글] 네이버 블로그 검색 ${fmtCount(kw.today, kw.today_capped)}건
+
+[추천 태그 — 상위 블로그·클립이 실제로 단 태그]
+${recTags || '(없음)'}
+
+[상위 글들이 다룬 포인트]
+${insights || '(없음)'}
+
+[상위 글 구성]
+${shapes || '(없음)'}
+${clipLine ? `\n[뜨는 클립 제목 — 영상이 잡은 소재만 참고]\n${clipLine}\n` : ''}
 [상위 글에서 많이 쓰인 초점] ${tagLine}
 [상위 글 제목 참고 — 그대로 베끼지 말고 빠진 각도만 참고]
 ${refs || '(없음)'}
@@ -733,7 +774,7 @@ ${refs || '(없음)'}
 - 인용구 소제목 3개
 - 표 1개 (핵심 수치·조건 비교)
 - 마지막에 ❓ Q&A 3문항 + 댓글 유도 질문 1개
-- 해시태그 ⭐ 5개
+- 해시태그 ⭐ 5개 (위 추천 태그에서 고르되 키워드와 무관한 말은 버린다)
 
 [이 블로그 규칙]
 ${rules}
@@ -759,7 +800,8 @@ function openPrompt(kw) {
   const modal = $('#promptModal');
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
-  $('#promptBox').focus();
+  const body = $('.modal-body');
+  if (body) body.scrollTop = 0;
 }
 
 function closePrompt() {
@@ -772,6 +814,8 @@ function renderModal() {
   const { kw, blogId, tags } = state.modal;
   const blog = blogById(blogId) || defaultBlogFor(kw);
   $('#modalKeyword').textContent = `${kw.keyword} · ${kw.field}`;
+
+  renderModalAnalysis(kw);
 
   $('#modalBlogs').innerHTML = (state.radar.blogs || [])
     .map(
@@ -804,6 +848,123 @@ function renderModal() {
       renderModal();
     });
   });
+}
+
+/* ── 모달: 추천 태그 · 상위 글/클립 분석 ─────────────────── */
+function postCardHtml(p) {
+  const secs = (p.sections || []).slice(0, 5);
+  const tags = uniqTags((p.tags || []).slice(0, 8)).slice(0, 6);
+  const numbered = secs.some((s) => /^\d{1,2}[\.\)]\s/.test(s));
+  const stats = [
+    p.photos !== undefined ? `사진 ${p.photos}장` : null,
+    p.tables ? `표 ${p.tables}` : null,
+    p.quotes ? `인용 ${p.quotes}` : null,
+    secs.length ? `소제목 ${secs.length}` : null,
+    p.chars ? `${fmt(p.chars)}자` : null,
+  ].filter(Boolean);
+  return `
+    <article class="post-card">
+      <div class="post-top">
+        <span class="post-rank">${p.rank ?? '-'}</span>
+        <a class="post-title" href="${p.url}" target="_blank" rel="noopener">${esc(p.title || '(제목 없음)')}</a>
+      </div>
+      <div class="post-meta">
+        ${p.blog ? `<span class="post-blog">${esc(p.blog_name || p.blog)}</span>` : ''}
+        ${stats.map((s) => `<span>${esc(s)}</span>`).join('')}
+        ${p.faq ? '<span class="tag-flag">FAQ</span>' : ''}
+        ${p.source ? '<span class="tag-flag">출처</span>' : ''}
+      </div>
+      ${p.desc ? `<p class="post-desc">${esc(p.desc)}</p>` : ''}
+      ${secs.length ? `<ol class="post-sections${numbered ? ' no-num' : ''}">${secs.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+      ${tags.length ? `<div class="chip-row chip-row-sm">${tags.map((t) => `<span class="chip chip-tag">#${esc(t)}</span>`).join('')}</div>` : ''}
+    </article>`;
+}
+
+function uniqTags(list) {
+  const seen = new Set();
+  const out = [];
+  for (const t of list) {
+    const key = String(t).replace(/\s+/g, '').toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(t);
+  }
+  return out;
+}
+
+function clipCardHtml(c) {
+  const meta = [c.creator, c.views ? `조회 ${c.views}` : '', c.age].filter(Boolean).join(' · ');
+  const tags = uniqTags((c.tags || []).slice(0, 8)).slice(0, 5);
+  const inner = `
+      <span class="clip-play" aria-hidden="true">▶</span>
+      <span class="clip-body">
+        <span class="clip-title">${esc(c.title)}</span>
+        <span class="clip-meta">${esc(meta)}</span>
+        ${tags.length ? `<span class="chip-row chip-row-sm">${tags.map((t) => `<span class="chip chip-tag">#${esc(t)}</span>`).join('')}</span>` : ''}
+      </span>`;
+  return c.url
+    ? `<a class="clip-card" href="${esc(c.url)}" target="_blank" rel="noopener">${inner}</a>`
+    : `<div class="clip-card is-static" title="네이버 클립검색에서 이 클립의 링크를 주지 않았습니다">${inner}</div>`;
+}
+
+function renderModalAnalysis(kw) {
+  const posts = (kw.post_details || []).filter((p) => p.status === 'ok');
+  const clips = kw.clips || [];
+  const recTags = (kw.recommended_tags || []).slice(0, 10);
+
+  $('#modalRecTags').innerHTML = recTags.length
+    ? recTags.map((t) => `<span class="chip chip-tag">#${esc(t.tag)}</span>`).join('')
+    : '<span class="tag-src">추천 태그는 다음 수집에서 채워집니다.</span>';
+  $('#tagHint').textContent = recTags.length
+    ? '상위 블로그·클립이 실제로 단 태그를 빈도순으로 묶었습니다. 키워드와 상관없는 말은 빼고 쓰세요.'
+    : '';
+
+  const status = kw.clip_status || {};
+  $('#modalAnaNote').textContent = `${posts.length ? `블로그 ${posts.length}편` : '블로그 분석 없음'} · ${clips.length ? `클립 ${clips.length}개` : '클립 없음'}`;
+
+  const blogHtml = posts.length
+    ? posts.map(postCardHtml).join('')
+    : '<p class="empty-sm">이 키워드의 상위 글 분석이 아직 없습니다. 다음 수집 때 채워집니다.</p>';
+  const clipEmpty =
+    status.status === 'blocked'
+      ? '클립검색이 자동 수집 차단으로 비어 있습니다.'
+      : status.status === 'skip'
+        ? '이번 수집에서 클립은 건너뛰었습니다.'
+        : '이 키워드의 클립 결과가 없습니다.';
+  const clipHtml = clips.length
+    ? clips.map(clipCardHtml).join('')
+    : `<p class="empty-sm">${clipEmpty}</p>`;
+  $('#modalBlogPosts').innerHTML = `<div class="ana-sub">상위 블로그 ${posts.length}편</div>${blogHtml}`;
+  $('#modalClips').innerHTML = `<div class="ana-sub">뜨는 클립 ${clips.length}개</div>${clipHtml}`;
+
+  const insights = kw.content_insights || [];
+  $('#modalInsights').innerHTML = insights.length
+    ? insights.map((s) => `<li>${esc(s)}</li>`).join('')
+    : '<li class="tag-src">요약할 만큼 수집된 값이 없습니다.</li>';
+}
+
+async function copyTags() {
+  if (!state.modal) return;
+  const tags = (state.modal.kw.recommended_tags || []).slice(0, 10).map((t) => `#${t.tag}`);
+  if (!tags.length) {
+    toast('복사할 추천 태그가 없습니다.');
+    return;
+  }
+  await copyText(tags.join(' '));
+  toast(`태그 ${tags.length}개를 복사했습니다.`);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
 }
 
 async function copyPrompt() {
@@ -890,6 +1051,7 @@ function wire() {
     if (e.target.dataset.close) closePrompt();
   });
   $('#copyPrompt').addEventListener('click', copyPrompt);
+  $('#copyTags').addEventListener('click', copyTags);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('#promptModal').hidden) closePrompt();
   });

@@ -126,17 +126,40 @@
   </section>
 </main>
 
-<!-- 챗GPT 프롬프트 모달 -->
+<!-- 키워드 분석 · 챗GPT 프롬프트 모달 -->
 <div class="modal" id="promptModal" hidden>
   <div class="modal-backdrop" data-close="1"></div>
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-head">
-      <h3 id="modalTitle">📝 챗GPT 맞춤 프롬프트</h3>
+      <h3 id="modalTitle">📝 키워드 분석 · 챗GPT 프롬프트</h3>
       <button class="icon-btn" data-close="1" aria-label="닫기">✕</button>
     </div>
 
     <div class="modal-body">
       <p class="modal-keyword" id="modalKeyword"></p>
+
+      <section class="ana-block">
+        <div class="ana-head">
+          <span class="modal-label">🏷️ 이 키워드 추천 태그</span>
+          <button class="btn btn-sm" id="copyTags">태그 전체 복사</button>
+        </div>
+        <div class="chip-row" id="modalRecTags"></div>
+        <p class="hint" id="tagHint"></p>
+      </section>
+
+      <section class="ana-block">
+        <div class="ana-head">
+          <span class="modal-label">🔍 뜨는 블로그·클립이 쓴 내용</span>
+          <span class="head-note" id="modalAnaNote"></span>
+        </div>
+        <div class="ana-posts" id="modalBlogPosts"></div>
+        <div class="ana-clips" id="modalClips"></div>
+      </section>
+
+      <section class="ana-block">
+        <span class="modal-label">🧭 상위 글이 공통으로 쓴 포인트</span>
+        <ul class="insight-list" id="modalInsights"></ul>
+      </section>
 
       <div class="modal-block">
         <span class="modal-label">쓸 블로그</span>
