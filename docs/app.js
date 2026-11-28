@@ -24,6 +24,7 @@ const state = {
   weekQuery: '',
   modal: null,
   honeyOnly: false,
+  shortentsOnly: false,
   nateTab: 'interest',
   nateCat: 'all',
   shortentsCat: '전체',
@@ -424,6 +425,49 @@ function renderHoneyStrip(all) {
       .join('');
 }
 
+/* ── 출처·분야 배지 ─────────────────────────────────────── */
+function shortentsTag(kw) {
+  const s = kw.shortents || {};
+  const cat = kw.origin_category || s.category || '';
+  const tip = [
+    '네이버 숏텐츠' + (s.rank ? ` ${s.rank}위` : ''),
+    cat ? `원래 분야 ${cat}` : '',
+    s.channel ? `원문 ${s.channel}` : '',
+    s.period_label ? `${s.period_label} 집계` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  return `<span class="tag-src tag-shortents" title="${esc(tip)}">📱 숏텐츠${cat ? ` · ${esc(cat)}` : ''}</span>`;
+}
+
+function sourceTags(kw) {
+  const out = [];
+  if (kw.shortents) out.push(shortentsTag(kw));
+  if (kw.kind === 'notion') out.push(`<span class="tag-src">${esc(kw.source || '노션 소재')}</span>`);
+  else if (!kw.shortents) out.push('<span class="tag-src">추적 키워드</span>');
+  return out.join('');
+}
+
+function shortentsBox(kw) {
+  const s = kw.shortents;
+  if (!s) return '';
+  const meta = [
+    s.category ? `분야 ${s.category}` : '',
+    s.channel ? `원문 ${s.channel}` : '',
+    s.period_label ? `${s.period_label} 집계` : '',
+    s.rank ? `숏텐츠 ${s.rank}위` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  return `
+      <div class="kw-shortents">
+        <div class="detail-label">📱 네이버 숏텐츠 토픽${s.is_new ? ' <span class="tag-new">NEW</span>' : ''}</div>
+        ${s.title ? `<a class="shortents-title" href="${s.url || '#'}" target="_blank" rel="noopener">${esc(s.title)}</a>` : ''}
+        ${s.summary ? `<p class="shortents-summary">${esc(s.summary)}</p>` : ''}
+        <p class="hint">${esc(meta)}</p>
+      </div>`;
+}
+
 /* ── 가운데: 오늘 뭘 쓸까 ─────────────────────────────────── */
 function renderKeywordList() {
   const list = $('#keywordList');
@@ -431,14 +475,18 @@ function renderKeywordList() {
   renderHoneyStrip(all);
 
   const honeyAll = honeyKeywords(all);
-  const sorted = sortByToday(state.honeyOnly ? honeyAll : all);
-  const kws = state.honeyOnly ? sortHoney(sorted) : sorted;
-  $('#writeSummary').textContent = `${all.length}개${honeyAll.length ? ` · 🍯 ${honeyAll.length}` : ''}`;
+  const shortAll = all.filter((k) => k.shortents);
+  const base = state.honeyOnly ? honeyAll : state.shortentsOnly ? shortAll : all;
+  const kws = state.honeyOnly ? sortHoney([...base]) : sortByToday(base);
+  $('#writeSummary').textContent =
+    `${all.length}개${shortAll.length ? ` · 📱 ${shortAll.length}` : ''}${honeyAll.length ? ` · 🍯 ${honeyAll.length}` : ''}`;
 
   if (!kws.length) {
     list.innerHTML = state.honeyOnly
       ? '<li class="empty">지금은 빈집·꿀키워드가 없습니다. 전체로 돌아가 보세요.</li>'
-      : '<li class="empty">해당 분야 키워드가 없습니다.</li>';
+      : state.shortentsOnly
+        ? '<li class="empty">오늘 수집된 숏텐츠 토픽이 없습니다. 전체로 돌아가 보세요.</li>'
+        : '<li class="empty">해당 분야 키워드가 없습니다.</li>';
     return;
   }
 
@@ -477,7 +525,7 @@ function renderKeywordList() {
               <span class="tag-field">${esc(kw.field)}</span>
               ${honey ? `<span class="tag-honey" title="전체 ${fmt(kw.total)}건 · 오늘 ${fmt(kw.today)}건">🍯 ${honey} · 전체 ${fmt(kw.total)}</span>` : ''}
               ${isNew ? '<span class="tag-new">NEW</span>' : ''}
-              <span class="tag-src">${kw.kind === 'notion' ? esc(kw.source || '노션 소재') : '추적 키워드'}</span>
+              ${sourceTags(kw)}
             </span>
           </span>
           <span class="kw-stats">
@@ -550,6 +598,7 @@ function detailHtml(kw) {
 
   return `
     <div class="kw-detail">
+      ${shortentsBox(kw)}
       <div class="detail-label">🏷️ 추천 태그 <small class="lbl-note">상위 글·클립이 실제로 단 태그</small></div>
       <div class="chip-row">${recChips}</div>
 
@@ -644,7 +693,7 @@ function renderRising() {
           <span class="rise-name">${esc(kw.keyword)}</span>
           ${deltaTxt}
         </div>
-        <div class="rise-chips">${chips || `<span class="chip is-off">${esc(kw.field)}</span>`}</div>
+        <div class="rise-chips">${kw.shortents ? shortentsTag(kw) : ''}${chips || `<span class="chip is-off">${esc(kw.field)}</span>`}</div>
         <div class="rise-foot">
           <span class="rise-nums">오늘 ${fmtCount(kw.today, kw.today_capped)} · 어제 ${fmtCount(kw.yesterday, kw.yesterday_capped)}</span>
           ${sparkline(historySeries(kw.keyword))}
@@ -1501,10 +1550,11 @@ function wire() {
     });
   });
 
-  // 🍯 빈집만 보기
+  // 📱 숏텐츠만 / 🍯 빈집만 보기
   $$('#honeyToggle .seg-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.honeyOnly = btn.dataset.honey === 'only';
+      state.shortentsOnly = btn.dataset.honey === 'shortents';
       $$('#honeyToggle .seg-btn').forEach((b) => b.classList.toggle('is-on', b === btn));
       state.showAll = false;
       renderKeywordList();

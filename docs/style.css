@@ -326,6 +326,29 @@ html[data-theme="dark"] .btn-accent { color: #06231a; }
   border: 1px solid var(--border);
 }
 .tag-src { font-size: 10.5px; color: var(--muted); }
+.tag-shortents {
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid color-mix(in srgb, var(--amber) 34%, transparent);
+  white-space: nowrap;
+}
+.kw-shortents {
+  margin: 8px 0 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--amber-soft);
+  border: 1px solid color-mix(in srgb, var(--amber) 26%, transparent);
+}
+.kw-shortents .detail-label { margin: 0 0 4px; }
+.shortents-title { font-size: 12.5px; font-weight: 650; color: var(--text); text-decoration: none; display: block; }
+.shortents-title:hover { text-decoration: underline; }
+.shortents-summary { margin: 3px 0 0; font-size: 11.5px; color: var(--text-2); }
+.kw-shortents .hint { margin: 4px 0 0; }
+.rise-chips .tag-shortents { display: inline-flex; align-items: center; }
+
 .tag-new {
   font-size: 10px;
   font-weight: 800;

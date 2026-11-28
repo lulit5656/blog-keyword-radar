@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-11-28T17:58:27+0900",
+ "updated_at": "2026-11-28T19:41:10+0900",
  "dates": {
   "2026-11-28": {
-   "measured_at": "2026-11-28T17:58:27+0900",
+   "measured_at": "2026-11-28T19:41:10+0900",
    "keywords": {
     "곽시양 유지애 결혼": {
-     "new": 302,
+     "new": 327,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -21,7 +21,7 @@
      "my": {}
     },
     "아이돌 열애": {
-     "new": 125,
+     "new": 134,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -29,7 +29,7 @@
      "my": {}
     },
     "드라마 종영": {
-     "new": 781,
+     "new": 919,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -37,7 +37,7 @@
      "my": {}
     },
     "예능 시청률": {
-     "new": 762,
+     "new": 870,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -53,7 +53,7 @@
      "my": {}
     },
     "연예인 이혼": {
-     "new": 903,
+     "new": 990,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -61,7 +61,7 @@
      "my": {}
     },
     "걸그룹 컴백": {
-     "new": 72,
+     "new": 92,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -69,7 +69,7 @@
      "my": {}
     },
     "결혼식 축가": {
-     "new": 311,
+     "new": 355,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -77,7 +77,7 @@
      "my": {}
     },
     "독감 예방접종": {
-     "new": 363,
+     "new": 422,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -85,7 +85,7 @@
      "my": {}
     },
     "독감 증상": {
-     "new": 568,
+     "new": 639,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -101,7 +101,7 @@
      "my": {}
     },
     "혈당 낮추는 방법": {
-     "new": 582,
+     "new": 632,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -109,7 +109,7 @@
      "my": {}
     },
     "불면증": {
-     "new": 733,
+     "new": 803,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -125,7 +125,7 @@
      "my": {}
     },
     "췌장암 초기증상": {
-     "new": 82,
+     "new": 87,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -133,7 +133,7 @@
      "my": {}
     },
     "콜레스테롤 낮추는 음식": {
-     "new": 321,
+     "new": 358,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -149,8 +149,8 @@
      "my": {}
     },
     "국민연금 보험료 지원": {
-     "new": 911,
-     "new_capped": false,
+     "new": 1000,
+     "new_capped": true,
      "total": 1000,
      "total_capped": true,
      "field": "경제",
@@ -165,15 +165,15 @@
      "my": {}
     },
     "종부세": {
-     "new": 969,
-     "new_capped": false,
+     "new": 1000,
+     "new_capped": true,
      "total": 1000,
      "total_capped": true,
      "field": "경제",
      "my": {}
     },
     "청년도약계좌": {
-     "new": 122,
+     "new": 139,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -181,7 +181,7 @@
      "my": {}
     },
     "비대면진료": {
-     "new": 308,
+     "new": 349,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -189,7 +189,7 @@
      "my": {}
     },
     "근로장려금": {
-     "new": 880,
+     "new": 961,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -229,7 +229,7 @@
      "my": {}
     },
     "계란국 레시피": {
-     "new": 24,
+     "new": 28,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -237,7 +237,7 @@
      "my": {}
     },
     "올리브영 세일": {
-     "new": 638,
+     "new": 736,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -269,7 +269,7 @@
      "my": {}
     },
     "전기요금 절약": {
-     "new": 688,
+     "new": 776,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -413,15 +413,15 @@
      "my": {}
     },
     "김구라 현대차 투자": {
-     "new": 22,
+     "new": 33,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
-     "field": "연예",
+     "field": "경제",
      "my": {}
     },
     "김구라 주식 수익률": {
-     "new": 15,
+     "new": 20,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -429,33 +429,33 @@
      "my": {}
     },
     "SES 완전체 29주년": {
-     "new": 24,
+     "new": 45,
      "new_capped": false,
-     "total": 140,
+     "total": 161,
      "total_capped": false,
      "field": "연예",
      "my": {}
     },
     "바다 슈 불화설": {
-     "new": 10,
+     "new": 27,
      "new_capped": false,
-     "total": 172,
+     "total": 189,
      "total_capped": false,
      "field": "연예",
      "my": {}
     },
     "혀클리너 사망 위험": {
-     "new": 17,
+     "new": 18,
      "new_capped": false,
-     "total": 215,
+     "total": 216,
      "total_capped": false,
      "field": "건강",
      "my": {}
     },
     "치실 흡인성 폐렴 예방": {
-     "new": 48,
+     "new": 52,
      "new_capped": false,
-     "total": 610,
+     "total": 612,
      "total_capped": false,
      "field": "건강",
      "my": {}
@@ -469,7 +469,7 @@
      "my": {}
     },
     "당화혈색소 낮추는 습관": {
-     "new": 233,
+     "new": 259,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -477,7 +477,7 @@
      "my": {}
     },
     "국민연금 202조 감소": {
-     "new": 290,
+     "new": 314,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -485,7 +485,7 @@
      "my": {}
     },
     "국민연금 3분기 수익률": {
-     "new": 380,
+     "new": 413,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -493,15 +493,15 @@
      "my": {}
     },
     "홈플러스 임시휴업 원매자": {
-     "new": 177,
+     "new": 194,
      "new_capped": false,
-     "total": 67,
+     "total": 68,
      "total_capped": false,
      "field": "경제",
      "my": {}
     },
     "홈플러스 온라인 배송 중단": {
-     "new": 230,
+     "new": 260,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -509,34 +509,186 @@
      "my": {}
     },
     "빵 250개 노쇼 사건": {
-     "new": 21,
+     "new": 26,
      "new_capped": false,
-     "total": 65,
+     "total": 70,
      "total_capped": false,
      "field": "리빙",
      "my": {}
     },
     "대량 예약 노쇼 예방법": {
-     "new": 59,
+     "new": 63,
      "new_capped": false,
-     "total": 625,
+     "total": 627,
      "total_capped": false,
      "field": "리빙",
      "my": {}
     },
     "젠슨 황 디올 재킷 가격": {
-     "new": 98,
+     "new": 114,
      "new_capped": false,
-     "total": 402,
+     "total": 412,
      "total_capped": false,
      "field": "리빙",
      "my": {}
     },
     "겨울 아우터 관리법": {
-     "new": 294,
+     "new": 318,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "박정수 돌발발언": {
+     "new": 17,
+     "new_capped": false,
+     "total": 86,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "야노시호 쌀누룩": {
+     "new": 41,
+     "new_capped": false,
+     "total": 230,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "두산 잠실 작별": {
+     "new": 2,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "김현주 박진영 긴장": {
+     "new": 123,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "증안펀드 가동 시점": {
+     "new": 945,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "목동 재건축": {
+     "new": 168,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "코스피 급락 국민연금": {
+     "new": 436,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "엔비디아 블랙웰 중국": {
+     "new": 349,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "수능 신고 포상금": {
+     "new": 108,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "젠슨 황 명품 패션": {
+     "new": 85,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "에어컨 던진 40대": {
+     "new": 33,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "제천 텐트 백골": {
+     "new": 47,
+     "new_capped": false,
+     "total": 59,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "AI 커닝 논술고사": {
+     "new": 149,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "성폭행 허위 신고 여성": {
+     "new": 160,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "캐나다 미국 대사 추방": {
+     "new": 75,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "부산 해운대 빛축제": {
+     "new": 403,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "슈 외모 변화": {
+     "new": 172,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "주말 눈비 반짝 추위": {
+     "new": 83,
+     "new_capped": false,
+     "total": 167,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "인천공항 공포탄 적발": {
+     "new": 109,
+     "new_capped": false,
+     "total": 147,
+     "total_capped": false,
      "field": "리빙",
      "my": {}
     }
@@ -582,7 +734,7 @@
      "backfilled_from_today": true
     },
     "예능 시청률": {
-     "new": 932,
+     "new": 933,
      "new_capped": false,
      "total": null,
      "total_capped": false,
@@ -1009,7 +1161,7 @@
      "new_capped": false,
      "total": null,
      "total_capped": false,
-     "field": "연예",
+     "field": "경제",
      "my": {},
      "backfilled_from_today": true
     },
@@ -1068,7 +1220,7 @@
      "backfilled_from_today": true
     },
     "당화혈색소 낮추는 습관": {
-     "new": 434,
+     "new": 435,
      "new_capped": false,
      "total": null,
      "total_capped": false,
@@ -1141,6 +1293,177 @@
     },
     "겨울 아우터 관리법": {
      "new": 476,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "박정수 돌발발언": {
+     "new": 4,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "야노시호 쌀누룩": {
+     "new": 122,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "두산 잠실 작별": {
+     "new": 6,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김현주 박진영 긴장": {
+     "new": 164,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "증안펀드 가동 시점": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "목동 재건축": {
+     "new": 187,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "코스피 급락 국민연금": {
+     "new": 331,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "엔비디아 블랙웰 중국": {
+     "new": 102,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "수능 신고 포상금": {
+     "new": 146,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "젠슨 황 명품 패션": {
+     "new": 20,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "에어컨 던진 40대": {
+     "new": 11,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "제천 텐트 백골": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "AI 커닝 논술고사": {
+     "new": 225,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "성폭행 허위 신고 여성": {
+     "new": 278,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "캐나다 미국 대사 추방": {
+     "new": 107,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "부산 해운대 빛축제": {
+     "new": 594,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "슈 외모 변화": {
+     "new": 17,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "주말 눈비 반짝 추위": {
+     "new": 83,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "인천공항 공포탄 적발": {
+     "new": 42,
      "new_capped": false,
      "total": null,
      "total_capped": false,

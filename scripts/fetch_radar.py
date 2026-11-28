@@ -21,10 +21,11 @@ docs/data/radar.json 과 docs/data/history.json 을 만든다.
   응답이 차단되면 빈 배열로 두고 clip_status 에 이유를 남긴다.
 
 사용 예)
-    python3 scripts/fetch_radar.py                 # 전체 수집(설정 + 오늘 노션 소재)
+    python3 scripts/fetch_radar.py                 # 전체 수집(설정 + 오늘 노션 소재 + 오늘 네이버 숏텐츠)
     python3 scripts/fetch_radar.py --limit 5       # 키워드 5개만(점검용)
     python3 scripts/fetch_radar.py --fields 연예   # 분야 제한
     python3 scripts/fetch_radar.py --no-notch      # 노션 소재 합치지 않기
+    python3 scripts/fetch_radar.py --no-shortents  # 네이버 숏텐츠 토픽 합치지 않기
     python3 scripts/fetch_radar.py --no-posts      # 상위 글 상세 분석 빼기
     python3 scripts/fetch_radar.py --no-clips      # 클립 수집 빼기
 """
@@ -714,6 +715,182 @@ def notion_sources(today):
     return out
 
 
+# ---------------------------------------------------------------- 숏텐츠 소스
+
+TRENDS_PATH = os.path.join(DOCS_DATA, "trends.json")
+NAVER_M = "https://m.naver.com/"
+NAVER_SHORTENTS_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
+                      "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+NAVER_FEED_SCRIPT = re.compile(
+    r'<script id="MM_homefeed_weaving_first" type="application/json">(.*?)</script>', re.S)
+
+# 숏텐츠 토픽 → 4대 분야. 카테고리(엔터·스포츠·경제·생활·사회·세계·IT)를 먼저 쓰고,
+# 사회·세계·생활은 토픽 말 속 내용 단서로 경제·건강·연예를 골라 준다. 나머지는 리빙.
+SHORTENTS_FIELD_HINTS = [
+    ("경제", ("증시", "코스피", "코스닥", "주가", "증안펀드", "환율", "금리", "부동산", "재건축",
+             "아파트", "집값", "전세", "청약", "대출", "세금", "연금", "물가", "투자", "펀드",
+             "수출", "실적", "반도체", "엔비디아", "삼성전자", "현대차", "SK하이닉스", "가격")),
+    ("건강", ("건강", "질환", "병원", "치료", "다이어트", "식단", "운동", "혈압", "혈당", "암",
+             "독감", "백신", "영양", "수면", "누룩", "피부", "노화")),
+    ("연예", ("배우", "가수", "아이돌", "결혼", "이혼", "열애", "예능", "드라마", "영화",
+             "방송", "콘서트", "컴백", "출연", "무대", "팬")),
+]
+
+
+
+def shortents_field_of(topic, category):
+    cat = (category or "").strip()
+    if cat in ("엔터", "연예", "스포츠"):
+        return "연예"
+    if cat == "경제":
+        return "경제"
+    if cat == "건강":
+        return "건강"
+    for field, words in SHORTENTS_FIELD_HINTS:
+        if any(w in topic for w in words):
+            return field
+    return "리빙"
+
+
+def _parse_shortents_card(page):
+    """m.naver.com HTML → 숏텐츠 NOW 카드(제목·기간·항목)."""
+    m = NAVER_FEED_SCRIPT.search(page or "")
+    if not m:
+        return None
+    try:
+        feed = json.loads(m.group(1))
+    except (json.JSONDecodeError, TypeError):
+        return None
+    for card in feed.get("cards") or []:
+        cont = card.get("contents") or {}
+        if (card.get("code") == "searchShortentsNow"
+                or card.get("cgid") == "shortents_now"
+                or cont.get("prid") == "shortents-now"):
+            return cont
+    return None
+
+
+def _shortents_from_card(card, limit=20):
+    items, seen = [], set()
+    for raw in (card.get("items") or []):
+        if not isinstance(raw, dict):
+            continue
+        topic = clean_text(raw.get("airsKeyword"))
+        if not topic or topic in seen:
+            continue
+        seen.add(topic)
+        topic_url = clean_text(raw.get("url"))
+        end_url = clean_text(raw.get("endUrl"))
+        items.append({
+            "rank": len(items) + 1,
+            "topic": topic,
+            "title": clean_text(raw.get("title")),
+            "category": clean_text(raw.get("category")),
+            "channel": clean_text(raw.get("channelName")),
+            "service": clean_text(raw.get("serviceName")),
+            "summary": clean_text(raw.get("topicSummary"))[:160],
+            "is_new": str(raw.get("isNew")) == "1",
+            "url": end_url or topic_url,
+            "topic_url": topic_url,
+        })
+        if len(items) >= limit:
+            break
+    return items
+
+
+def _shortents_live():
+    """m.naver.com 을 직접 열어 숏텐츠 NOW 를 읽는다(trends.json 이 오늘 것이 아닐 때)."""
+    for ua in (NAVER_SHORTENTS_UA, UA):
+        page = _curl(NAVER_M, "https://naver.com/", ua=ua, timeout=12)
+        if not page.strip():
+            continue
+        card = _parse_shortents_card(page)
+        if not card:
+            continue
+        items = _shortents_from_card(card)
+        if not items:
+            continue
+        return items, {
+            "source": "m.naver.com",
+            "date": now_kst().date().isoformat(),
+            "period_label": _period_label(card.get("periodStart"), card.get("periodEnd")),
+            "update_time_text": clean_text(card.get("updateTimeText")),
+        }
+    return [], {"source": "m.naver.com", "date": None, "note": "숏텐츠 직접 조회 실패"}
+
+
+def _period_label(start, end):
+    def hhmm(s):
+        try:
+            return dt.datetime.fromisoformat(s).strftime("%H:%M")
+        except (TypeError, ValueError, AttributeError):
+            return ""
+    a, b = hhmm(start), hhmm(end)
+    return f"{a}~{b}" if a and b else (a or b)
+
+
+def shortents_feed(today):
+    """오늘의 숏텐츠 토픽. docs/data/trends.json(오늘 수집분) → 없으면 m.naver.com 직접."""
+    if os.path.exists(TRENDS_PATH):
+        try:
+            d = json.load(open(TRENDS_PATH, encoding="utf-8"))
+            se = d.get("naver_shortents") or {}
+            if d.get("date") == today.isoformat() and se.get("items"):
+                return se["items"], {
+                    "source": "docs/data/trends.json",
+                    "date": d.get("date"),
+                    "period_label": se.get("period_label"),
+                    "update_time_text": se.get("update_time_text"),
+                    "status": se.get("status"),
+                }
+        except (OSError, json.JSONDecodeError):
+            pass
+    return _shortents_live()
+
+
+def _norm_kw(s):
+    return re.sub(r"\s+", "", s or "").lower()
+
+
+def _is_dup(cand, seen_norm):
+    n = _norm_kw(cand)
+    if not n:
+        return True
+    return any(n == s or n in s or s in n for s in seen_norm)
+
+
+def shortents_sources(today):
+    """숏텐츠 토픽 → 수집 계획 항목. 오늘 목록을 중복만 빼고 전부 넣는다."""
+    raw, meta = shortents_feed(today)
+    out, seen = [], set()
+    for it in raw:
+        topic = (it.get("topic") or "").strip()
+        if not topic or topic in seen:
+            continue
+        seen.add(topic)
+        field = shortents_field_of(topic, it.get("category"))
+        out.append({
+            "keyword": topic,
+            "field": field,
+            "kind": "shortents",
+            "source": "shortents",
+            "origin_category": it.get("category") or "",
+            "shortents": {
+                "rank": it.get("rank"),
+                "category": it.get("category") or "",
+                "channel": it.get("channel") or "",
+                "service": it.get("service") or "",
+                "title": it.get("title") or "",
+                "summary": it.get("summary") or "",
+                "is_new": bool(it.get("is_new")),
+                "url": it.get("url") or "",
+                "topic_url": it.get("topic_url") or "",
+                "period_label": meta.get("period_label") or "",
+            },
+        })
+    return out, meta
+
+
 # ---------------------------------------------------------------- 수집
 
 
@@ -763,6 +940,8 @@ def collect(keyword, meta, blogs, today, yesterday, rank_depth, delay, analysis=
         "field": meta["field"],
         "kind": meta.get("kind", "config"),
         "source": meta.get("source", "config"),
+        "origin_category": meta.get("origin_category"),
+        "shortents": meta.get("shortents"),
         "status": "ok",
         "total": None,
         "total_capped": False,
@@ -933,14 +1112,35 @@ def update_history(history, items, today, yesterday, measured_at):
 # ---------------------------------------------------------------- main
 
 
-def build_keyword_plan(config, fields, include_notion, today, max_notion_per_field=4):
+def build_keyword_plan(config, fields, include_notion, today, max_notion_per_field=4,
+                       include_shortents=True):
     # 노션 소재는 분야마다 '⭐ 당일 최우선' 항목이 보통 2건(키워드 2개씩)이라,
     # 4개까지 받아야 두 항목이 모두 수집 대상에 들어간다.
     plan = []
     seen = set()
     notion = notion_sources(today) if include_notion else []
 
+    # 숏텐츠는 분야별로 나쳐 돌려도 늘 같은 토픽이 뽑히도록 전 분야 기준으로 먼저 정한다.
+    shortents, short_meta = shortents_sources(today) if include_shortents else ([], {})
+
+    # 중복 판정 기준: 설정 키워드(전 분야) + 이번에 실제로 넣은 소재.
+    # 노션에서 분야별 4개 제한으로 빠진 키워드는 숏텐츠로 살린다.
+    dedupe_norm = {_norm_kw(kw)
+                   for conf in (config["keywords"] or {}).values()
+                   for kind in ("core", "watch")
+                   for kw in conf.get(kind, [])}
+
     per_field_notion = Counter()
+    # 노션 소재에 이미 있는 숏텐츠 토픽은 노션 항목에 📱 숏텐츠 표시를 붙여서 한 번만 수집한다.
+    short_by_norm = {_norm_kw(s["keyword"]): s for s in shortents}
+
+    def match_short(kw):
+        n = _norm_kw(kw)
+        for k, s in short_by_norm.items():
+            if n == k or n in k or k in n:
+                return s
+        return None
+
     for item in notion:
         if item["field"] not in fields:
             continue
@@ -949,6 +1149,20 @@ def build_keyword_plan(config, fields, include_notion, today, max_notion_per_fie
         if item["keyword"] in seen:
             continue
         per_field_notion[item["field"]] += 1
+        seen.add(item["keyword"])
+        s = match_short(item["keyword"])
+        if s:
+            item = dict(item)
+            item["shortents"] = s["shortents"]
+            item["origin_category"] = s["origin_category"]
+            item["also_shortents"] = True
+        plan.append(item)
+
+    for item in shortents:
+        if item["field"] not in fields:
+            continue
+        if _is_dup(item["keyword"], dedupe_norm | {_norm_kw(k) for k in seen}):
+            continue
         seen.add(item["keyword"])
         plan.append(item)
 
@@ -959,8 +1173,14 @@ def build_keyword_plan(config, fields, include_notion, today, max_notion_per_fie
                 if kw in seen:
                     continue
                 seen.add(kw)
-                plan.append({"keyword": kw, "field": field, "kind": kind, "source": "config"})
-    return plan
+                entry = {"keyword": kw, "field": field, "kind": kind, "source": "config"}
+                s = match_short(kw)
+                if s:
+                    entry["shortents"] = s["shortents"]
+                    entry["origin_category"] = s["origin_category"]
+                    entry["also_shortents"] = True
+                plan.append(entry)
+    return plan, short_meta
 
 
 def main():
@@ -968,6 +1188,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="키워드 수 제한(점검용)")
     ap.add_argument("--fields", default="", help="분야 제한(쉼표): 연예,건강,경제,리빙")
     ap.add_argument("--no-notch", action="store_true", help="노션 소재 키워드 합치지 않기")
+    ap.add_argument("--no-shortents", action="store_true", help="네이버 숏텐츠 토픽 합치지 않기")
     ap.add_argument("--delay", type=float, default=0.4, help="요청 간격(초)")
     ap.add_argument("--rank-depth", type=int, default=30, choices=[30, 60], help="내 글 순위 확인 범위(30=1페이지, 60=2페이지까지)")
     ap.add_argument("--backend", default="auto", choices=["auto", "browser", "curl"], help="수집 경로")
@@ -1005,13 +1226,15 @@ def main():
     yesterday = today - dt.timedelta(days=1)
     measured_at = now.strftime("%Y-%m-%dT%H:%M:%S%z")
 
-    plan = build_keyword_plan(config, fields, not args.no_notch, today)
+    plan, short_meta = build_keyword_plan(config, fields, not args.no_notch, today,
+                                          include_shortents=not args.no_shortents)
     if args.limit:
         plan = plan[: args.limit]
+    short_plan_n = sum(1 for p in plan if p.get("source") == "shortents")
 
     blogs = [b["id"] for b in config["blogs"]]
     warmup()
-    log(f"[radar] {date_label(today)} · 키워드 {len(plan)}개 · 요청 간격 {args.delay}s · 순위확인 {args.rank_depth}위")
+    log(f"[radar] {date_label(today)} · 키워드 {len(plan)}개(숏텐츠 {short_plan_n}) · 요청 간격 {args.delay}s · 순위확인 {args.rank_depth}위")
 
     t0 = time.time()
     items = []
@@ -1086,6 +1309,15 @@ def main():
         },
         "blogs": config["blogs"],
         "fields": present_fields,
+        "shortents": {
+            "source": short_meta.get("source") or "",
+            "date": short_meta.get("date"),
+            "period_label": short_meta.get("period_label") or "",
+            "update_time_text": short_meta.get("update_time_text") or "",
+            "topics_this_run": short_plan_n,
+            "topics_collected": sum(1 for it in items if it.get("shortents")),
+            "note": "네이버 숏텐츠(\uc624\ub298 \ud1a0\ud53d)를 4\ub300 \ubd84\uc57c\ub85c \ub9e4\ud551\ud574 \uac19\uc740 \ubc29\ubc95\uc73c\ub85c \uc218\uc9d1.",
+        },
         "keywords": items,
     }
 
