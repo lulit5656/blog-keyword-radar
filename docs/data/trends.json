@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-11-28T18:23:12+0900",
- "generated_at_label": "2026-11-28 18:23",
+ "generated_at": "2026-11-28T18:27:26+0900",
+ "generated_at_label": "2026-11-28 18:27",
  "date": "2026-11-28",
  "date_label": "11월 28일",
- "elapsed_s": 32.8,
+ "elapsed_s": 28.0,
  "stats": {
   "google": 10,
   "nate": 225,
   "nate_pages": "15/15",
   "daum_trends": 15,
-  "daum_news": 16
+  "daum_news": 10
  },
  "google": {
   "status": "ok",
@@ -103,19 +103,19 @@
     "published_label": "11/28 15:50",
     "news": [
      {
-      "title": "전현무, 양띠 여성과 결혼?…中 역술가 \"당신 인생 구한다\"",
-      "url": "https://www.newsis.com/view/NISX20261128_0003887150",
-      "source": "뉴시스"
+      "title": "50세 전현무, 이래서 결혼 안하나 “자유가 없는 세계 아니냐”(‘전현무계획4’)",
+      "url": "https://www.chosun.com/entertainments/broadcast/2026/11/28/GVTGCYRXGYZDOM3EHA2TQZRSMM/",
+      "source": "조선일보"
      },
      {
-      "title": "“내년에 결혼할 운명”…이준, 임수향과 핑크빛 기류 (현무로드)",
-      "url": "https://www.mk.co.kr/news/broadcasting-service/12219921",
-      "source": "매일경제"
+      "title": "나윤권, 두 돌 아들 육아 얼마나 힘들길래…“테이보다 간절하게 먹어”",
+      "url": "https://sports.donga.com/ent/article/all/20261128/135106768/1",
+      "source": "스포츠동아"
      },
      {
-      "title": "“양띠 여성이 인생 구한다” 50세 전현무, 동년배나 14살 연하 女와 핑크빛(‘현무로드’)",
-      "url": "https://www.koreadaily.com/article/20261127151637373",
-      "source": "미주중앙일보"
+      "title": "나윤권, 결혼 비하인드 공개 “아내가 좋아서 적극 대시했다” (전현무계획4)",
+      "url": "https://enews.imbc.com/News/RetrieveNewsInfo/526286",
+      "source": "iMBC 연예"
      }
     ],
     "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%A0%84%ED%98%84%EB%AC%B4",
@@ -2696,7 +2696,7 @@
   "note": "",
   "source": "https://news.daum.net/",
   "trend_count": 15,
-  "news_count": 16,
+  "news_count": 10,
   "trends": [
    {
     "rank": 1,
@@ -2809,29 +2809,8 @@
     "rank": 1,
     "title": "“한국 공정위, 美기업 계속 공격” 쿠팡 제재 ‘맞대응’ 경고…동맹 훼손 주장",
     "press": "서울신문",
-    "ago": "26분 전",
+    "ago": "30분 전",
     "url": "https://v.daum.net/v/20261128175732965"
-   },
-   {
-    "rank": 1,
-    "title": "\"AI시대, 장애인 일자리도 위기…사회·기업 관심 절실해\"[당신 옆 장애인]",
-    "press": "뉴시스",
-    "ago": "6시간 전",
-    "url": "https://v.daum.net/v/20261128120125462"
-   },
-   {
-    "rank": 1,
-    "title": "[그래픽] 미국 추수감사절 폭풍우 여파 홍수 피해 현황",
-    "press": "연합뉴스",
-    "ago": "7시간 전",
-    "url": "https://v.daum.net/v/20261128112235108"
-   },
-   {
-    "rank": 1,
-    "title": "[김회룡의 시사 TOON]",
-    "press": "시사저널",
-    "ago": "11시간 전",
-    "url": "https://v.daum.net/v/20261128073124704"
    },
    {
     "rank": 2,
@@ -2841,25 +2820,11 @@
     "url": "https://v.daum.net/v/20261128171206466"
    },
    {
-    "rank": 2,
-    "title": "[김지수의 인터스텔라] “바이브 없는 AI, 인간 유대 못 따라가” 애덤 그랜트",
-    "press": "조선비즈",
-    "ago": "12시간 전",
-    "url": "https://v.daum.net/v/20261128060238785"
-   },
-   {
     "rank": 3,
     "title": "포스코 임금협상 노조 투표 가결…5개월 노사 갈등 극적 타결",
     "press": "서울경제",
     "ago": "1시간 전",
     "url": "https://v.daum.net/v/20261128170801443"
-   },
-   {
-    "rank": 3,
-    "title": "젤렌스키 “푸틴은 살인자…친구 될 수 없어” [이사람@world]",
-    "press": "세계일보",
-    "ago": "1일 전",
-    "url": "https://v.daum.net/v/20261127112733752"
    },
    {
     "rank": 4,
@@ -2869,25 +2834,11 @@
     "url": "https://v.daum.net/v/20261128164436169"
    },
    {
-    "rank": 4,
-    "title": "“잘 죽는 법 찾아 떠난 30년… ‘현지 의료인’키워야 진짜 봉사”[M 인터뷰]",
-    "press": "문화일보",
-    "ago": "1일 전",
-    "url": "https://v.daum.net/v/20261127095052208"
-   },
-   {
     "rank": 5,
     "title": "\"부담금 감당 못해 쫓겨날 판\"…분당 재건축 주민 200명 재초환 폐지 촉구(종합)",
     "press": "뉴시스",
     "ago": "3시간 전",
     "url": "https://v.daum.net/v/20261128153011486"
-   },
-   {
-    "rank": 5,
-    "title": "산업안전 디지털전환 주도… “그래도 최후 보루는 결국 사람”",
-    "press": "국민일보",
-    "ago": "2일 전",
-    "url": "https://v.daum.net/v/20261127023325912"
    },
    {
     "rank": 6,
@@ -2916,6 +2867,13 @@
     "press": "파이낸셜뉴스",
     "ago": "4시간 전",
     "url": "https://v.daum.net/v/20261128140142553"
+   },
+   {
+    "rank": 10,
+    "title": "\"AI시대, 장애인 일자리도 위기…사회·기업 관심 절실해\"[당신 옆 장애인]",
+    "press": "뉴시스",
+    "ago": "6시간 전",
+    "url": "https://v.daum.net/v/20261128120125462"
    }
   ]
  }

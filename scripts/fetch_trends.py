@@ -488,7 +488,11 @@ def collect_daum():
             "ago": infos[1] if len(infos) > 1 else "",
             "url": absolute(href, "https:"),
         })
-    news.sort(key=lambda x: x["rank"])
+    # 이 시각 주요뉴스: 페이지에 모듈이 여러 개라 ordnum 이 1부터 다시 시작한다.
+    # 문서 순서대로 앞 10건만 쓰고 순위는 1..N 으로 다시 매긴다.
+    news = news[:10]
+    for i, n in enumerate(news, start=1):
+        n["rank"] = i
 
     status = "ok" if (trends or news) else "fail"
     note = "" if status == "ok" else "페이지는 왔지만 트렌드·주요뉴스를 찾지 못함"
