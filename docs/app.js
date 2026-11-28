@@ -716,81 +716,66 @@ function defaultBlogFor(kw) {
 }
 
 function buildPrompt(kw, blog, tags) {
-  const profile = BLOG_PROMPT[blog.id] || { role: `${kw.field} 담당 에디터`, extra: [] };
-  const tagLine = tags.length ? tags.join(', ') : '(초점 태그를 직접 골라 주세요)';
-  const refs = (kw.posts || [])
-    .slice(0, 5)
-    .map((p, i) => `${i + 1}. ${p.title}${p.blog ? ` (${p.blog})` : ''}`)
-    .join('\n');
-  const rules = (blog.rules || []).map((r) => `- ${r}`).join('\n');
-  const extra = profile.extra.map((r) => `- ${r}`).join('\n');
-
-  const insights = (kw.content_insights || []).map((s) => `- ${s}`).join('\n');
+  const tagLine = tags.length ? tags.join(', ') : '(선택 안 함)';
   const recTags = (kw.recommended_tags || [])
     .slice(0, 10)
     .map((t) => `#${t.tag}`)
     .join(' ');
-  const shapes = (kw.post_details || [])
-    .filter((p) => p.status === 'ok')
+
+  const blogLinks = (kw.posts || [])
     .slice(0, 3)
-    .map((p) => {
-      const bits = [`사진 ${p.photos ?? 0}장`, `표 ${p.tables ?? 0}`, `소제목 ${(p.sections || []).length}`];
-      const head = (p.sections || []).slice(0, 4).join(' / ');
-      return `- ${p.rank}위: ${bits.join(' · ')}${head ? ` — ${head}` : ''}`;
+    .map((p) => `- 블로그 ${p.rank}위: ${p.title}${p.url ? `\n  ${p.url}` : ''}`)
+    .join('\n');
+  const clipLinks = (kw.clips || [])
+    .slice(0, 3)
+    .map((c) => {
+      const meta = [c.creator, c.views ? `조회 ${c.views}` : '', c.age].filter(Boolean).join(' · ');
+      return `- 클립: ${c.title}${meta ? ` (${meta})` : ''}${c.url ? `\n  ${c.url}` : ''}`;
     })
     .join('\n');
-  const clipLine = (kw.clips || [])
+  const linkBlock = [blogLinks, clipLinks].filter(Boolean).join('\n');
+
+  const insights = (kw.content_insights || []).map((s) => `- ${s}`).join('\n');
+
+  const detailByUrl = new Map((kw.post_details || []).map((d) => [d.url, d]));
+  const blogAnalysis = (kw.posts || [])
     .slice(0, 3)
-    .map((c) => `- ${c.title}${c.tags && c.tags.length ? ` (#${c.tags.slice(0, 4).join(' #')})` : ''}`)
+    .map((p) => {
+      const d = detailByUrl.get(p.url) || {};
+      const spec = d.status === 'ok'
+        ? `사진 ${d.photos ?? 0}장 · 표 ${d.tables ?? 0} · 소제목 ${(d.sections || []).length}개 · ${fmtNum(d.chars)}자`
+        : '';
+      const head = (d.sections || []).slice(0, 5).join(' / ');
+      const postTags = (d.tags || []).slice(0, 6).map((t) => `#${t}`).join(' ');
+      const lines = [`${p.rank}위. ${p.title}${spec ? ` (${spec})` : ''}`];
+      if (d.desc) lines.push(`  · 도입: ${d.desc}`);
+      if (head) lines.push(`  · 소제목: ${head}`);
+      if (postTags) lines.push(`  · 태그: ${postTags}`);
+      return lines.join('\n');
+    })
+    .join('\n\n');
+
+  const clipAnalysis = (kw.clips || [])
+    .slice(0, 3)
+    .map((c) => {
+      const cTags = (c.tags || []).slice(0, 5).map((t) => `#${t}`).join(' ');
+      return `- ${c.title}${cTags ? ` (${cTags})` : ''}`;
+    })
     .join('\n');
 
-  return `너는 네이버 블로그 '${blog.name}'(${blog.id})의 ${profile.role}야.
-아래 조건대로 ${state.radar.date_label} 기준 새 글을 써 줘. 설명 없이 결과만 출력해.
+  return `[키워드] ${kw.keyword} (${kw.field} · ${blog.name} ${blog.id})
+[선택 초점] ${tagLine}
 
-[키워드] ${kw.keyword}
-[이 키워드 오늘 올라온 글] 네이버 블로그 검색 ${fmtCount(kw.today, kw.today_capped)}건
-
-[추천 태그 — 상위 블로그·클립이 실제로 단 태그]
+[추천 태그]
 ${recTags || '(없음)'}
 
-[상위 글들이 다룬 포인트]
-${insights || '(없음)'}
+[관련 자료 링크]
+${linkBlock || '(없음)'}
 
-[상위 글 구성]
-${shapes || '(없음)'}
-${clipLine ? `\n[뜨는 클립 제목 — 영상이 잡은 소재만 참고]\n${clipLine}\n` : ''}
-[상위 글에서 많이 쓰인 초점] ${tagLine}
-[상위 글 제목 참고 — 그대로 베끼지 말고 빠진 각도만 참고]
-${refs || '(없음)'}
+[상위 블로그·클립 분석]
+${insights || '(공통 포인트 없음)'}
 
-[제목]
-- 35~42자, 인물·핵심 키워드를 앞 15~20자에 배치
-- 2개를 쓴다: ① 숫자+질문형 ② 인물+"따옴표" 인용형
-- 제목에 없는 내용을 본문에서 약속하지 않는다
-
-[본문]
-- 1,500~2,200자
-- 모바일 기준 한 줄 12~18자로 짧게 끊고, 2~4줄마다 빈 줄
-- 인용구 소제목 3개
-- 표 1개 (핵심 수치·조건 비교)
-- 마지막에 ❓ Q&A 3문항 + 댓글 유도 질문 1개
-- 해시태그 ⭐ 5개 (위 추천 태그에서 고르되 키워드와 무관한 말은 버린다)
-
-[이 블로그 규칙]
-${rules}
-
-[${blog.field} 톤]
-${extra}
-- 발행 간격: ${blog.cadence}
-
-[금지]
-- 확인되지 않은 수치·관계·발언을 만들지 않는다
-- 언론사 보도사진·워터마크 이미지, 개인 SNS 캡처를 쓰지 않는다
-- '완치·특효·100%·무조건·폭등 확정' 같은 유도 표현 금지
-- 상위 글 제목을 그대로 복사하지 않는다
-
-[출력 순서]
-제목 2개 → 본문 → 표 → Q&A → 해시태그`;
+${blogAnalysis || '(상위 글 상세 없음)'}${clipAnalysis ? `\n\n[뜨는 클립]\n${clipAnalysis}` : ''}`;
 }
 
 function openPrompt(kw) {
