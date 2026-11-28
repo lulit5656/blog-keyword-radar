@@ -14,6 +14,10 @@ docs/data/trends.json 을 몇 초 안에 만든다.
 2) 구글 트렌드 한국 급상승  https://trends.google.com/trending/rss?geo=KR
 3) 다음 뉴스  https://news.daum.net/
    - 실시간 트렌드(검색어 15개) + 이 시각 주요뉴스
+4) 네이버 모바일 숏텐츠 NOW  https://m.naver.com/
+   - 메인 HTML 안의 홈피드 JSON(<script id="MM_homefeed_weaving_first">)에서
+     code=searchShortentsNow 카드(약 20건: 토픽·제목·출처·분야·링크·요약)를 꺼낸다.
+   - 별도 API·자바스크립트 렌더링 없이 한 번의 GET 으로 끝난다.
 
 사용 예)
     python3 scripts/fetch_trends.py            # 전체 수집 → docs/data/trends.json
@@ -86,11 +90,11 @@ def now_kst():
 # ---------------------------------------------------------------- HTTP
 
 
-def http_get(url, referer="", encoding="utf-8", timeout=15, retries=2, headers=None):
+def http_get(url, referer="", encoding="utf-8", timeout=15, retries=2, headers=None, ua=None):
     """curl 로 GET. nate 는 euc-kr 이라 호출부에서 encoding 을 바꾼다."""
     cmd = [
         "curl", "-sS", "--compressed", "-m", str(timeout),
-        "-A", UA,
+        "-A", ua or UA,
         "-H", "Accept-Language: ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
     ]
     if referer:
@@ -501,6 +505,142 @@ def collect_daum():
             "trends": trends, "news": news}
 
 
+# ---------------------------------------------------------------- 네이버 숏텐츠
+
+NAVER_M = "https://m.naver.com/"
+NAVER_SHORTENTS_LIMIT = 20
+# m.naver.com 은 모바일 응답이 가장 완전하다. 안 되면 데스크톱 UA 로 한 번 더.
+NAVER_UA_MOBILE = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
+                   "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+NAVER_FEED_SCRIPT = re.compile(
+    r'<script id="MM_homefeed_weaving_first" type="application/json">(.*?)</script>', re.S)
+
+
+def parse_naver_feed(page):
+    """메인 HTML 에 박혀 있는 홈피드 JSON. 카드 배열(cards)을 담고 있다."""
+    m = NAVER_FEED_SCRIPT.search(page or "")
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1))
+    except json.JSONDecodeError:
+        return None
+
+
+def find_shortents_card(feed):
+    """숏텐츠 NOW 카드(code/cgid/prid 중 하나로 확인). 없으면 None."""
+    for card in (feed or {}).get("cards") or []:
+        cont = card.get("contents") or {}
+        if (card.get("code") == "searchShortentsNow"
+                or card.get("cgid") == "shortents_now"
+                or cont.get("prid") == "shortents-now"):
+            return cont
+    return None
+
+
+def period_label(start, end):
+    """"2026-11-28T18:00:00+09:00" → "18:00~18:30"."""
+    def hhmm(s):
+        try:
+            return dt.datetime.fromisoformat(s).strftime("%H:%M")
+        except (TypeError, ValueError):
+            return ""
+    a, b = hhmm(start), hhmm(end)
+    return f"{a}~{b}" if a and b else (a or b)
+
+
+def parse_shortents(card, limit=NAVER_SHORTENTS_LIMIT):
+    """숏텐츠 NOW 카드 → 항목 목록. 비어 있거나 이상하면 빈 목록."""
+    items, seen = [], set()
+    for raw in (card.get("items") or []):
+        if not isinstance(raw, dict):
+            continue
+        topic = clean(raw.get("airsKeyword"))
+        title = clean(raw.get("title"))
+        if not topic and not title:
+            continue
+        key = topic or title
+        if key in seen:
+            continue
+        seen.add(key)
+
+        topic_url = clean(raw.get("url"))          # 토픽 검색 링크
+        end_url = clean(raw.get("endUrl"))         # 원문 기사·블로그
+        items.append({
+            "rank": len(items) + 1,
+            "topic": topic,                        # AI 가 뽑은 토픽 키워드
+            "title": title,                        # 원문 문서 제목
+            "category": clean(raw.get("category")),  # 사회·경제·엔터·생활·세계·IT
+            "channel": clean(raw.get("channelName")),  # 출처(언론사·블로그·채널)
+            "service": clean(raw.get("serviceName")),  # news / blog ...
+            "summary": clean(raw.get("topicSummary"))[:160],
+            "is_new": str(raw.get("isNew")) == "1",
+            "url": end_url or topic_url,
+            "topic_url": topic_url,
+            "blog_url": naver_blog_url(topic or title),
+        })
+        if len(items) >= limit:
+            break
+    return items
+
+
+def previous_shortents(prev):
+    return ((prev or {}).get("naver_shortents") or {}).get("items") or []
+
+
+def collect_naver_shortents(limit=NAVER_SHORTENTS_LIMIT, prev=None):
+    """네이버 모바일 숏텐츠 NOW 목록을 실제 페이지에서 꺼낸다.
+
+    실패하면(페이지 구조 변경·차단) 지난 수집값을 stale 로 표시해 그대로 쓰고,
+    그마저 없으면 status=fail 로 비워 둔다. 항목을 지어내지 않는다.
+    """
+    meta, problems = {}, []
+    for ua in (NAVER_UA_MOBILE, UA):
+        page = http_get(NAVER_M, referer="https://naver.com/", timeout=12, retries=1, ua=ua)
+        if not page:
+            problems.append("응답 없음")
+            continue
+        feed = parse_naver_feed(page)
+        if not feed:
+            problems.append("홈피드 JSON 없음")
+            continue
+        card = find_shortents_card(feed)
+        if not card:
+            problems.append("숏텐츠 NOW 카드 없음")
+            continue
+        items = parse_shortents(card, limit)
+        if not items:
+            problems.append("숏텐츠 항목 비어 있음")
+            continue
+        return {
+            "status": "ok",
+            "note": "",
+            "source": NAVER_M,
+            "category": card.get("categoryDisplay") or card.get("category") or "NOW",
+            "update_time_text": clean(card.get("updateTimeText")),
+            "period_label": period_label(card.get("periodStart"), card.get("periodEnd")),
+            "period_start": card.get("periodStart") or "",
+            "period_end": card.get("periodEnd") or "",
+            "publish_time": card.get("publishTime") or "",
+            "tooltip": clean(card.get("tooltip")),
+            "count": len(items),
+            "items": items,
+        }
+
+    note = " · ".join(dict.fromkeys(problems)) or "숏텐츠 수집 실패"
+    cached = previous_shortents(prev)
+    if cached:
+        return {
+            "status": "stale",
+            "note": f"{note} · 지난 수집값 표시",
+            "source": NAVER_M,
+            "stale_from": (prev or {}).get("generated_at_label", ""),
+            "count": len(cached),
+            "items": cached,
+        }
+    return {"status": "fail", "note": note, "source": NAVER_M, "count": 0, "items": []}
+
+
 # ---------------------------------------------------------------- main
 
 
@@ -511,6 +651,7 @@ def main():
     ap.add_argument("--no-reader", action="store_true", help="네이트가 막혔을 때 읽기 프록시를 쓰지 않음")
     ap.add_argument("--no-google", action="store_true")
     ap.add_argument("--no-daum", action="store_true")
+    ap.add_argument("--no-shortents", action="store_true", help="네이버 숏텐츠를 빼고 점검")
     ap.add_argument("--workers", type=int, default=1, help="네이트 동시 요청 수(기본 1: 서버가 몰아 치면 막힘)")
     ap.add_argument("--delay", type=float, default=1.0, help="네이트 요청 간격(초)")
     ap.add_argument("--tabs", default="", help="탭 제한(쉼표): interest,pop,cmt,emoticon")
@@ -536,15 +677,17 @@ def main():
     nate = {"status": "skip", "note": "이번 실행에서 건너뜀", "tabs": [], "count": 0}
     google = {"status": "skip", "note": "이번 실행에서 건너뜀", "items": [], "count": 0}
     daum = {"status": "skip", "note": "이번 실행에서 건너뜀", "trends": [], "news": []}
+    shortents = {"status": "skip", "note": "이번 실행에서 건너뜀", "items": [], "count": 0}
     prev = load_previous()
 
     # 서로 다른 서비스라 동시에 받는다.
-    with ThreadPoolExecutor(max_workers=3) as ex:
+    with ThreadPoolExecutor(max_workers=4) as ex:
         fut_nate = ex.submit(collect_nate, args.limit, args.workers, args.delay, tabs, prev,
                              not args.no_reader) if not args.no_nate else None
         fut_google = ex.submit(collect_google) if not args.no_google else None
         fut_daum = ex.submit(collect_daum) if not args.no_daum else None
-
+        fut_short = ex.submit(collect_naver_shortents, NAVER_SHORTENTS_LIMIT, prev) \
+            if not args.no_shortents else None
         if fut_nate:
             nate = fut_nate.result()
             say(f"[trends] 네이트 랭킹 {nate['count']}건 · 페이지 {nate['pages_ok']}/{nate['pages_total']}")
@@ -560,6 +703,12 @@ def main():
             say(f"[trends] 다음 트렌드 {len(daum.get('trends') or [])}건 · 주요뉴스 {len(daum.get('news') or [])}건")
             if daum.get("note"):
                 say(f"[trends]   ! {daum['note']}")
+        if fut_short:
+            shortents = fut_short.result()
+            say(f"[trends] 네이버 숏텐츠 {shortents['count']}건"
+                + (f" ({shortents.get('period_label')})" if shortents.get("period_label") else ""))
+            if shortents.get("note"):
+                say(f"[trends]   ! {shortents['note']}")
 
     elapsed = round(time.time() - t0, 1)
     out = {
@@ -574,10 +723,12 @@ def main():
             "nate_pages": f"{nate.get('pages_ok', 0)}/{nate.get('pages_total', 0)}",
             "daum_trends": len(daum.get("trends") or []),
             "daum_news": len(daum.get("news") or []),
+            "naver_shortents": shortents.get("count", 0),
         },
         "google": google,
         "nate": nate,
         "daum": daum,
+        "naver_shortents": shortents,
     }
 
     os.makedirs(DOCS_DATA, exist_ok=True)
@@ -586,7 +737,8 @@ def main():
 
     say(f"[trends] 완료 — {elapsed}s")
     say(f"[trends] 저장: {TRENDS_PATH}")
-    bad = [k for k, v in (("구글", google), ("네이트", nate), ("다음", daum)) if v.get("status") == "fail"]
+    bad = [k for k, v in (("구글", google), ("네이트", nate), ("다음", daum), ("네이버 숏텐츠", shortents))
+           if v.get("status") == "fail"]
     if bad:
         say(f"[trends] 실패: {', '.join(bad)}")
         return 1

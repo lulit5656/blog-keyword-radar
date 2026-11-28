@@ -29,6 +29,10 @@
       <button class="pill is-on" data-field="전체">전체</button>
     </div>
 
+    <button class="btn refresh-btn" id="refreshBtn" title="최신 데이터로 새로고침" aria-label="데이터 새로고침">
+      <span class="refresh-icon" aria-hidden="true">🔄</span><span class="refresh-label">새로고침</span>
+    </button>
+
     <button class="icon-btn" id="themeToggle" title="라이트/다크 전환" aria-label="라이트/다크 전환">🌙</button>
   </div>
 </header>
@@ -135,6 +139,23 @@
 </main>
 
 <main id="viewTrends" class="view" hidden>
+
+  <!-- 📱 네이버 숏텐츠 (m.naver.com 숏텐츠 NOW) -->
+  <section class="card shortents-card">
+    <div class="card-head">
+      <div>
+        <span class="dot dot-amber"></span>
+        <h2>📱 네이버 숏텐츠</h2>
+        <span class="tag-badge shortents-now" id="shortentsNow">NOW</span>
+      </div>
+      <span class="head-note" id="shortentsNote"></span>
+    </div>
+    <div class="filter-row filter-row-sm shortents-controls" id="shortentsCats" role="group" aria-label="숏텐츠 분야"></div>
+    <p class="card-sub" id="shortentsSub">네이버 모바일이 AI로 집계한 지금 뜨는 토픽입니다. 제목을 누르면 원문이 열립니다.</p>
+    <ol class="trend-list shortents-list" id="shortentsList"></ol>
+    <p class="hint hint-trend" id="shortentsHint"></p>
+  </section>
+
   <div class="trend-grid">
 
     <div class="trend-col">

@@ -718,10 +718,71 @@ html[data-theme="dark"] .bar-fill { background: linear-gradient(90deg, var(--acc
   font-size: 12.5px;
   font-weight: 650;
   z-index: 80;
+  max-width: calc(100vw - 28px);
+  text-align: center;
   box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .6);
 }
 
+/* 🔄 새로고침 */
+.refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.refresh-btn:hover { border-color: var(--accent-line); color: var(--accent-2); background: var(--accent-soft); }
+.refresh-btn:disabled { opacity: .6; cursor: progress; }
+.refresh-icon { font-size: 12px; line-height: 1; display: inline-block; }
+.refresh-btn.is-loading .refresh-icon { animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
 .empty { padding: 22px 6px; text-align: center; color: var(--muted); font-size: 12.5px; }
+
+/* ══════════════════ 📱 네이버 숏텐츠 ══════════════════ */
+.shortents-card { margin-bottom: 16px; }
+.shortents-card .card-head { flex-wrap: wrap; gap: 4px 10px; }
+.shortents-card .card-head > div { flex-wrap: wrap; row-gap: 4px; min-width: 0; }
+.shortents-card .card-head h2 { white-space: nowrap; }
+.shortents-card .head-note { white-space: normal; }
+.shortents-card #shortentsHint { margin-top: 10px; }
+.shortents-now {
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  border-color: var(--accent-line);
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.shortents-controls { margin: -2px 0 6px; }
+.shortents-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+.shortents-item { padding: 9px 4px; }
+.shortents-more { grid-column: 1 / -1; }
+.shortents-more .btn { max-width: none; }
+.shortents-title {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 620;
+  line-height: 1.42;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.shortents-title:hover { color: var(--accent-2); text-decoration: underline; }
+.shortents-sumy {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  min-width: 0;
+}
 
 /* ══════════════════ 🔥 실시간 이슈 ══════════════════ */
 .trend-grid {
@@ -932,4 +993,9 @@ html[data-theme="dark"] .btn-copy:hover { color: #06231a; }
   .trend-item { gap: 7px; }
   .trend-actions .btn-xs { font-size: 10.5px; }
   .honey-strip { padding: 7px 8px; }
+  .shortents-list { grid-template-columns: 1fr; }
+  .shortents-more .btn { max-width: 100%; }
+  .shortents-card .head-note { flex-basis: 100%; text-align: left; }
+  .refresh-label { display: none; }
+  .refresh-btn { padding: 5px 9px; }
 }

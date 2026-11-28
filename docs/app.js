@@ -26,6 +26,8 @@ const state = {
   honeyOnly: false,
   nateTab: 'interest',
   nateCat: 'all',
+  shortentsCat: '전체',
+  shortentsMore: false,
 };
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -104,17 +106,24 @@ function applyTheme(theme) {
   lsSet(LS.theme, theme);
 }
 
+/* ── 데이터 불러오기 ─────────────────────────────────────── */
+/* GitHub Pages 는 CDN 캐시가 있어 그냥 fetch 하면 지난 JSON 이 올 수 있다.
+   항상 ?t=시각 을 붙이고 cache:'no-store' 로 요청한다. */
+async function fetchJsonNoStore(path) {
+  const res = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`${path} ${res.status}`);
+  return res.json();
+}
+
 /* ── 초기 로딩 ──────────────────────────────────────────── */
 async function load() {
-  const bust = `?v=${Date.now()}`;
   try {
-    const [radarRes, historyRes] = await Promise.all([
-      fetch(`data/radar.json${bust}`),
-      fetch(`data/history.json${bust}`).catch(() => null),
+    const [radar, history] = await Promise.all([
+      fetchJsonNoStore('data/radar.json'),
+      fetchJsonNoStore('data/history.json').catch(() => ({ dates: {} })),
     ]);
-    if (!radarRes.ok) throw new Error(`radar.json ${radarRes.status}`);
-    state.radar = await radarRes.json();
-    state.history = historyRes && historyRes.ok ? await historyRes.json() : { dates: {} };
+    state.radar = radar;
+    state.history = history || { dates: {} };
   } catch (err) {
     const line = $('#statusLine');
     line.hidden = false;
@@ -126,7 +135,13 @@ async function load() {
     return;
   }
 
+  applyRadar();
+}
+
+/* 받아 둔 radar·history 로 머리말·상태줄·오늘·주간 화면을 다시 그린다 */
+function applyRadar() {
   const r = state.radar;
+  if (!r) return;
   $('#dateLabel').textContent = `${r.date_label} 기준 · ${r.generated_at_label} 갱신`;
   document.title = `📡 키워드 레이더 · ${r.date_label}`;
 
@@ -148,6 +163,57 @@ async function load() {
   renderBlogFilter();
   renderToday();
   renderWeek();
+}
+
+/* ── 🔄 새로고침 ────────────────────────────────────────── */
+/* 정적 페이지라 브라우저에서 크롤링하는 게 아니라, GitHub Pages 에 올라간
+   최신 JSON 세 개를 캐시 없이 다시 받아 화면을 통째로 다시 그린다. */
+let refreshing = false;
+async function reloadAll() {
+  const btn = $('#refreshBtn');
+  if (refreshing || !btn) return;
+  refreshing = true;
+  btn.disabled = true;
+  btn.classList.add('is-loading');
+
+  const before = {
+    radar: state.radar?.generated_at_label || '',
+    trends: state.trends?.generated_at_label || '',
+  };
+
+  try {
+    const [radar, history, trends] = await Promise.all([
+      fetchJsonNoStore('data/radar.json'),
+      fetchJsonNoStore('data/history.json').catch(() => null),
+      fetchJsonNoStore('data/trends.json').catch(() => null),
+    ]);
+    state.radar = radar;
+    state.history = history || { dates: {} };
+    if (trends) {
+      state.trends = trends;
+      state.trendsError = '';
+    }
+
+    applyRadar();
+    renderTrends();
+
+    const stampBits = [];
+    if (state.radar?.generated_at_label) stampBits.push(`키워드 ${state.radar.generated_at_label}`);
+    if (state.trends?.generated_at_label) stampBits.push(`이슈 ${state.trends.generated_at_label}`);
+    const stamp = stampBits.join(' · ');
+    const same = before.radar === (state.radar?.generated_at_label || '') &&
+      before.trends === (state.trends?.generated_at_label || '');
+    toast(same
+      ? `이미 최신 데이터예요 (${stamp})`
+      : `방금 최신 데이터로 불러왔어요 (${stamp})`);
+  } catch (err) {
+    console.error(err);
+    toast('새로고침에 실패했어요. 잠시 뒤 다시 눌러 주세요.');
+  } finally {
+    refreshing = false;
+    btn.disabled = false;
+    btn.classList.remove('is-loading');
+  }
 }
 
 /* ── 필터 ───────────────────────────────────────────────── */
@@ -740,9 +806,8 @@ function renderWeek() {
 /* ── 🔥 실시간 이슈 (docs/data/trends.json) ───────────────── */
 async function loadTrendsData() {
   try {
-    const res = await fetch(`data/trends.json?v=${Date.now()}`);
-    if (!res.ok) throw new Error(`trends.json ${res.status}`);
-    state.trends = await res.json();
+    state.trends = await fetchJsonNoStore('data/trends.json');
+    state.trendsError = '';
   } catch (err) {
     state.trends = null;
     state.trendsError = '실시간 데이터가 아직 없습니다. blog-keyword-radar에서 scripts/fetch_trends.py를 먼저 실행해 주세요.';
@@ -764,11 +829,104 @@ function srcNote(src) {
 }
 
 function renderTrends() {
+  renderShortents();
   renderGoogle();
   renderDaumTrends();
   renderDaumNews();
   renderNateTabs();
   renderNate();
+}
+
+/* 📱 네이버 숏텐츠 (m.naver.com 숏텐츠 NOW — AI 집계 토픽 20건) */
+function renderShortents() {
+  const list = $('#shortentsList');
+  if (!list) return;
+  const ns = state.trends?.naver_shortents;
+  const items = ns?.items || [];
+  const note = $('#shortentsNote');
+  const catsWrap = $('#shortentsCats');
+  const badge = $('#shortentsNow');
+
+  if (badge) badge.textContent = ns?.category || 'NOW';
+
+  // 분야 필터: 실제 데이터에 있는 분야만
+  const cats = [];
+  for (const it of items) {
+    if (it.category && !cats.includes(it.category)) cats.push(it.category);
+  }
+  if (state.shortentsCat !== '전체' && !cats.includes(state.shortentsCat)) {
+    state.shortentsCat = '전체';
+  }
+  if (catsWrap) {
+    catsWrap.hidden = cats.length < 2;
+    catsWrap.innerHTML = cats.length < 2
+      ? ''
+      : ['전체', ...cats]
+          .map(
+            (c) =>
+              `<button class="pill${c === state.shortentsCat ? ' is-on' : ''}" data-shortents-cat="${esc(c)}">${esc(c)}</button>`
+          )
+          .join('');
+  }
+
+  if (!items.length) {
+    note.textContent = '';
+    const hintEl = $('#shortentsHint');
+    if (hintEl) hintEl.textContent = '';
+    list.innerHTML = `<li class="empty">${esc(srcNote(ns) || state.trendsError || '네이버 숏텐츠를 받지 못했습니다.')}</li>`;
+    return;
+  }
+
+  const all = state.shortentsCat === '전체' ? items : items.filter((it) => it.category === state.shortentsCat);
+  const SHOW = 10;
+  const shown = state.shortentsMore ? all : all.slice(0, SHOW);
+  // 머리말은 짧게 — 나머지 수집 정보는 카드 아래 한 줄로
+  const countTxt = state.shortentsCat === '전체'
+    ? `${items.length}건`
+    : `${all.length}건 / 전체 ${items.length}건`;
+  note.textContent = [countTxt, ns.period_label ? `${ns.period_label} 집계` : '']
+    .filter(Boolean).join(' · ');
+  const hint = $('#shortentsHint');
+  if (hint) {
+    // status 가 ok 가 아니면(지난 수집값·건너뜀) 그 사정을 아래 줄에 같이 적는다
+    const flag = srcNote(ns);
+    hint.textContent = [ns.update_time_text, trendsStamp(), '출처 네이버 모바일(m.naver.com)', flag]
+      .filter(Boolean).join(' · ');
+  }
+
+  list.innerHTML = shown
+    .map((it, i) => {
+      const idx = items.indexOf(it);
+      return `
+      <li class="trend-item shortents-item">
+        <span class="trend-rank">${i + 1}</span>
+        <div class="trend-body">
+          <div class="trend-top">
+            <a class="trend-kw" href="${esc(it.topic_url || it.url || '#')}" target="_blank" rel="noopener">${esc(it.topic || it.title)}</a>
+            ${it.category ? `<span class="tag-badge">${esc(it.category)}</span>` : ''}
+            ${it.is_new ? '<span class="tag-new">NEW</span>' : ''}
+          </div>
+          <a class="shortents-title" href="${esc(it.url || '#')}" target="_blank" rel="noopener">${esc(it.title)}</a>
+          ${it.channel || it.summary ? `<div class="trend-meta">
+            ${it.channel ? `<span class="press">${esc(it.channel)}</span>` : ''}
+            ${it.summary ? `<span class="shortents-sumy">${esc(it.summary)}</span>` : ''}
+          </div>` : ''}
+          <div class="trend-actions">
+            <a class="btn btn-xs" href="${esc(it.url || it.topic_url || '#')}" target="_blank" rel="noopener">원문 ↗</a>
+            <a class="btn btn-xs" href="${esc(it.blog_url || naverSearchUrl(it.topic || it.title))}" target="_blank" rel="noopener">네이버 블로그 검색 ↗</a>
+            <button class="btn btn-xs btn-copy" data-pack="shortents" data-i="${idx}">소재 팩 복사</button>
+          </div>
+        </div>
+      </li>`;
+    })
+    .join('');
+
+  if (list && all.length > SHOW) {
+    const more = document.createElement('li');
+    more.className = 'more-row shortents-more';
+    more.innerHTML = `<button class="btn" data-shortents-more="1">${state.shortentsMore ? '접기' : `나머지 ${all.length - SHOW}개 더 보기`}</button>`;
+    list.appendChild(more);
+  }
 }
 
 /* 구글 급상승 검색어 */
@@ -995,6 +1153,15 @@ function buildTrendPack(ds) {
     const it = items[i];
     if (!it) return '';
     return wrap(it.title, [`- ${it.title}\n  ${it.url}`], naverSearchUrl(it.title));
+  }
+  if (pack === 'shortents') {
+    const it = t.naver_shortents?.items?.[i];
+    if (!it) return '';
+    const refs = [];
+    if (it.title) refs.push(`- ${it.title}\n  ${it.url || it.topic_url || ''}`);
+    if (it.channel) refs.push(`  · 출처: ${it.channel}`);
+    if (it.summary) refs.push(`  · 요약: ${it.summary}`);
+    return wrap(it.topic || it.title, refs, it.blog_url || naverSearchUrl(it.topic || it.title));
   }
   return '';
 }
@@ -1352,8 +1519,24 @@ function wire() {
     if (kw) openPrompt(kw);
   });
 
-  // 실시간 이슈: 네이트 기준·분야 + 소재 팩 복사
+  // 🔄 새로고침
+  const refreshBtn = $('#refreshBtn');
+  if (refreshBtn) refreshBtn.addEventListener('click', reloadAll);
+
+  // 실시간 이슈: 숏텐츠 분야·네이트 기준/분야 + 소재 팩 복사
   $('#viewTrends').addEventListener('click', (e) => {
+    const sCat = e.target.closest('[data-shortents-cat]');
+    if (sCat) {
+      state.shortentsCat = sCat.dataset.shortentsCat;
+      state.shortentsMore = false;
+      renderShortents();
+      return;
+    }
+    if (e.target.closest('[data-shortents-more]')) {
+      state.shortentsMore = !state.shortentsMore;
+      renderShortents();
+      return;
+    }
     const tabBtn = e.target.closest('[data-nate-tab]');
     if (tabBtn) {
       state.nateTab = tabBtn.dataset.nateTab;

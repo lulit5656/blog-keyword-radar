@@ -1,15 +1,16 @@
 {
- "generated_at": "2026-11-28T18:27:26+0900",
- "generated_at_label": "2026-11-28 18:27",
+ "generated_at": "2026-11-28T19:28:56+0900",
+ "generated_at_label": "2026-11-28 19:28",
  "date": "2026-11-28",
  "date_label": "11월 28일",
- "elapsed_s": 28.0,
+ "elapsed_s": 31.4,
  "stats": {
   "google": 10,
   "nate": 225,
   "nate_pages": "15/15",
   "daum_trends": 15,
-  "daum_news": 10
+  "daum_news": 10,
+  "naver_shortents": 20
  },
  "google": {
   "status": "ok",
@@ -19,60 +20,174 @@
   "items": [
    {
     "rank": 1,
+    "keyword": "욕망의 덫",
+    "traffic": "200+",
+    "published_at": "2026-11-28T18:20:00+09:00",
+    "published_label": "11/28 18:20",
+    "news": [
+     {
+      "title": "'욕망의 덫' 전혜원, 희귀 혈액형 Rh-A형으로 출생의 비밀 알았다",
+      "url": "https://www.gukjenews.com/news/articleView.html?idxno=3764239",
+      "source": "국제뉴스"
+     },
+     {
+      "title": "‘욕망의 덫’ 전혜원, 고은설 둘러싼 견제 속 관계 변화",
+      "url": "https://www.jejutwn.com/news/article.html?no=464939",
+      "source": "제주교통복지신문"
+     },
+     {
+      "title": "‘욕망의 덫’ 67회, 장서희 돈 봉투 내밀었다…윤해영 도청 장치에 대화 녹음됐다",
+      "url": "https://www.wikitree.co.kr/articles/1178578",
+      "source": "위키트리"
+     }
+    ],
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%9A%95%EB%A7%9D%EC%9D%98%20%EB%8D%AB",
+    "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%EC%9A%95%EB%A7%9D%EC%9D%98%20%EB%8D%AB"
+   },
+   {
+    "rank": 2,
+    "keyword": "서울역",
+    "traffic": "1000+",
+    "published_at": "2026-11-28T18:10:00+09:00",
+    "published_label": "11/28 18:10",
+    "news": [
+     {
+      "title": "[속보] 철도노조 준법투쟁 첫 주말…\"전철 105대 20분 이상 지연\"",
+      "url": "https://www.yna.co.kr/view/AKR20261128046800063",
+      "source": "연합뉴스"
+     },
+     {
+      "title": "철도노조 준법투쟁 후 첫 주말…\"광역전철 105대 지연\"",
+      "url": "https://www.yonhapnewstv.co.kr/news/AKR202611281906356Zk",
+      "source": "연합뉴스TV"
+     },
+     {
+      "title": "1부 오늘의 주요뉴스",
+      "url": "https://imnews.imbc.com/replay/2026/nwtoday/article/6869234_37012.html",
+      "source": "MBC 뉴스"
+     }
+    ],
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%84%9C%EC%9A%B8%EC%97%AD",
+    "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%EC%84%9C%EC%9A%B8%EC%97%AD"
+   },
+   {
+    "rank": 3,
+    "keyword": "국가유공자",
+    "traffic": "200+",
+    "published_at": "2026-11-28T17:50:00+09:00",
+    "published_label": "11/28 17:50",
+    "news": [
+     {
+      "title": "부산보훈청·한전 부울본부, 국가유공자 제146·147호 '보비하우스' 오픈",
+      "url": "https://www.gukjenews.com/news/articleView.html?idxno=3765998",
+      "source": "국제뉴스"
+     },
+     {
+      "title": "참전유공자 유족 주택 새 단장…HF `아너하우스` 헌정",
+      "url": "https://www.imaeil.com/page/view/2026112523472006495",
+      "source": "매일신문"
+     },
+     {
+      "title": "국가유공자 주거환경 개선 ‘아너하우스’ 헌정식 경북 김천서 개최",
+      "url": "http://seonamtoday.com/news/view.php?idx=56389",
+      "source": "서남투데이"
+     }
+    ],
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EA%B5%AD%EA%B0%80%EC%9C%A0%EA%B3%B5%EC%9E%90",
+    "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%EA%B5%AD%EA%B0%80%EC%9C%A0%EA%B3%B5%EC%9E%90"
+   },
+   {
+    "rank": 4,
+    "keyword": "開票",
+    "traffic": "200+",
+    "published_at": "2026-11-28T17:30:00+09:00",
+    "published_label": "11/28 17:30",
+    "news": [],
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%E9%96%8B%E7%A5%A8",
+    "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%E9%96%8B%E7%A5%A8"
+   },
+   {
+    "rank": 5,
+    "keyword": "북항친수공원",
+    "traffic": "200+",
+    "published_at": "2026-11-28T17:30:00+09:00",
+    "published_label": "11/28 17:30",
+    "news": [
+     {
+      "title": "‘부캉이’ 재진입 차단시설 12월1일 철거…“따뜻한 남쪽 바다서 잘 지내니”",
+      "url": "https://www.khan.co.kr/article/202611281006001",
+      "source": "경향신문"
+     },
+     {
+      "title": "부산 북항 친수공원 상어 '부캉이' 차단막 내달 1일 철거",
+      "url": "https://www.yna.co.kr/view/AKR20261127075100051",
+      "source": "연합뉴스"
+     },
+     {
+      "title": "’부캉이’ 떠나자 부산 북항 방문객 예전 수준으로 ’뚝’",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261127052832PdA",
+      "source": "연합뉴스TV"
+     }
+    ],
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%B6%81%ED%95%AD%EC%B9%9C%EC%88%98%EA%B3%B5%EC%9B%90",
+    "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%EB%B6%81%ED%95%AD%EC%B9%9C%EC%88%98%EA%B3%B5%EC%9B%90"
+   },
+   {
+    "rank": 6,
     "keyword": "박정우",
-    "traffic": "100+",
+    "traffic": "200+",
     "published_at": "2026-11-28T17:20:00+09:00",
     "published_label": "11/28 17:20",
     "news": [
      {
-      "title": "KIA 내부 FA 초대형 변수 등장! 'MVP' 韓슈퍼스타 간절히 외쳤다 \"김태군-김호령 꼭 필요한 선배들, 계약해주세요\"",
-      "url": "https://www.chosun.com/sports/baseball/2026/11/27/GQYDOMZTMQ4WEMRVHA4GCYLDMI/",
-      "source": "조선일보"
+      "title": "[부고] 박정우(프로야구 KIA 타이거즈 외야수)씨 조모상",
+      "url": "https://www.public25.com/news/articleView.html?idxno=59262",
+      "source": "퍼블릭타임스"
      },
      {
-      "title": "이범호 계약 기간 마지막 해, FA 선물은 있을까… 이범호가 아닌 KIA를 위해 필요하다",
-      "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022306",
-      "source": "SPOTV NEWS"
+      "title": "[부고] 박정우 씨(프로야구 KIA 타이거즈 선수) 조모상",
+      "url": "http://www.ksw-news.com/news/articleView.html?idxno=3068749",
+      "source": "한국사회복지저널"
      },
      {
-      "title": "외야 FA 풍년에도 구자욱에만 쏠린 시선…더 아쉬운 김호령의 '가을 침묵'",
-      "url": "https://www.newsis.com/view/NISX20261126_0003884011",
-      "source": "뉴시스"
+      "title": "[부고] 박정우(KIA타이거즈 외야수)씨 조모상",
+      "url": "https://www.public25.com/news/articleView.html?idxno=59258",
+      "source": "퍼블릭타임스"
      }
     ],
     "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%B0%95%EC%A0%95%EC%9A%B0",
     "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%EB%B0%95%EC%A0%95%EC%9A%B0"
    },
    {
-    "rank": 2,
+    "rank": 7,
     "keyword": "fc 서울 대 대전 하나 시티즌 순위",
     "traffic": "10000+",
     "published_at": "2026-11-28T16:10:00+09:00",
     "published_label": "11/28 16:10",
     "news": [
      {
-      "title": "FC서울 '우승 파티'서 대전 4-1 제압…손정범 첫 멀티골",
-      "url": "https://www.yna.co.kr/view/AKR20261128039000007",
+      "title": "FC서울 우승 파티서 안도의 한숨 쉰 김기동 감독 \"약속 지켰다\"",
+      "url": "https://www.yna.co.kr/view/AKR20261128045000007",
       "source": "연합뉴스"
      },
      {
-      "title": "\"변명의 여지 없는 완패, 내가 부족했다\" 고개 숙인 황선홍 감독, 서울 향해선 \"상대 존중해야\" [현장 인터뷰]",
-      "url": "https://www.chosun.com/sports/football/2026/11/28/MQZDKZTCGYYWEZJQME2WMYRQGM/",
-      "source": "조선일보"
+      "title": "곤룡포 입은 정승원, '호나우두 머리' 클리말라...10년 기다린 FC서울의 우승 대관식, 이제 8번째 별을 향해 [오!쎈 현장] - 머니투데이",
+      "url": "https://www.mt.co.kr/sports/2026/11/28/202611281600774879O",
+      "source": "머니투데이"
      },
      {
-      "title": "'K리그1 챔피언' 서울, 대전 4-1 꺾고 완벽한 '우승 대관식'",
-      "url": "https://www.newsis.com/view/NISX20261128_0003887129",
-      "source": "뉴시스"
+      "title": "FC서울, 시즌 마지막 홈 경기서 대전 4-1 완파…손정범 첫 멀티골",
+      "url": "https://www.khan.co.kr/article/202611281658001",
+      "source": "경향신문"
      }
     ],
     "blog_url": "https://search.naver.com/search.naver?where=blog&query=fc%20%EC%84%9C%EC%9A%B8%20%EB%8C%80%20%EB%8C%80%EC%A0%84%20%ED%95%98%EB%82%98%20%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%88%9C%EC%9C%84",
     "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=fc%20%EC%84%9C%EC%9A%B8%20%EB%8C%80%20%EB%8C%80%EC%A0%84%20%ED%95%98%EB%82%98%20%EC%8B%9C%ED%8B%B0%EC%A6%8C%20%EC%88%9C%EC%9C%84"
    },
    {
-    "rank": 3,
+    "rank": 8,
     "keyword": "이자",
-    "traffic": "2000+",
+    "traffic": "5000+",
     "published_at": "2026-11-28T15:50:00+09:00",
     "published_label": "11/28 15:50",
     "news": [
@@ -96,7 +211,7 @@
     "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%EC%9D%B4%EC%9E%90"
    },
    {
-    "rank": 4,
+    "rank": 9,
     "keyword": "전현무",
     "traffic": "2000+",
     "published_at": "2026-11-28T15:50:00+09:00",
@@ -122,160 +237,30 @@
     "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%EC%A0%84%ED%98%84%EB%AC%B4"
    },
    {
-    "rank": 5,
-    "keyword": "남승민",
-    "traffic": "200+",
+    "rank": 10,
+    "keyword": "부천 대 김천상무",
+    "traffic": "2000+",
     "published_at": "2026-11-28T15:40:00+09:00",
     "published_label": "11/28 15:40",
     "news": [
      {
-      "title": "남승민, 암투병 母와 함께한 무대…결국 오열 (금타는 금요일)",
-      "url": "https://sports.donga.com/ent/article/all/20261128/135106792/1",
-      "source": "스포츠동아"
-     },
-     {
-      "title": "'금타는 금요일' 손빈아, 주병선 '칠갑산' 열창 후 \"토할 것 같았다\"",
-      "url": "https://www.gukjenews.com/news/articleView.html?idxno=3765521",
-      "source": "국제뉴스"
-     },
-     {
-      "title": "‘금타는 금요일’ 양지은, 훌쩍 큰 유지우 무대에 눈물 펑펑 “아들과 동갑”",
-      "url": "https://enews.imbc.com/News/RetrieveNewsInfo/526291",
-      "source": "iMBC 연예"
-     }
-    ],
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%82%A8%EC%8A%B9%EB%AF%BC",
-    "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%EB%82%A8%EC%8A%B9%EB%AF%BC"
-   },
-   {
-    "rank": 6,
-    "keyword": "매매",
-    "traffic": "1000+",
-    "published_at": "2026-11-28T15:30:00+09:00",
-    "published_label": "11/28 15:30",
-    "news": [
-     {
-      "title": "아파트 매매 계약 칼같이 딱 14.9억 맞췄는데…“주담대는 왜 4억만?”",
-      "url": "https://www.mk.co.kr/news/realestate/12220683",
-      "source": "매일경제"
-     },
-     {
-      "title": "금리 인상까지…서울 집값 ’최장기간 상승’ 꺾일까",
-      "url": "https://www.yonhapnewstv.co.kr/news/MYH20261128085124rMN",
-      "source": "연합뉴스TV"
-     },
-     {
-      "title": "중개업소 창문마다 '급매'…잠실 '엘리트' 30억선 무너졌다[르포]",
-      "url": "https://www.newsis.com/view/NISX20261126_0003885013",
-      "source": "뉴시스"
-     }
-    ],
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%A7%A4%EB%A7%A4",
-    "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%EB%A7%A4%EB%A7%A4"
-   },
-   {
-    "rank": 7,
-    "keyword": "래미안 첼리 투스 아파트",
-    "traffic": "2000+",
-    "published_at": "2026-11-28T15:20:00+09:00",
-    "published_label": "11/28 15:20",
-    "news": [
-     {
-      "title": "\"100억 찍으면 팔겠다\"던 95년생…SK하닉 팔아 용산 아파트 샀다",
-      "url": "https://www.edaily.co.kr/News/Read?newsId=01328406645649984&mediaCodeNo=257",
-      "source": "이데일리"
-     },
-     {
-      "title": "SK하이닉스 고점에 팔아 100억…95년생이 산 용산 아파트는",
-      "url": "https://www.newsis.com/view/NISX20261127_0003886422",
-      "source": "뉴시스"
-     },
-     {
-      "title": "주식 2000만원서 “100억 찍으면 팔겠다”던 95년생…'폭락 직전' SK하닉 팔고 50억 집 샀다",
-      "url": "https://www.etnews.com/20261127000350",
-      "source": "전자신문"
-     }
-    ],
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%9E%98%EB%AF%B8%EC%95%88%20%EC%B2%BC%EB%A6%AC%20%ED%88%AC%EC%8A%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8",
-    "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%EB%9E%98%EB%AF%B8%EC%95%88%20%EC%B2%BC%EB%A6%AC%20%ED%88%AC%EC%8A%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8"
-   },
-   {
-    "rank": 8,
-    "keyword": "한남동",
-    "traffic": "200+",
-    "published_at": "2026-11-28T15:20:00+09:00",
-    "published_label": "11/28 15:20",
-    "news": [
-     {
-      "title": "\"잘 샀다\" 했던 한남동 건물, 새 주인은 '빌보드 1위 가수'",
-      "url": "https://www.newsis.com/view/NISX20261125_0003882856",
-      "source": "뉴시스"
-     },
-     {
-      "title": "BTS 진, 한남동 꼬마빌딩 96억 원에 전액 현금 매입",
-      "url": "https://www.christiandaily.co.kr/news/168186",
-      "source": "기독일보"
-     },
-     {
-      "title": "BTS 진, 96억원대 한남동 빌딩 매입…'지니빌딩' 이름 붙여",
-      "url": "https://newsroom.stockplus.com/news/16573477?news_id=16573477",
-      "source": "증권플러스"
-     }
-    ],
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%ED%95%9C%EB%82%A8%EB%8F%99",
-    "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%ED%95%9C%EB%82%A8%EB%8F%99"
-   },
-   {
-    "rank": 9,
-    "keyword": "공부 의 종말",
-    "traffic": "500+",
-    "published_at": "2026-11-28T15:10:00+09:00",
-    "published_label": "11/28 15:10",
-    "news": [
-     {
-      "title": "“대다수에 공부의 종말 올 겁니다”…AI 과학자가 내다본 교육의 미래",
-      "url": "https://www.hani.co.kr/arti/culture/book/1289514.html",
-      "source": "한겨레"
-     },
-     {
-      "title": "본질에 가까워진다는 것",
-      "url": "https://brunch.co.kr/@linea/154",
-      "source": "브런치"
-     },
-     {
-      "title": "[신간] AI 잘 쓰는 아이가 이깁니다",
-      "url": "http://www.ksw-news.com/news/articleView.html?idxno=3067715",
-      "source": "한국사회복지저널"
-     }
-    ],
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EA%B3%B5%EB%B6%80%20%EC%9D%98%20%EC%A2%85%EB%A7%90",
-    "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%EA%B3%B5%EB%B6%80%20%EC%9D%98%20%EC%A2%85%EB%A7%90"
-   },
-   {
-    "rank": 10,
-    "keyword": "신민아",
-    "traffic": "200+",
-    "published_at": "2026-11-28T14:40:00+09:00",
-    "published_label": "11/28 14:40",
-    "news": [
-     {
-      "title": "[Y터뷰] '재혼 황후' 신민아 \"주체적인 나비에 매력적…남편 김우빈도 빠져들어\"",
-      "url": "https://www.ytn.co.kr/_ln/0117_202611271355049956",
-      "source": "YTN"
-     },
-     {
-      "title": "신민아 \"K-로판의 출발점, 왕관의 무게 견뎌야 했죠\"",
-      "url": "https://www.yna.co.kr/view/AKR20261127118300005",
-      "source": "연합뉴스"
-     },
-     {
-      "title": "'신혼' 신민아 \"♥김우빈, 날 '나비에'라고 불러…완전 팬\" - 머니투데이",
-      "url": "https://www.mt.co.kr/entertainment/2026/11/27/2026112715291653295",
+      "title": "'카즈 퇴장·바사니 부상' 부천, 한지호 은퇴 경기 아쉬운 패배...홈 최종전서 '강주혁 1골 1도움' 김천에 1-2 덜미[오!쎈 부천] - 머니투데이",
+      "url": "https://www.mt.co.kr/sports/2026/11/28/202611281627779969O",
       "source": "머니투데이"
+     },
+     {
+      "title": "'수술 딛고 시즌 첫 골' 강주혁 향한 주승진 감독의 축하...\"시련 겪고 성숙해졌다, 앞으로 더 잘할 것\"[현장 인터뷰]",
+      "url": "https://www.chosun.com/sports/football/2026/11/28/GIYDKYLGMQ2TSNTFMQZWINRWHA/",
+      "source": "조선일보"
+     },
+     {
+      "title": "\"올해까지만 내 역할\" 작별 앞둔 주승진 김천 감독...\"K리그에서 더 많은 경험 쌓고, 연속성 가져가고 싶다\"[현장 인터뷰]",
+      "url": "https://www.koreadaily.com/article/20261127232806219",
+      "source": "미주중앙일보"
      }
     ],
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%8B%A0%EB%AF%BC%EC%95%84",
-    "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%EC%8B%A0%EB%AF%BC%EC%95%84"
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%B6%80%EC%B2%9C%20%EB%8C%80%20%EA%B9%80%EC%B2%9C%EC%83%81%EB%AC%B4",
+    "trends_url": "https://trends.google.com/trends/explore?geo=KR&q=%EB%B6%80%EC%B2%9C%20%EB%8C%80%20%EA%B9%80%EC%B2%9C%EC%83%81%EB%AC%B4"
    }
   ]
  },
@@ -328,30 +313,30 @@
        },
        {
         "rank": 2,
-        "title": "워터밤 여신→충격 '뱃살' 근황…'33세' 女가수, 두 달만 무려 '10k...",
-        "press": "MHN스포츠",
+        "title": "\"일본 가서 나라망신\"…'스시자로' 대마도 원정대, 새치기에 쓰레기투...",
+        "press": "파이낸셜뉴스",
         "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n07706?mid=n1008",
+        "url": "https://news.nate.com/view/20261128n06775?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 3,
-        "title": "\"시험지 더럽다\"며 담임 머리채 잡은 초등생…영상 공개에 부모가 낸 ...",
-        "press": "매일경제",
+        "title": "'임신 8개월' 승리 20대 아내, 초음파 들고 얼굴 직접 공개?…AI 조...",
+        "press": "OSEN",
         "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n06046?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n08884?mid=n1008",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 4,
-        "title": "\"새벽 3시 호텔서 성폭행당했다\" 112 구조 요청…경찰 수사 뒤 드러난 ...",
-        "press": "서울신문",
+        "title": "워터밤 여신→충격 '뱃살' 근황…'33세' 女가수, 두 달만 무려 '10k...",
+        "press": "MHN스포츠",
         "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n02992?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n07706?mid=n1008",
         "desc": "",
         "emotion": null,
         "change": "same"
@@ -368,100 +353,100 @@
        },
        {
         "rank": 6,
-        "title": "\"삼성전자 7만원도 바닥 아니다\"…이대로 가다가는 '섬뜩 경고'",
-        "press": "한국경제TV",
+        "title": "\"시험지 더럽다\"며 담임 머리채 잡은 초등생…영상 공개에 부모가 낸 진정 ...",
+        "press": "매일경제",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n03241?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n06046?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 7,
-        "title": "'낙태·데이트 폭력 의혹' 홍민기 전 연인 실종…아직 발견 못 해",
-        "press": "헤럴드경제",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n08160?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "up"
-       },
-       {
-        "rank": 8,
         "title": "\"고생하신다\" 음료 건네던 고깃집…단체 손님 정체 알고 '뭉클'",
         "press": "연합뉴스TV",
         "date": "",
         "url": "https://news.nate.com/view/20261128n01474?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "down"
+        "change": "up"
        },
        {
-        "rank": 9,
+        "rank": 8,
         "title": "식당서 서빙 로봇과 '쾅'…펄펄 끓는 갈비탕에 2도 화상(영상)",
         "press": "뉴시스",
         "date": "",
         "url": "https://news.nate.com/view/20261128n00033?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 10,
-        "title": "한국 핵잠수함 추진에 \"허락받고 하라\" 딴지 건 중국…美 국무부 \"고유 권...",
-        "press": "서울신문",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n02767?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 11,
-        "title": "이혁, 노라조 왜 탈퇴했나…\"계약서 서명 후 실제 콘셉트 알아\" (백투더뮤...",
-        "press": "뉴스엔",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n07343?mid=n1008",
-        "desc": "",
-        "emotion": null,
         "change": "up"
        },
        {
-        "rank": 12,
-        "title": "\"일본 가서 나라망신\"…'스시자로' 대마도 원정대, 새치기에 쓰레기투기 '...",
-        "press": "파이낸셜뉴스",
+        "rank": 9,
+        "title": "'낙태·데이트 폭력 의혹' 홍민기 전 연인 실종…아직 발견 못 해",
+        "press": "헤럴드경제",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n06775?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n08160?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "down"
        },
        {
-        "rank": 13,
-        "title": "400명 예매 2초 만에 동났다, 대기자만 9만 명…'강식당' 주인장 강민호가...",
-        "press": "일간스포츠",
+        "rank": 10,
+        "title": "[단독] DL이앤씨 직원들, 한밤 호출 이어 주말에도 불려나왔다",
+        "press": "YTN",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n06202?mid=n1007",
+        "url": "https://news.nate.com/view/20261128n09086?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "up"
        },
        {
-        "rank": 14,
+        "rank": 11,
+        "title": "\"마취 없이 엉덩이살 '싹둑'\" 갓 태어난 새끼까지…옷 만든다고, 이렇게까...",
+        "press": "헤럴드경제",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n08980?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 12,
         "title": "제천 야산 텐트서 백골 시신 발견, 신분증·유서도 없어…경찰 수사",
         "press": "머니투데이",
         "date": "",
         "url": "https://news.nate.com/view/20261128n07711?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "same"
+        "change": "down"
+       },
+       {
+        "rank": 13,
+        "title": "\"새벽 3시 호텔서 성폭행당했다\" 112 구조 요청…경찰 수사 뒤 드러난 반전",
+        "press": "서울신문",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n02992?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "down"
+       },
+       {
+        "rank": 14,
+        "title": "\"삼성전자 7만원도 바닥 아니다\"…이대로 가다가는 '섬뜩 경고'",
+        "press": "한국경제TV",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n03241?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "down"
        },
        {
         "rank": 15,
-        "title": "\"강아지도 경복궁 구경하면 안 돼?\"…견주들 반응은 [이슈톡톡]",
-        "press": "이데일리",
+        "title": "300만원 육박하던 하이닉스가 111만원…결국 꺼낸 '승부수' [분석+]",
+        "press": "한국경제",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n05828?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n08453?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "down"
@@ -491,30 +476,10 @@
         "url": "https://news.nate.com/view/20261128n04664?mid=n1008",
         "desc": "",
         "emotion": null,
-        "change": "up"
+        "change": "same"
        },
        {
         "rank": 3,
-        "title": "이상이, 부친 소유 산·테라스 대저택 공개→유재석 \"형!\" 급태세전환",
-        "press": "스포츠조선",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n06423?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "down"
-       },
-       {
-        "rank": 4,
-        "title": "'백혈병 투병' 차현승 맞아?…완치 11개월 만에 변신 성공→'근육美' ...",
-        "press": "TV리포트",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n07450?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "up"
-       },
-       {
-        "rank": 5,
         "title": "53세 전도연, 인공 시술 없는 '눈가 주름-치아 변색'으로 증명한 자연...",
         "press": "스포티비뉴스",
         "date": "2026-11-28",
@@ -524,57 +489,107 @@
         "change": "up"
        },
        {
-        "rank": 6,
-        "title": "가수 나미애, 61세에 생애 첫 결혼…작곡가와 늦사랑 결실",
-        "press": "스포츠조선",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n07278?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "up"
-       },
-       {
-        "rank": 7,
-        "title": "\"대본 못 외울까봐\"…췌장암에도 진통제 거부하고 연기했다는 여배우 ('엄...",
-        "press": "MHN스포츠",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n06471?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "up"
-       },
-       {
-        "rank": 8,
-        "title": "AOA 출신 지민, 속옷만 입고 파격…민망하네 [DA★]",
-        "press": "스포츠동아",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n02733?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 9,
-        "title": "이혁, 노라조 왜 탈퇴했나…\"계약서 서명 후 실제 콘셉트 알아\" (백투더뮤...",
+        "rank": 4,
+        "title": "이혁, 노라조 왜 탈퇴했나…\"계약서 서명 후 실제 콘셉트 알아\" (백투...",
         "press": "뉴스엔",
-        "date": "",
+        "date": "2026-11-28",
         "url": "https://news.nate.com/view/20261128n07343?mid=n1008",
         "desc": "",
         "emotion": null,
         "change": "down"
        },
        {
-        "rank": 10,
-        "title": "'서태지·정우성과 인연' 이지아, 후회되는 연애 질문에…\"내가 욕 좀 할 ...",
-        "press": "TV리포트",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n06195?mid=n1008",
+        "rank": 5,
+        "title": "'故 박동빈 아내' 이상이, 사별 7개월 만 배우 복귀…'왼손 피아니스트...",
+        "press": "일간스포츠",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n06240?mid=n1008",
         "desc": "",
         "emotion": null,
         "change": "up"
        },
        {
+        "rank": 6,
+        "title": "'백혈병 투병' 차현승 맞아?…완치 11개월 만에 변신 성공→'근육美' 자랑...",
+        "press": "TV리포트",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n07450?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "down"
+       },
+       {
+        "rank": 7,
+        "title": "\"껍데기가 아깝다\"…라이즈 성찬, 명품 매장서 코 후비다 포착? 과거 영상...",
+        "press": "MK스포츠",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n08309?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "up"
+       },
+       {
+        "rank": 8,
+        "title": "이상이, 부친 소유 산·테라스 대저택 공개→유재석 \"형!\" 급태세전환",
+        "press": "스포츠조선",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n06423?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "down"
+       },
+       {
+        "rank": 9,
+        "title": "AOA 출신 지민, 속옷만 입고 파격…민망하네 [DA★]",
+        "press": "스포츠동아",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n02733?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "up"
+       },
+       {
+        "rank": 10,
+        "title": "\"대본 못 외울까봐\"…췌장암에도 진통제 거부하고 연기했다는 여배우 ('엄...",
+        "press": "MHN스포츠",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n06471?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "down"
+       },
+       {
         "rank": 11,
+        "title": "가수 나미애, 61세에 생애 첫 결혼…작곡가와 늦사랑 결실",
+        "press": "스포츠조선",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n07278?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "down"
+       },
+       {
+        "rank": 12,
+        "title": "'임신 8개월' 승리 20대 아내, 초음파 들고 얼굴 직접 공개?…AI 조작설...",
+        "press": "OSEN",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n08884?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 13,
+        "title": "\"같은 사람 맞아?\" 심각한 얼굴 노화 누군가 했더니…결국 '이효리'까지 소...",
+        "press": "헤럴드뮤즈",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n08196?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "down"
+       },
+       {
+        "rank": 14,
         "title": "\"S.E.S. 슈 맞아?\" 지나 이어 '고속 노화' 화제…요정 시절과 사뭇 다른 ...",
         "press": "MK스포츠",
         "date": "",
@@ -584,41 +599,11 @@
         "change": "down"
        },
        {
-        "rank": 12,
-        "title": "'시그널 조진웅 父' 이문수, 향년 76세 폐암으로 별세…오늘(28일) 1주기[...",
-        "press": "스타뉴스",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n05292?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "up"
-       },
-       {
-        "rank": 13,
+        "rank": 15,
         "title": "'39세' 女배우, 도로변서 '사과 판매' 나섰다…\"진상 손님과 싸워\" [MHN:...",
         "press": "MHN스포츠",
         "date": "",
         "url": "https://news.nate.com/view/20261128n04310?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "down"
-       },
-       {
-        "rank": 14,
-        "title": "'현아 결별' 던, 전 여친에 프러포즈도 했는데…\"지금은 비혼\" 의미심장 [...",
-        "press": "OSEN",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n02870?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "up"
-       },
-       {
-        "rank": 15,
-        "title": "성시경, 너무 승승장구한 탓일까…19년 전 자신이 싫어했던 사람 됐다[이...",
-        "press": "스포티비뉴스",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n03560?mid=n1008",
         "desc": "",
         "emotion": null,
         "change": "down"
@@ -632,20 +617,20 @@
       "items": [
        {
         "rank": 1,
-        "title": "400명 예매 2초 만에 동났다, 대기자만 9만 명…'강식당' 주인장 강민...",
-        "press": "일간스포츠",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n06202?mid=n1007",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 2,
         "title": "'FA' 구자욱-원태인 향한 강민호의 진심 \"돈만 많이 받는다고 행복하...",
         "press": "스타뉴스",
         "date": "2026-11-28",
         "url": "https://news.nate.com/view/20261128n06575?mid=n1007",
+        "desc": "",
+        "emotion": null,
+        "change": "up"
+       },
+       {
+        "rank": 2,
+        "title": "400명 예매 2초 만에 동났다, 대기자만 9만 명…'강식당' 주인장 강민...",
+        "press": "일간스포츠",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n06202?mid=n1007",
         "desc": "",
         "emotion": null,
         "change": "same"
@@ -658,57 +643,57 @@
         "url": "https://news.nate.com/view/20261128n04408?mid=n1007",
         "desc": "",
         "emotion": null,
-        "change": "same"
+        "change": "up"
        },
        {
         "rank": 4,
-        "title": "\"이건 반칙이야!\" 학부모 야구대회에 나타나 홈런에 빠던→MVP까지 ...",
+        "title": "\"한 달 복귀는 예상 못했다\"…'보복운전 논란' 김영광, 팬들도 당황한...",
         "press": "엑스포츠뉴스",
         "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n05841?mid=n1007",
+        "url": "https://news.nate.com/view/20261128n08259?mid=n1007",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 5,
-        "title": "손연재, '9살 연상 남편♥'과 30억 기부 후…즐거운 카페 데이트 근황 ...",
-        "press": "스타뉴스",
+        "title": "[오피셜] 신지아, 피겨 그랑프리 여자 싱글 '金메달' 대형 쾌거!…日...",
+        "press": "엑스포츠뉴스",
         "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n06290?mid=n1007",
+        "url": "https://news.nate.com/view/20261128n08916?mid=n1007",
         "desc": "",
         "emotion": null,
-        "change": "same"
+        "change": "down"
        },
        {
         "rank": 6,
-        "title": "KIA서 빅리거 배출하나 했더니, 'MVP' 김도영 왜 이런 충격 선언을 \"해...",
-        "press": "OSEN",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n02926?mid=n1007",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 7,
         "title": "'SON 단짝' 부앙가 '오피셜' 폭탄 발언, 손흥민 저격인가…\"재능만으로는...",
         "press": "스포츠조선",
         "date": "",
         "url": "https://news.nate.com/view/20261128n07813?mid=n1007",
         "desc": "",
         "emotion": null,
-        "change": "same"
+        "change": "up"
+       },
+       {
+        "rank": 7,
+        "title": "손연재, '9살 연상 남편♥'과 30억 기부 후…즐거운 카페 데이트 근황 공개...",
+        "press": "스타뉴스",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n06290?mid=n1007",
+        "desc": "",
+        "emotion": null,
+        "change": "down"
        },
        {
         "rank": 8,
-        "title": "초대박! '천하장사' 강호동, 아들은 확실히 다르다…2009년생 강시후, 짧은...",
+        "title": "박문성, 이승우 향해 일침, 상대 선수 멱살 잡는 행위? \"뭐라고 해도 실드...",
         "press": "스포탈코리아",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n01625?mid=n1007",
+        "url": "https://news.nate.com/view/20261128n04541?mid=n1007",
         "desc": "",
         "emotion": null,
-        "change": "same"
+        "change": "up"
        },
        {
         "rank": 9,
@@ -722,16 +707,6 @@
        },
        {
         "rank": 10,
-        "title": "박문성, 이승우 향해 일침, 상대 선수 멱살 잡는 행위? \"뭐라고 해도 실드...",
-        "press": "스포탈코리아",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n04541?mid=n1007",
-        "desc": "",
-        "emotion": null,
-        "change": "down"
-       },
-       {
-        "rank": 11,
         "title": "\"삼겹살 보단 목살, 라면은 건면만\" 美日 감탄한 이유 있었네! '근육질 몸...",
         "press": "스포탈코리아",
         "date": "",
@@ -741,17 +716,37 @@
         "change": "up"
        },
        {
-        "rank": 12,
-        "title": "\"부모님도 욕먹지 말고 가만히 있으라고 하시더라\" 양의지 깜짝 FA 신청...",
-        "press": "마이데일리",
+        "rank": 11,
+        "title": "초대박! '천하장사' 강호동, 아들은 확실히 다르다…2009년생 강시후, 짧은...",
+        "press": "스포탈코리아",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n07788?mid=n1007",
+        "url": "https://news.nate.com/view/20261128n01625?mid=n1007",
         "desc": "",
         "emotion": null,
         "change": "up"
        },
        {
+        "rank": 12,
+        "title": "\"이건 반칙이야!\" 학부모 야구대회에 나타나 홈런에 빠던→MVP까지 싹쓸...",
+        "press": "엑스포츠뉴스",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n05841?mid=n1007",
+        "desc": "",
+        "emotion": null,
+        "change": "down"
+       },
+       {
         "rank": 13,
+        "title": "최민정 무섭다! 16번 뛰어서 16번 모두 1위…이런 선수가 태극마크 반납한...",
+        "press": "스포티비뉴스",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n09074?mid=n1007",
+        "desc": "",
+        "emotion": null,
+        "change": "down"
+       },
+       {
+        "rank": 14,
         "title": "와! '이게 무슨 일?' KIA 홈구장 확 달라진다!…잔디 교체→관중석 계단 ...",
         "press": "엑스포츠뉴스",
         "date": "",
@@ -761,24 +756,14 @@
         "change": "up"
        },
        {
-        "rank": 14,
-        "title": "'도대체 은퇴 왜 하나요?' 최민정, 월드투어 4개 대회 연속 1000m 금메달,...",
-        "press": "스포탈코리아",
+        "rank": 15,
+        "title": "\"부모님도 욕먹지 말고 가만히 있으라고 하시더라\" 양의지 깜짝 FA 신청...",
+        "press": "마이데일리",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n07995?mid=n1007",
+        "url": "https://news.nate.com/view/20261128n07788?mid=n1007",
         "desc": "",
         "emotion": null,
         "change": "down"
-       },
-       {
-        "rank": 15,
-        "title": "조나현 치어리더 '사복패션 어때요'[엑's HD포토]",
-        "press": "엑스포츠뉴스",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n04373?mid=n1007",
-        "desc": "",
-        "emotion": null,
-        "change": "up"
        }
       ]
      },
@@ -799,33 +784,33 @@
        },
        {
         "rank": 2,
-        "title": "\"삼성전자 7만원도 바닥 아니다\"…이대로 가다가는 '섬뜩 경고'",
-        "press": "한국경제TV",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n03241?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 3,
         "title": "300만원 육박하던 하이닉스가 111만원…결국 꺼낸 '승부수' [분석+]",
         "press": "한국경제",
         "date": "2026-11-28",
         "url": "https://news.nate.com/view/20261128n08453?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "same"
+        "change": "up"
+       },
+       {
+        "rank": 3,
+        "title": "\"삼성전자 7만원도 바닥 아니다\"…이대로 가다가는 '섬뜩 경고'",
+        "press": "한국경제TV",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n03241?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "down"
        },
        {
         "rank": 4,
-        "title": "현대차 100만원 간다며 70만원에도 안 팔았는데…5억 '몰빵' 고민에 김...",
-        "press": "아시아경제",
+        "title": "\"부동산 무너져야 한국 산다, 일본식 불황 확신\"…직장인 섬뜩 경고 시...",
+        "press": "뉴스1",
         "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n05977?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n01099?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "up"
+        "change": "same"
        },
        {
         "rank": 5,
@@ -835,27 +820,27 @@
         "url": "https://news.nate.com/view/20261128n03481?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "down"
+        "change": "same"
        },
        {
         "rank": 6,
-        "title": "\"부동산 무너져야 한국 산다, 일본식 불황 확신\"…직장인 섬뜩 경고 시끌",
-        "press": "뉴스1",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n01099?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "down"
-       },
-       {
-        "rank": 7,
         "title": "\"중국 냄새만 풍겨도 거래중단\" 엔비디아 결단…中 AI독립 빨라질까",
         "press": "매일경제",
         "date": "",
         "url": "https://news.nate.com/view/20261128n01747?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "down"
+        "change": "same"
+       },
+       {
+        "rank": 7,
+        "title": "현대차 100만원 간다며 70만원에도 안 팔았는데…5억 '몰빵' 고민에 김구라...",
+        "press": "아시아경제",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n05977?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
        },
        {
         "rank": 8,
@@ -865,40 +850,20 @@
         "url": "https://news.nate.com/view/20261128n03865?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "up"
+        "change": "same"
        },
        {
         "rank": 9,
-        "title": "\"삼전닉스 주식 말고 이걸 샀어야\"…50만원짜리가 200만원 됐다[이슈속으로...",
-        "press": "머니투데이",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n02985?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "up"
-       },
-       {
-        "rank": 10,
-        "title": "\"사람이 없다\"…대규모 예산 투입에도 텅 빈 '4대 유령도시' 어디?",
-        "press": "뉴시스",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n00044?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "up"
-       },
-       {
-        "rank": 11,
         "title": "\"2달 만에 11억 날아갔다\"…90% 폭락에 '전세→월세' 간다는 서학개미 고백...",
         "press": "파이낸셜뉴스",
         "date": "",
         "url": "https://news.nate.com/view/20261128n06777?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "down"
+        "change": "same"
        },
        {
-        "rank": 12,
+        "rank": 10,
         "title": "\"광장시장, 진심 왜 가요?\"…바가지 요금·똑같은 메뉴에 200억 증발",
         "press": "매일경제",
         "date": "",
@@ -908,27 +873,37 @@
         "change": "same"
        },
        {
-        "rank": 13,
+        "rank": 11,
+        "title": "\"사람이 없다\"…대규모 예산 투입에도 텅 빈 '4대 유령도시' 어디?",
+        "press": "뉴시스",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n00044?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 12,
         "title": "\"새 아파트에 4억까지 받는다고?\"…집주인들 조용히 웃는 동네 [이슬기의 ...",
         "press": "한국경제",
         "date": "",
         "url": "https://news.nate.com/view/20261128n04163?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "same"
+        "change": "up"
+       },
+       {
+        "rank": 13,
+        "title": "\"삼전닉스 주식 말고 이걸 샀어야\"…50만원짜리가 200만원 됐다[이슈속으로...",
+        "press": "머니투데이",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n02985?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "down"
        },
        {
         "rank": 14,
-        "title": "\"월 100만원 벌어도\" 국민연금 절반 지원…내년 문턱 낮아진다",
-        "press": "이데일리",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n06714?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 15,
         "title": "물에 빠지고, 꽁꽁 얼고…BYD 자동차에 무슨 일이 [아車차]",
         "press": "이데일리",
         "date": "",
@@ -936,6 +911,16 @@
         "desc": "",
         "emotion": null,
         "change": "same"
+       },
+       {
+        "rank": 15,
+        "title": "\"내 아내는 9만5천원 받고 나는 왜 5만원?\"…실손 세대 따라 보험금 달랐다",
+        "press": "매일경제",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n06514?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "up"
        }
       ]
      },
@@ -952,7 +937,7 @@
         "url": "https://news.nate.com/view/20261128n06775?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "up"
+        "change": "same"
        },
        {
         "rank": 2,
@@ -962,60 +947,70 @@
         "url": "https://news.nate.com/view/20261128n06046?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "down"
-       },
-       {
-        "rank": 3,
-        "title": "'낙태·데이트 폭력 의혹' 홍민기 전 연인 실종…아직 발견 못 해",
-        "press": "헤럴드경제",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n08160?mid=n1006",
-        "desc": "",
-        "emotion": null,
         "change": "same"
        },
        {
-        "rank": 4,
-        "title": "\"새벽 3시 호텔서 성폭행당했다\" 112 구조 요청…경찰 수사 뒤 드러난 ...",
-        "press": "서울신문",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n02992?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "down"
-       },
-       {
-        "rank": 5,
+        "rank": 3,
         "title": "\"고생하신다\" 음료 건네던 고깃집…단체 손님 정체 알고 '뭉클'",
         "press": "연합뉴스TV",
         "date": "2026-11-28",
         "url": "https://news.nate.com/view/20261128n01474?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "down"
+        "change": "same"
+       },
+       {
+        "rank": 4,
+        "title": "식당서 서빙 로봇과 '쾅'…펄펄 끓는 갈비탕에 2도 화상(영상)",
+        "press": "뉴시스",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n00033?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 5,
+        "title": "제천 야산 텐트서 백골 시신 발견, 신분증·유서도 없어…경찰 수사",
+        "press": "머니투데이",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n07711?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "up"
        },
        {
         "rank": 6,
-        "title": "식당서 서빙 로봇과 '쾅'…펄펄 끓는 갈비탕에 2도 화상(영상)",
-        "press": "뉴시스",
+        "title": "'낙태·데이트 폭력 의혹' 홍민기 전 연인 실종…아직 발견 못 해",
+        "press": "헤럴드경제",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n00033?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n08160?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "down"
        },
        {
         "rank": 7,
-        "title": "제천 야산 텐트서 백골 시신 발견, 신분증·유서도 없어…경찰 수사",
-        "press": "머니투데이",
+        "title": "\"새벽 3시 호텔서 성폭행당했다\" 112 구조 요청…경찰 수사 뒤 드러난 반전",
+        "press": "서울신문",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n07711?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n02992?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "same"
+        "change": "up"
        },
        {
         "rank": 8,
+        "title": "[단독] DL이앤씨 직원들, 한밤 호출 이어 주말에도 불려나왔다",
+        "press": "YTN",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n09086?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "down"
+       },
+       {
+        "rank": 9,
         "title": "\"강아지도 경복궁 구경하면 안 돼?\"…견주들 반응은 [이슈톡톡]",
         "press": "이데일리",
         "date": "",
@@ -1025,7 +1020,7 @@
         "change": "same"
        },
        {
-        "rank": 9,
+        "rank": 10,
         "title": "산후우울증에 두달 친정 갔다오니…남편·시모 \"집 나가라\"",
         "press": "뉴시스",
         "date": "",
@@ -1035,7 +1030,7 @@
         "change": "same"
        },
        {
-        "rank": 10,
+        "rank": 11,
         "title": "\"성폭행 당했다\" 20대 무고 여성, '집유'로 풀려나",
         "press": "세계일보",
         "date": "",
@@ -1045,7 +1040,7 @@
         "change": "same"
        },
        {
-        "rank": 11,
+        "rank": 12,
         "title": "16년째 쉬고 있는 이유 있었네…'수백억 대박' 원빈의 재테크 안목",
         "press": "매일경제",
         "date": "",
@@ -1055,17 +1050,27 @@
         "change": "same"
        },
        {
-        "rank": 12,
-        "title": "주식으로 100억원 번 95년생 투자 과정 공개…\"사실상 '이것'만 계속 거래\"",
+        "rank": 13,
+        "title": "\"내가 던졌다\" 설치기사에 10㎏ 에어컨 투척해 다치게 한 40대 실형",
         "press": "아시아경제",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n04452?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n06642?mid=n1006",
         "desc": "",
         "emotion": null,
-        "change": "up"
+        "change": "same"
        },
        {
-        "rank": 13,
+        "rank": 14,
+        "title": "화성 동탄서 승용차가 오토바이와 부딪힌뒤 인도 돌진…3명 부상",
+        "press": "연합뉴스",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n01225?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 15,
         "title": "남편을 '재활용'으로 저장한 아내…이혼까지 생각했는데 '반전'",
         "press": "머니투데이",
         "date": "",
@@ -1073,26 +1078,6 @@
         "desc": "",
         "emotion": null,
         "change": "up"
-       },
-       {
-        "rank": 14,
-        "title": "\"내가 던졌다\" 설치기사에 10㎏ 에어컨 투척해 다치게 한 40대 실형",
-        "press": "아시아경제",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n06642?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "down"
-       },
-       {
-        "rank": 15,
-        "title": "한국 여행 첫발 떼자마자 패닉에 빠졌다…서울역, 외국인에겐 '거대한 미로...",
-        "press": "한국일보",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n05031?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
        }
       ]
      }
@@ -1140,6 +1125,16 @@
        },
        {
         "rank": 4,
+        "title": "'故 박동빈 아내' 이상이, 사별 7개월 만 배우 복귀…'왼손 피아니스트...",
+        "press": "일간스포츠",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n06240?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 5,
         "title": "이혁, 노라조 왜 탈퇴했나…\"계약서 서명 후 실제 콘셉트 알아\" (백투...",
         "press": "뉴스엔",
         "date": "2026-11-28",
@@ -1149,21 +1144,11 @@
         "change": "same"
        },
        {
-        "rank": 5,
-        "title": "이상이, 부친 소유 산·테라스 대저택 공개→유재석 \"형!\" 급태세전환",
-        "press": "스포츠조선",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n06423?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
         "rank": 6,
-        "title": "\"시험지 더럽다\"며 담임 머리채 잡은 초등생…영상 공개에 부모가 낸 진정 ...",
-        "press": "매일경제",
+        "title": "[오피셜] 신지아, 피겨 그랑프리 여자 싱글 '金메달' 대형 쾌거!…日 NHK...",
+        "press": "엑스포츠뉴스",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n06046?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n08916?mid=n1007",
         "desc": "",
         "emotion": null,
         "change": "same"
@@ -1180,10 +1165,10 @@
        },
        {
         "rank": 8,
-        "title": "400명 예매 2초 만에 동났다, 대기자만 9만 명…'강식당' 주인장 강민호가...",
-        "press": "일간스포츠",
+        "title": "\"시험지 더럽다\"며 담임 머리채 잡은 초등생…영상 공개에 부모가 낸 진정 ...",
+        "press": "매일경제",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n06202?mid=n1007",
+        "url": "https://news.nate.com/view/20261128n06046?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
@@ -1220,6 +1205,26 @@
        },
        {
         "rank": 12,
+        "title": "아무 이유 없이 설치 기사에 10kg 에어컨 던진 40대…실형 선고",
+        "press": "한국경제TV",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n08256?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 13,
+        "title": "400명 예매 2초 만에 동났다, 대기자만 9만 명…'강식당' 주인장 강민호가...",
+        "press": "일간스포츠",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n06202?mid=n1007",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 14,
         "title": "식당서 서빙 로봇과 '쾅'…펄펄 끓는 갈비탕에 2도 화상(영상)",
         "press": "뉴시스",
         "date": "",
@@ -1229,31 +1234,11 @@
         "change": "same"
        },
        {
-        "rank": 13,
+        "rank": 15,
         "title": "젠슨 황 불륜녀, 무슨 짓을 한거야…중국 시설서 발견된 물건 '충격'",
         "press": "매일경제",
         "date": "",
         "url": "https://news.nate.com/view/20261128n02333?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 14,
-        "title": "\"고생하신다\" 음료 건네던 고깃집…단체 손님 정체 알고 '뭉클'",
-        "press": "연합뉴스TV",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n01474?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 15,
-        "title": "현대차 100만원 간다며 70만원에도 안 팔았는데…5억 '몰빵' 고민에 김구라...",
-        "press": "아시아경제",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n05977?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
@@ -1267,6 +1252,16 @@
       "items": [
        {
         "rank": 1,
+        "title": "'임신 8개월' 승리 20대 아내, 초음파 들고 얼굴 직접 공개?…AI 조...",
+        "press": "OSEN",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n08884?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 2,
         "title": "워터밤 여신→충격 '뱃살' 근황…'33세' 女가수, 두 달만 무려 '10k...",
         "press": "MHN스포츠",
         "date": "2026-11-28",
@@ -1276,7 +1271,27 @@
         "change": "same"
        },
        {
-        "rank": 2,
+        "rank": 3,
+        "title": "'故 박동빈 아내' 이상이, 사별 7개월 만 배우 복귀…'왼손 피아니스트...",
+        "press": "일간스포츠",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n06240?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 4,
+        "title": "김광규, 연희동 자가 마련 후 뜻밖의 이웃…유재석 \"독거 형님들 몰려\"...",
+        "press": "스타뉴스",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n09048?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 5,
         "title": "이혁, 노라조 왜 탈퇴했나…\"계약서 서명 후 실제 콘셉트 알아\" (백투...",
         "press": "뉴스엔",
         "date": "2026-11-28",
@@ -1286,37 +1301,17 @@
         "change": "same"
        },
        {
-        "rank": 3,
-        "title": "이상이, 부친 소유 산·테라스 대저택 공개→유재석 \"형!\" 급태세전환",
-        "press": "스포츠조선",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n06423?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 4,
-        "title": "\"껍데기가 아깝다\"…라이즈 성찬, 명품 매장서 코 후비다 포착? 과거 ...",
+        "rank": 6,
+        "title": "\"껍데기가 아깝다\"…라이즈 성찬, 명품 매장서 코 후비다 포착? 과거 영상...",
         "press": "MK스포츠",
-        "date": "2026-11-28",
+        "date": "",
         "url": "https://news.nate.com/view/20261128n08309?mid=n1008",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
-        "rank": 5,
-        "title": "\"대본 못 외울까봐\"…췌장암에도 진통제 거부하고 연기했다는 여배우 (...",
-        "press": "MHN스포츠",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n06471?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 6,
+        "rank": 7,
         "title": "김가연, 경복궁 한복 대여점 작심 비판…\"엉터리 옷 입혀놓고 한복인 양 홍...",
         "press": "스포츠조선",
         "date": "",
@@ -1326,7 +1321,7 @@
         "change": "same"
        },
        {
-        "rank": 7,
+        "rank": 8,
         "title": "'백혈병 투병' 차현승 맞아?…완치 11개월 만에 변신 성공→'근육美' 자랑...",
         "press": "TV리포트",
         "date": "",
@@ -1336,37 +1331,7 @@
         "change": "same"
        },
        {
-        "rank": 8,
-        "title": "가수 나미애, 61세에 생애 첫 결혼…작곡가와 늦사랑 결실",
-        "press": "스포츠조선",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n07278?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
         "rank": 9,
-        "title": "AOA 출신 지민, 속옷만 입고 파격…민망하네 [DA★]",
-        "press": "스포츠동아",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n02733?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 10,
-        "title": "'가능한 사랑' 전도연 아역이라고?…조유리, 파격적인 핑크 헤어스타일",
-        "press": "마이데일리",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n08483?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 11,
         "title": "53세 전도연, 인공 시술 없는 '눈가 주름-치아 변색'으로 증명한 자연미인 ...",
         "press": "스포티비뉴스",
         "date": "",
@@ -1376,41 +1341,61 @@
         "change": "same"
        },
        {
-        "rank": 12,
-        "title": "\"S.E.S. 슈 맞아?\" 지나 이어 '고속 노화' 화제…요정 시절과 사뭇 다른 ...",
-        "press": "MK스포츠",
+        "rank": 10,
+        "title": "이상이, 부친 소유 산·테라스 대저택 공개→유재석 \"형!\" 급태세전환",
+        "press": "스포츠조선",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n00143?mid=n1008",
+        "url": "https://news.nate.com/view/20261128n06423?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 11,
+        "title": "AOA 출신 지민, 속옷만 입고 파격…민망하네 [DA★]",
+        "press": "스포츠동아",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n02733?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 12,
+        "title": "\"대본 못 외울까봐\"…췌장암에도 진통제 거부하고 연기했다는 여배우 ('엄...",
+        "press": "MHN스포츠",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n06471?mid=n1008",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 13,
-        "title": "'서태지·정우성과 인연' 이지아, 후회되는 연애 질문에…\"내가 욕 좀 할 ...",
-        "press": "TV리포트",
+        "title": "가수 나미애, 61세에 생애 첫 결혼…작곡가와 늦사랑 결실",
+        "press": "스포츠조선",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n06195?mid=n1008",
+        "url": "https://news.nate.com/view/20261128n07278?mid=n1008",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 14,
-        "title": "'39세' 女배우, 도로변서 '사과 판매' 나섰다…\"진상 손님과 싸워\" [MHN:...",
-        "press": "MHN스포츠",
+        "title": "\"같은 사람 맞아?\" 심각한 얼굴 노화 누군가 했더니…결국 '이효리'까지 소...",
+        "press": "헤럴드뮤즈",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n04310?mid=n1008",
+        "url": "https://news.nate.com/view/20261128n08196?mid=n1008",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 15,
-        "title": "40살 지나, 전성기 외모 그리웠나…고속노화 해명 후 과거 영상 소환[Oh!...",
-        "press": "OSEN",
+        "title": "백지영, 60kg 탈출…6kg 빼고 확 달라진 얼굴 \"체지방 엄청 줄어\"",
+        "press": "스포츠조선",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n02309?mid=n1008",
+        "url": "https://news.nate.com/view/20261128n09009?mid=n1008",
         "desc": "",
         "emotion": null,
         "change": "same"
@@ -1424,6 +1409,26 @@
       "items": [
        {
         "rank": 1,
+        "title": "\"한 달 복귀는 예상 못했다\"…'보복운전 논란' 김영광, 팬들도 당황한...",
+        "press": "엑스포츠뉴스",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n08259?mid=n1007",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 2,
+        "title": "[오피셜] 신지아, 피겨 그랑프리 여자 싱글 '金메달' 대형 쾌거!…日...",
+        "press": "엑스포츠뉴스",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n08916?mid=n1007",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 3,
         "title": "400명 예매 2초 만에 동났다, 대기자만 9만 명…'강식당' 주인장 강민...",
         "press": "일간스포츠",
         "date": "2026-11-28",
@@ -1433,31 +1438,11 @@
         "change": "same"
        },
        {
-        "rank": 2,
+        "rank": 4,
         "title": "'SON 단짝' 부앙가 '오피셜' 폭탄 발언, 손흥민 저격인가…\"재능만으...",
         "press": "스포츠조선",
         "date": "2026-11-28",
         "url": "https://news.nate.com/view/20261128n07813?mid=n1007",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 3,
-        "title": "'FA' 구자욱-원태인 향한 강민호의 진심 \"돈만 많이 받는다고 행복하...",
-        "press": "스타뉴스",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n06575?mid=n1007",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 4,
-        "title": "\"이건 반칙이야!\" 학부모 야구대회에 나타나 홈런에 빠던→MVP까지 ...",
-        "press": "엑스포츠뉴스",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n05841?mid=n1007",
         "desc": "",
         "emotion": null,
         "change": "same"
@@ -1474,16 +1459,26 @@
        },
        {
         "rank": 6,
-        "title": "'도대체 은퇴 왜 하나요?' 최민정, 월드투어 4개 대회 연속 1000m 금메달,...",
-        "press": "스포탈코리아",
+        "title": "최민정 무섭다! 16번 뛰어서 16번 모두 1위…이런 선수가 태극마크 반납한...",
+        "press": "스포티비뉴스",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n07995?mid=n1007",
+        "url": "https://news.nate.com/view/20261128n09074?mid=n1007",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 7,
+        "title": "'FA' 구자욱-원태인 향한 강민호의 진심 \"돈만 많이 받는다고 행복하진 않...",
+        "press": "스타뉴스",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n06575?mid=n1007",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 8,
         "title": "아들 생일 때마다 '1억' 기부하던 손연재 부부…이번엔 '30억' 통큰 후원",
         "press": "파이낸셜뉴스",
         "date": "",
@@ -1493,7 +1488,7 @@
         "change": "same"
        },
        {
-        "rank": 8,
+        "rank": 9,
         "title": "\"부모님도 욕먹지 말고 가만히 있으라고 하시더라\" 양의지 깜짝 FA 신청...",
         "press": "마이데일리",
         "date": "",
@@ -1503,37 +1498,17 @@
         "change": "same"
        },
        {
-        "rank": 9,
-        "title": "와! '이게 무슨 일?' KIA 홈구장 확 달라진다!…잔디 교체→관중석 계단 ...",
+        "rank": 10,
+        "title": "조나현 치어리더 '사복패션 어때요'[엑's HD포토]",
         "press": "엑스포츠뉴스",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n07852?mid=n1007",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 10,
-        "title": "'지연과 이혼' 황재균, 손아섭 결혼반지 공격에 받아쳤다…\"나도 없어\"",
-        "press": "스포츠동아",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n02514?mid=n1007",
+        "url": "https://news.nate.com/view/20261128n04373?mid=n1007",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 11,
-        "title": "[포토] 문선민, FC서울 우승 기념하는 '별' 헤어스타일",
-        "press": "스포츠조선",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n07057?mid=n1007",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 12,
         "title": "초대박! '천하장사' 강호동, 아들은 확실히 다르다…2009년생 강시후, 짧은...",
         "press": "스포탈코리아",
         "date": "",
@@ -1543,31 +1518,41 @@
         "change": "same"
        },
        {
-        "rank": 13,
-        "title": "박문성, 이승우 향해 일침, 상대 선수 멱살 잡는 행위? \"뭐라고 해도 실드...",
-        "press": "스포탈코리아",
+        "rank": 12,
+        "title": "\"이건 반칙이야!\" 학부모 야구대회에 나타나 홈런에 빠던→MVP까지 싹쓸...",
+        "press": "엑스포츠뉴스",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n04541?mid=n1007",
+        "url": "https://news.nate.com/view/20261128n05841?mid=n1007",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 13,
+        "title": "안세영 날벼락! 女 단체전 우승 영영 못하나…세계연맹, 중국에 일방적으로...",
+        "press": "엑스포츠뉴스",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n08730?mid=n1007",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 14,
-        "title": "\"가장 섹시한 여자야\"…'팔로워 34만' 英 테니스 스타, 파격 비키니→팬들...",
-        "press": "엑스포츠뉴스",
+        "title": "\"홍명보 나가!\" 김영광 근황 봤더니…터널 굉음 질주, 한 달 만에 싹싹 빌...",
+        "press": "세계일보",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n00659?mid=n1007",
+        "url": "https://news.nate.com/view/20261128n01169?mid=n1007",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 15,
-        "title": "KIA서 빅리거 배출하나 했더니, 'MVP' 김도영 왜 이런 충격 선언을 \"해...",
-        "press": "OSEN",
+        "title": "와! '이게 무슨 일?' KIA 홈구장 확 달라진다!…잔디 교체→관중석 계단 ...",
+        "press": "엑스포츠뉴스",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n02926?mid=n1007",
+        "url": "https://news.nate.com/view/20261128n07852?mid=n1007",
         "desc": "",
         "emotion": null,
         "change": "same"
@@ -1611,6 +1596,16 @@
        },
        {
         "rank": 4,
+        "title": "\"부동산 무너져야 한국 산다, 일본식 불황 확신\"…직장인 섬뜩 경고 시...",
+        "press": "뉴스1",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n01099?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 5,
         "title": "현대차 100만원 간다며 70만원에도 안 팔았는데…5억 '몰빵' 고민에 김...",
         "press": "아시아경제",
         "date": "2026-11-28",
@@ -1620,37 +1615,17 @@
         "change": "same"
        },
        {
-        "rank": 5,
-        "title": "삼성전자 출신 임원도 경고…韓 반도체 웃고 있을 때 아니다 [강경주...",
+        "rank": 6,
+        "title": "삼성전자 출신 임원도 경고…韓 반도체 웃고 있을 때 아니다 [강경주의 테...",
         "press": "한국경제",
-        "date": "2026-11-28",
+        "date": "",
         "url": "https://news.nate.com/view/20261128n03481?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
-        "rank": 6,
-        "title": "\"부동산 무너져야 한국 산다, 일본식 불황 확신\"…직장인 섬뜩 경고 시끌",
-        "press": "뉴스1",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n01099?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
         "rank": 7,
-        "title": "\"중국 냄새만 풍겨도 거래중단\" 엔비디아 결단…中 AI독립 빨라질까",
-        "press": "매일경제",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n01747?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 8,
         "title": "\"참으려고 했는데 생방송 중 터져\"…이유 공개한 주식 전문가 \"추가 하락 ...",
         "press": "아시아경제",
         "date": "",
@@ -1660,21 +1635,31 @@
         "change": "same"
        },
        {
-        "rank": 9,
-        "title": "\"새 아파트에 4억까지 받는다고?\"…집주인들 조용히 웃는 동네 [이슬기의 ...",
-        "press": "한국경제",
+        "rank": 8,
+        "title": "\"중국 냄새만 풍겨도 거래중단\" 엔비디아 결단…中 AI독립 빨라질까",
+        "press": "매일경제",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n04163?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n01747?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 9,
+        "title": "\"2달 만에 11억 날아갔다\"…90% 폭락에 '전세→월세' 간다는 서학개미 고백...",
+        "press": "파이낸셜뉴스",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n06777?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 10,
-        "title": "\"삼전닉스 주식 말고 이걸 샀어야\"…50만원짜리가 200만원 됐다[이슈속으로...",
-        "press": "머니투데이",
+        "title": "\"광장시장, 진심 왜 가요?\"…바가지 요금·똑같은 메뉴에 200억 증발",
+        "press": "매일경제",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n02985?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n01748?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
@@ -1691,40 +1676,40 @@
        },
        {
         "rank": 12,
-        "title": "\"2달 만에 11억 날아갔다\"…90% 폭락에 '전세→월세' 간다는 서학개미 고백...",
-        "press": "파이낸셜뉴스",
+        "title": "\"새 아파트에 4억까지 받는다고?\"…집주인들 조용히 웃는 동네 [이슬기의 ...",
+        "press": "한국경제",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n06777?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n04163?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 13,
-        "title": "\"광장시장, 진심 왜 가요?\"…바가지 요금·똑같은 메뉴에 200억 증발",
-        "press": "매일경제",
+        "title": "\"삼전닉스 주식 말고 이걸 샀어야\"…50만원짜리가 200만원 됐다[이슈속으로...",
+        "press": "머니투데이",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n01748?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n02985?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 14,
-        "title": "\"월 100만원 벌어도\" 국민연금 절반 지원…내년 문턱 낮아진다",
-        "press": "이데일리",
+        "title": "\"내 아내는 9만5천원 받고 나는 왜 5만원?\"…실손 세대 따라 보험금 달랐다",
+        "press": "매일경제",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n06714?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n06514?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 15,
-        "title": "\"외국인만 224조원 판 코스피, 반토막인데 오르긴 할까요\"…당국, 증안펀드...",
-        "press": "매일경제",
+        "title": "29억에 산 낡은 건물, 스타벅스 들어오자 46억6000만원에 팔렸다",
+        "press": "한국경제",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n08422?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n03494?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
@@ -1748,26 +1733,6 @@
        },
        {
         "rank": 2,
-        "title": "'낙태·데이트 폭력 의혹' 홍민기 전 연인 실종…아직 발견 못 해",
-        "press": "헤럴드경제",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n08160?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 3,
-        "title": "\"시험지 더럽다\"며 담임 머리채 잡은 초등생…영상 공개에 부모가 낸 ...",
-        "press": "매일경제",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n06046?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 4,
         "title": "제천 야산 텐트서 백골 시신 발견, 신분증·유서도 없어…경찰 수사",
         "press": "머니투데이",
         "date": "2026-11-28",
@@ -1777,27 +1742,37 @@
         "change": "same"
        },
        {
-        "rank": 5,
-        "title": "\"새벽 3시 호텔서 성폭행당했다\" 112 구조 요청…경찰 수사 뒤 드러난 ...",
-        "press": "서울신문",
+        "rank": 3,
+        "title": "'낙태·데이트 폭력 의혹' 홍민기 전 연인 실종…아직 발견 못 해",
+        "press": "헤럴드경제",
         "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n02992?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n08160?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 4,
+        "title": "[단독] DL이앤씨 직원들, 한밤 호출 이어 주말에도 불려나왔다",
+        "press": "YTN",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n09086?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 5,
+        "title": "\"시험지 더럽다\"며 담임 머리채 잡은 초등생…영상 공개에 부모가 낸 ...",
+        "press": "매일경제",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n06046?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 6,
-        "title": "식당서 서빙 로봇과 '쾅'…펄펄 끓는 갈비탕에 2도 화상(영상)",
-        "press": "뉴시스",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n00033?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 7,
         "title": "\"고생하신다\" 음료 건네던 고깃집…단체 손님 정체 알고 '뭉클'",
         "press": "연합뉴스TV",
         "date": "",
@@ -1807,27 +1782,27 @@
         "change": "same"
        },
        {
-        "rank": 8,
-        "title": "\"강아지도 경복궁 구경하면 안 돼?\"…견주들 반응은 [이슈톡톡]",
-        "press": "이데일리",
+        "rank": 7,
+        "title": "식당서 서빙 로봇과 '쾅'…펄펄 끓는 갈비탕에 2도 화상(영상)",
+        "press": "뉴시스",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n05828?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n00033?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 8,
+        "title": "\"새벽 3시 호텔서 성폭행당했다\" 112 구조 요청…경찰 수사 뒤 드러난 반전",
+        "press": "서울신문",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n02992?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
         "rank": 9,
-        "title": "16년째 쉬고 있는 이유 있었네…'수백억 대박' 원빈의 재테크 안목",
-        "press": "매일경제",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n04062?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 10,
         "title": "산후우울증에 두달 친정 갔다오니…남편·시모 \"집 나가라\"",
         "press": "뉴시스",
         "date": "",
@@ -1837,7 +1812,47 @@
         "change": "same"
        },
        {
+        "rank": 10,
+        "title": "\"강아지도 경복궁 구경하면 안 돼?\"…견주들 반응은 [이슈톡톡]",
+        "press": "이데일리",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n05828?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
         "rank": 11,
+        "title": "카리나·안유진도 구겨 신더니…2030 여성들 꽂힌 '이 신발' [트렌드+]",
+        "press": "한국경제",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n09179?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 12,
+        "title": "16년째 쉬고 있는 이유 있었네…'수백억 대박' 원빈의 재테크 안목",
+        "press": "매일경제",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n04062?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 13,
+        "title": "\"가방에 넣어둔 줄 몰랐다\"…日가려던 전역 군인, 여행가방서 공포탄",
+        "press": "머니투데이",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n07752?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 14,
         "title": "빵 250개 예약하고 잠적…수도권 곳곳 돌며 '줄줄이 노쇼'",
         "press": "JTBC",
         "date": "",
@@ -1847,41 +1862,11 @@
         "change": "same"
        },
        {
-        "rank": 12,
-        "title": "\"예약은 약속\" 이효리 요가원도 노쇼에 경고…식당 65%도 당해봤다",
-        "press": "헤럴드경제",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n06122?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 13,
-        "title": "주식으로 100억원 번 95년생 투자 과정 공개…\"사실상 '이것'만 계속 거래\"",
+        "rank": 15,
+        "title": "\"내가 던졌다\" 설치기사에 10㎏ 에어컨 투척해 다치게 한 40대 실형",
         "press": "아시아경제",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n04452?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 14,
-        "title": "\"혼자 옷 입기도 힘들었다\"…가수 채연이 고백한 '이 질환' [건강!톡]",
-        "press": "한국경제",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n07533?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 15,
-        "title": "대마도로 '스시자로' 오픈런",
-        "press": "조선일보",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n00288?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n06642?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
@@ -1922,26 +1907,6 @@
        },
        {
         "rank": 3,
-        "title": "한국 핵잠수함 추진에 \"허락받고 하라\" 딴지 건 중국…美 국무부 \"고유...",
-        "press": "서울신문",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n02767?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 4,
-        "title": "\"새벽 3시 호텔서 성폭행당했다\" 112 구조 요청…경찰 수사 뒤 드러난 ...",
-        "press": "서울신문",
-        "date": "2026-11-28",
-        "url": "https://news.nate.com/view/20261128n02992?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 5,
         "title": "밤 10시 회사로 직원 400명 호출…DL그룹 회장 또 구설",
         "press": "MBN",
         "date": "2026-11-28",
@@ -1951,37 +1916,27 @@
         "change": "same"
        },
        {
+        "rank": 4,
+        "title": "한국 핵잠수함 추진에 \"허락받고 하라\" 딴지 건 중국…美 국무부 \"고유...",
+        "press": "서울신문",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n02767?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 5,
+        "title": "\"새벽 3시 호텔서 성폭행당했다\" 112 구조 요청…경찰 수사 뒤 드러난 ...",
+        "press": "서울신문",
+        "date": "2026-11-28",
+        "url": "https://news.nate.com/view/20261128n02992?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
         "rank": 6,
-        "title": "\"S.E.S. 슈 맞아?\" 지나 이어 '고속 노화' 화제…요정 시절과 사뭇 다른 ...",
-        "press": "MK스포츠",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n00143?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 7,
-        "title": "AOA 출신 지민, 속옷만 입고 파격…민망하네 [DA★]",
-        "press": "스포츠동아",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n02733?mid=n1008",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 8,
-        "title": "젠슨 황 불륜녀, 무슨 짓을 한거야…중국 시설서 발견된 물건 '충격'",
-        "press": "매일경제",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n02333?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 9,
         "title": "\"일본 가서 나라망신\"…'스시자로' 대마도 원정대, 새치기에 쓰레기투기 '...",
         "press": "파이낸셜뉴스",
         "date": "",
@@ -1991,17 +1946,37 @@
         "change": "same"
        },
        {
-        "rank": 10,
-        "title": "\"고생하신다\" 음료 건네던 고깃집…단체 손님 정체 알고 '뭉클'",
-        "press": "연합뉴스TV",
+        "rank": 7,
+        "title": "\"S.E.S. 슈 맞아?\" 지나 이어 '고속 노화' 화제…요정 시절과 사뭇 다른 ...",
+        "press": "MK스포츠",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n01474?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n00143?mid=n1008",
         "desc": "",
         "emotion": null,
         "change": "same"
        },
        {
-        "rank": 11,
+        "rank": 8,
+        "title": "AOA 출신 지민, 속옷만 입고 파격…민망하네 [DA★]",
+        "press": "스포츠동아",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n02733?mid=n1008",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 9,
+        "title": "젠슨 황 불륜녀, 무슨 짓을 한거야…중국 시설서 발견된 물건 '충격'",
+        "press": "매일경제",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n02333?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 10,
         "title": "\"시험지 더럽다\"며 담임 머리채 잡은 초등생…영상 공개에 부모가 낸 진정 ...",
         "press": "매일경제",
         "date": "",
@@ -2011,27 +1986,17 @@
         "change": "same"
        },
        {
+        "rank": 11,
+        "title": "\"고생하신다\" 음료 건네던 고깃집…단체 손님 정체 알고 '뭉클'",
+        "press": "연합뉴스TV",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n01474?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
         "rank": 12,
-        "title": "요즘 젊은이들 사이 무섭게 퍼져…\"밥 한번 먹자\" 이 말 부담스럽다는데",
-        "press": "서울경제",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n02636?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 13,
-        "title": "\"경복궁에 반려견도 입장하게 해달라\"…견주들도 '반대' 왜?",
-        "press": "뉴시스",
-        "date": "",
-        "url": "https://news.nate.com/view/20261128n00028?mid=n1006",
-        "desc": "",
-        "emotion": null,
-        "change": "same"
-       },
-       {
-        "rank": 14,
         "title": "\"부동산 무너져야 한국 산다, 일본식 불황 확신\"…직장인 섬뜩 경고 시끌",
         "press": "뉴스1",
         "date": "",
@@ -2041,11 +2006,31 @@
         "change": "same"
        },
        {
-        "rank": 15,
-        "title": "\"중국 냄새만 풍겨도 거래중단\" 엔비디아 결단…中 AI독립 빨라질까",
-        "press": "매일경제",
+        "rank": 13,
+        "title": "요즘 젊은이들 사이 무섭게 퍼져…\"밥 한번 먹자\" 이 말 부담스럽다는데",
+        "press": "서울경제",
         "date": "",
-        "url": "https://news.nate.com/view/20261128n01747?mid=n1006",
+        "url": "https://news.nate.com/view/20261128n02636?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 14,
+        "title": "\"경복궁에 반려견도 입장하게 해달라\"…견주들도 '반대' 왜?",
+        "press": "뉴시스",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n00028?mid=n1006",
+        "desc": "",
+        "emotion": null,
+        "change": "same"
+       },
+       {
+        "rank": 15,
+        "title": "\"강아지도 경복궁 구경하면 안 돼?\"…견주들 반응은 [이슈톡톡]",
+        "press": "이데일리",
+        "date": "",
+        "url": "https://news.nate.com/view/20261128n05828?mid=n1006",
         "desc": "",
         "emotion": null,
         "change": "same"
@@ -2700,180 +2685,455 @@
   "trends": [
    {
     "rank": 1,
-    "keyword": "dl 이앤씨",
-    "badge": "신규",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=dl%20%EC%9D%B4%EC%95%A4%EC%94%A8",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=dl%20%EC%9D%B4%EC%95%A4%EC%94%A8"
+    "keyword": "박정수 발언 한지민 반응",
+    "badge": "상승",
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EB%B0%95%EC%A0%95%EC%88%98%20%EB%B0%9C%EC%96%B8%20%ED%95%9C%EC%A7%80%EB%AF%BC%20%EB%B0%98%EC%9D%91",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%B0%95%EC%A0%95%EC%88%98%20%EB%B0%9C%EC%96%B8%20%ED%95%9C%EC%A7%80%EB%AF%BC%20%EB%B0%98%EC%9D%91"
    },
    {
     "rank": 2,
-    "keyword": "유리 백덤블링 4회 연속 성공",
-    "badge": "신규",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EC%9C%A0%EB%A6%AC%20%EB%B0%B1%EB%8D%A4%EB%B8%94%EB%A7%81%204%ED%9A%8C%20%EC%97%B0%EC%86%8D%20%EC%84%B1%EA%B3%B5",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%9C%A0%EB%A6%AC%20%EB%B0%B1%EB%8D%A4%EB%B8%94%EB%A7%81%204%ED%9A%8C%20%EC%97%B0%EC%86%8D%20%EC%84%B1%EA%B3%B5"
-   },
-   {
-    "rank": 3,
-    "keyword": "포스코 노사 임금교섭 타결",
-    "badge": "신규",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%ED%8F%AC%EC%8A%A4%EC%BD%94%20%EB%85%B8%EC%82%AC%20%EC%9E%84%EA%B8%88%EA%B5%90%EC%84%AD%20%ED%83%80%EA%B2%B0",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%ED%8F%AC%EC%8A%A4%EC%BD%94%20%EB%85%B8%EC%82%AC%20%EC%9E%84%EA%B8%88%EA%B5%90%EC%84%AD%20%ED%83%80%EA%B2%B0"
-   },
-   {
-    "rank": 4,
-    "keyword": "그냥 사람 친구",
-    "badge": "상승",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EA%B7%B8%EB%83%A5%20%EC%82%AC%EB%9E%8C%20%EC%B9%9C%EA%B5%AC",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EA%B7%B8%EB%83%A5%20%EC%82%AC%EB%9E%8C%20%EC%B9%9C%EA%B5%AC"
-   },
-   {
-    "rank": 5,
-    "keyword": "홍민기 전 연인 실종",
-    "badge": "하락",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%ED%99%8D%EB%AF%BC%EA%B8%B0%20%EC%A0%84%20%EC%97%B0%EC%9D%B8%20%EC%8B%A4%EC%A2%85",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%ED%99%8D%EB%AF%BC%EA%B8%B0%20%EC%A0%84%20%EC%97%B0%EC%9D%B8%20%EC%8B%A4%EC%A2%85"
-   },
-   {
-    "rank": 6,
     "keyword": "김용건 나이",
-    "badge": "하락",
+    "badge": "상승",
     "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EA%B9%80%EC%9A%A9%EA%B1%B4%20%EB%82%98%EC%9D%B4",
     "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EA%B9%80%EC%9A%A9%EA%B1%B4%20%EB%82%98%EC%9D%B4"
    },
    {
-    "rank": 7,
-    "keyword": "나인 투 식스",
+    "rank": 3,
+    "keyword": "dl그룹",
     "badge": "하락",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EB%82%98%EC%9D%B8%20%ED%88%AC%20%EC%8B%9D%EC%8A%A4",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%82%98%EC%9D%B8%20%ED%88%AC%20%EC%8B%9D%EC%8A%A4"
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=dl%EA%B7%B8%EB%A3%B9",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=dl%EA%B7%B8%EB%A3%B9"
+   },
+   {
+    "rank": 4,
+    "keyword": "크라잉넛 특집",
+    "badge": "상승",
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%ED%81%AC%EB%9D%BC%EC%9E%89%EB%84%9B%20%ED%8A%B9%EC%A7%91",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%ED%81%AC%EB%9D%BC%EC%9E%89%EB%84%9B%20%ED%8A%B9%EC%A7%91"
+   },
+   {
+    "rank": 5,
+    "keyword": "최민희 중징계",
+    "badge": "신규",
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EC%B5%9C%EB%AF%BC%ED%9D%AC%20%EC%A4%91%EC%A7%95%EA%B3%84",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%B5%9C%EB%AF%BC%ED%9D%AC%20%EC%A4%91%EC%A7%95%EA%B3%84"
+   },
+   {
+    "rank": 6,
+    "keyword": "이재명 대통령 시장 방문",
+    "badge": "신규",
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EC%9D%B4%EC%9E%AC%EB%AA%85%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%8B%9C%EC%9E%A5%20%EB%B0%A9%EB%AC%B8",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%9D%B4%EC%9E%AC%EB%AA%85%20%EB%8C%80%ED%86%B5%EB%A0%B9%20%EC%8B%9C%EC%9E%A5%20%EB%B0%A9%EB%AC%B8"
+   },
+   {
+    "rank": 7,
+    "keyword": "dl 이앤씨",
+    "badge": "하락",
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=dl%20%EC%9D%B4%EC%95%A4%EC%94%A8",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=dl%20%EC%9D%B4%EC%95%A4%EC%94%A8"
    },
    {
     "rank": 8,
-    "keyword": "정관장",
-    "badge": "하락",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EC%A0%95%EA%B4%80%EC%9E%A5",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%A0%95%EA%B4%80%EC%9E%A5"
+    "keyword": "김광규 임원희 아파트",
+    "badge": "신규",
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EA%B9%80%EA%B4%91%EA%B7%9C%20%EC%9E%84%EC%9B%90%ED%9D%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EA%B9%80%EA%B4%91%EA%B7%9C%20%EC%9E%84%EC%9B%90%ED%9D%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8"
    },
    {
     "rank": 9,
-    "keyword": "이상이 본가 규모",
+    "keyword": "그냥 사람 친구",
     "badge": "신규",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EC%9D%B4%EC%83%81%EC%9D%B4%20%EB%B3%B8%EA%B0%80%20%EA%B7%9C%EB%AA%A8",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%9D%B4%EC%83%81%EC%9D%B4%20%EB%B3%B8%EA%B0%80%20%EA%B7%9C%EB%AA%A8"
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EA%B7%B8%EB%83%A5%20%EC%82%AC%EB%9E%8C%20%EC%B9%9C%EA%B5%AC",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EA%B7%B8%EB%83%A5%20%EC%82%AC%EB%9E%8C%20%EC%B9%9C%EA%B5%AC"
    },
    {
     "rank": 10,
-    "keyword": "한지민 이서진",
-    "badge": "하락",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%ED%95%9C%EC%A7%80%EB%AF%BC%20%EC%9D%B4%EC%84%9C%EC%A7%84",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%ED%95%9C%EC%A7%80%EB%AF%BC%20%EC%9D%B4%EC%84%9C%EC%A7%84"
+    "keyword": "이서진 지수 미모 감탄",
+    "badge": "신규",
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EC%9D%B4%EC%84%9C%EC%A7%84%20%EC%A7%80%EC%88%98%20%EB%AF%B8%EB%AA%A8%20%EA%B0%90%ED%83%84",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%9D%B4%EC%84%9C%EC%A7%84%20%EC%A7%80%EC%88%98%20%EB%AF%B8%EB%AA%A8%20%EA%B0%90%ED%83%84"
    },
    {
     "rank": 11,
-    "keyword": "김기동 감독 우승",
+    "keyword": "암스테르담",
     "badge": "하락",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EA%B9%80%EA%B8%B0%EB%8F%99%20%EA%B0%90%EB%8F%85%20%EC%9A%B0%EC%8A%B9",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EA%B9%80%EA%B8%B0%EB%8F%99%20%EA%B0%90%EB%8F%85%20%EC%9A%B0%EC%8A%B9"
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EC%95%94%EC%8A%A4%ED%85%8C%EB%A5%B4%EB%8B%B4",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%95%94%EC%8A%A4%ED%85%8C%EB%A5%B4%EB%8B%B4"
    },
    {
     "rank": 12,
-    "keyword": "dl그룹 회장",
-    "badge": "신규",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=dl%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=dl%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9E%A5"
+    "keyword": "포스코 임금교섭 타결",
+    "badge": "하락",
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%ED%8F%AC%EC%8A%A4%EC%BD%94%20%EC%9E%84%EA%B8%88%EA%B5%90%EC%84%AD%20%ED%83%80%EA%B2%B0",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%ED%8F%AC%EC%8A%A4%EC%BD%94%20%EC%9E%84%EA%B8%88%EA%B5%90%EC%84%AD%20%ED%83%80%EA%B2%B0"
    },
    {
     "rank": 13,
-    "keyword": "불후의 명곡",
+    "keyword": "이상이 본가 공개",
     "badge": "신규",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EB%B6%88%ED%9B%84%EC%9D%98%20%EB%AA%85%EA%B3%A1",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%B6%88%ED%9B%84%EC%9D%98%20%EB%AA%85%EA%B3%A1"
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EC%9D%B4%EC%83%81%EC%9D%B4%20%EB%B3%B8%EA%B0%80%20%EA%B3%B5%EA%B0%9C",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%9D%B4%EC%83%81%EC%9D%B4%20%EB%B3%B8%EA%B0%80%20%EA%B3%B5%EA%B0%9C"
    },
    {
     "rank": 14,
-    "keyword": "민주당 대법원장 탄핵",
-    "badge": "신규",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EB%AF%BC%EC%A3%BC%EB%8B%B9%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%AF%BC%EC%A3%BC%EB%8B%B9%20%EB%8C%80%EB%B2%95%EC%9B%90%EC%9E%A5%20%ED%83%84%ED%95%B5"
+    "keyword": "결항",
+    "badge": "하락",
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EA%B2%B0%ED%95%AD",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EA%B2%B0%ED%95%AD"
    },
    {
     "rank": 15,
-    "keyword": "김민석 사퇴 집회",
+    "keyword": "이주완 4만전자 전망",
     "badge": "신규",
-    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EA%B9%80%EB%AF%BC%EC%84%9D%20%EC%82%AC%ED%87%B4%20%EC%A7%91%ED%9A%8C",
-    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EA%B9%80%EB%AF%BC%EC%84%9D%20%EC%82%AC%ED%87%B4%20%EC%A7%91%ED%9A%8C"
+    "url": "https://search.daum.net/search?w=tot&DA=TRW&rtmaxcoll=AIO,NNS,DNS&q=%EC%9D%B4%EC%A3%BC%EC%99%84%204%EB%A7%8C%EC%A0%84%EC%9E%90%20%EC%A0%84%EB%A7%9D",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%9D%B4%EC%A3%BC%EC%99%84%204%EB%A7%8C%EC%A0%84%EC%9E%90%20%EC%A0%84%EB%A7%9D"
    }
   ],
   "news": [
    {
     "rank": 1,
-    "title": "“한국 공정위, 美기업 계속 공격” 쿠팡 제재 ‘맞대응’ 경고…동맹 훼손 주장",
-    "press": "서울신문",
-    "ago": "30분 전",
-    "url": "https://v.daum.net/v/20261128175732965"
+    "title": "'AI 커닝' 삼엄한 보안 속 부산대 논술…전자기기 2건 적발(종합)",
+    "press": "연합뉴스",
+    "ago": "2분 전",
+    "url": "https://v.daum.net/v/20261128192633795"
    },
    {
     "rank": 2,
-    "title": "한국인 ‘마운자로 원정대’에… 日 매체 “불만·우려 커져” [이슈+]",
-    "press": "세계일보",
-    "ago": "1시간 전",
-    "url": "https://v.daum.net/v/20261128171206466"
+    "title": "카리나·안유진도 구겨 신더니…2030 여성들 꽂힌 '이 신발' [트렌드+]",
+    "press": "한국경제",
+    "ago": "26분 전",
+    "url": "https://v.daum.net/v/20261128190230614"
    },
    {
     "rank": 3,
-    "title": "포스코 임금협상 노조 투표 가결…5개월 노사 갈등 극적 타결",
-    "press": "서울경제",
-    "ago": "1시간 전",
-    "url": "https://v.daum.net/v/20261128170801443"
+    "title": "“집 줬더니 연락 끊겨”…증여한 집 다시 돌려받을 수 있나 [상속리포트]",
+    "press": "동아일보",
+    "ago": "28분 전",
+    "url": "https://v.daum.net/v/20261128190122595"
    },
    {
     "rank": 4,
-    "title": "민주노총, '커피쿠폰 약속' 2개 지부 투표 무효 처리",
-    "press": "뉴시스",
-    "ago": "2시간 전",
-    "url": "https://v.daum.net/v/20261128164436169"
+    "title": "판교신도시 개발 추진한 김윤기 전 건교부 장관 별세",
+    "press": "연합뉴스",
+    "ago": "41분 전",
+    "url": "https://v.daum.net/v/20261128184806452"
    },
    {
     "rank": 5,
-    "title": "\"부담금 감당 못해 쫓겨날 판\"…분당 재건축 주민 200명 재초환 폐지 촉구(종합)",
-    "press": "뉴시스",
-    "ago": "3시간 전",
-    "url": "https://v.daum.net/v/20261128153011486"
+    "title": "국힘, 대전서 규탄대회…\"재판재개는 국민 발포명령, 靑으로 진격\"(종합)",
+    "press": "뉴스1",
+    "ago": "41분 전",
+    "url": "https://v.daum.net/v/20261128184804451"
    },
    {
     "rank": 6,
-    "title": "\"2달 만에 11억 날아갔다\"…90% 폭락에 '전세→월세' 간다는 서학개미 고백글",
-    "press": "파이낸셜뉴스",
-    "ago": "3시간 전",
-    "url": "https://v.daum.net/v/20261128150210184"
+    "title": "강원 AIDC 착공식 참석한 李 \"AI 경쟁, 한 걸음만 늦어져도 영원한 추격자 돼\" (종합)",
+    "press": "아시아경제",
+    "ago": "48분 전",
+    "url": "https://v.daum.net/v/20261128184107386"
    },
    {
     "rank": 7,
-    "title": "AI가 암호 난제 풀고도 숨기고 있나…\"수개월 내 은행·정부 보안 위협\"",
-    "press": "뉴시스",
-    "ago": "3시간 전",
-    "url": "https://v.daum.net/v/20261128150206178"
+    "title": "“한국 공정위, 美기업 계속 공격” 쿠팡 제재 ‘맞대응’ 경고…동맹 훼손 주장",
+    "press": "서울신문",
+    "ago": "2시간 전",
+    "url": "https://v.daum.net/v/20261128175732965"
    },
    {
     "rank": 8,
-    "title": "저출생에 좁아진 초등교사의 길…“진로 틀어야 할지” 교대생들 막막",
-    "press": "한겨레",
-    "ago": "4시간 전",
-    "url": "https://v.daum.net/v/20261128140617622"
+    "title": "한국인 ‘마운자로 원정대’에… 日 매체 “불만·우려 커져” [이슈+]",
+    "press": "세계일보",
+    "ago": "2시간 전",
+    "url": "https://v.daum.net/v/20261128171206466"
    },
    {
     "rank": 9,
-    "title": "13억 주고 산 '옆집 뷰' 아파트, 2년만에...집주인들 웃음 [부동산 아토즈]",
-    "press": "파이낸셜뉴스",
-    "ago": "4시간 전",
-    "url": "https://v.daum.net/v/20261128140142553"
+    "title": "포스코 임금협상 노조 투표 가결…5개월 노사 갈등 극적 타결",
+    "press": "서울경제",
+    "ago": "2시간 전",
+    "url": "https://v.daum.net/v/20261128170801443"
    },
    {
     "rank": 10,
     "title": "\"AI시대, 장애인 일자리도 위기…사회·기업 관심 절실해\"[당신 옆 장애인]",
     "press": "뉴시스",
-    "ago": "6시간 전",
+    "ago": "7시간 전",
     "url": "https://v.daum.net/v/20261128120125462"
+   }
+  ]
+ },
+ "naver_shortents": {
+  "status": "ok",
+  "note": "",
+  "source": "https://m.naver.com/",
+  "category": "NOW",
+  "update_time_text": "오후 7시 제공",
+  "period_label": "18:00~18:30",
+  "period_start": "2026-11-28T18:00:00+09:00",
+  "period_end": "2026-11-28T18:30:00+09:00",
+  "publish_time": "2026-11-28T19:00:00+09:00",
+  "tooltip": "18:00~18:30에 집계된 데이터를 AI가 분석하여 주목받는 토픽과 문서 제목을 함께 제공합니다. 토픽은 개인화를 반영하여 추천되며, 일부 분야의 토픽은 제외됩니다. 생성형 AI 특성상 내용이 부정확할 수 있으니, 자세한 내용은 토픽을 눌러 검색 결과에서 확인해 주세요.",
+  "count": 20,
+  "items": [
+   {
+    "rank": 1,
+    "topic": "수능 신고 포상금",
+    "title": "최대 1억→5억으로 뛴 수능 신고 포상금... \"운 좋으면 로또\" 비아냥도",
+    "category": "사회",
+    "channel": "매일신문",
+    "service": "news",
+    "summary": "수능 신고 포상금 5억 인상으로 파파라치 우려 증가",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=102&oid=088&aid=0001042824",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EC%88%98%EB%8A%A5+%EC%8B%A0%EA%B3%A0+%ED%8F%AC%EC%83%81%EA%B8%88",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%88%98%EB%8A%A5%20%EC%8B%A0%EA%B3%A0%20%ED%8F%AC%EC%83%81%EA%B8%88"
+   },
+   {
+    "rank": 2,
+    "topic": "젠슨 황 명품 패션",
+    "title": "가죽 재킷 대신 470만원짜리 '겸손' 택한 젠슨 황…신발도 에르메스",
+    "category": "세계",
+    "channel": "주간조선",
+    "service": "news",
+    "summary": "젠슨 황, 겸손 표방하며 700만원대 명품 착용",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=104&oid=053&aid=0000063411",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EC%A0%A0%EC%8A%A8+%ED%99%A9+%EB%AA%85%ED%92%88+%ED%8C%A8%EC%85%98",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%A0%A0%EC%8A%A8%20%ED%99%A9%20%EB%AA%85%ED%92%88%20%ED%8C%A8%EC%85%98"
+   },
+   {
+    "rank": 3,
+    "topic": "증안펀드 가동 시점",
+    "title": "“증안펀드 간 보기, 지금도 최악이 아니라고?” 다음주 증안펀드 가동 방안 주목",
+    "category": "경제",
+    "channel": "헤럴드경제",
+    "service": "news",
+    "summary": "증안펀드 다음주 가동 윤곽, 잠재성장률 추정치 반영",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=101&oid=016&aid=0002729744",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EC%A6%9D%EC%95%88%ED%8E%80%EB%93%9C+%EA%B0%80%EB%8F%99+%EC%8B%9C%EC%A0%90",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%A6%9D%EC%95%88%ED%8E%80%EB%93%9C%20%EA%B0%80%EB%8F%99%20%EC%8B%9C%EC%A0%90"
+   },
+   {
+    "rank": 4,
+    "topic": "목동 재건축",
+    "title": "\"새 아파트에 4억까지 받는다고?\"…집주인들 조용히 웃는 동네",
+    "category": "경제",
+    "channel": "한국경제",
+    "service": "news",
+    "summary": "서울 전세 10개월 새 3.5억 상승, 내년 더 우려",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=101&oid=015&aid=0005359307",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EB%AA%A9%EB%8F%99+%EC%9E%AC%EA%B1%B4%EC%B6%95",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%AA%A9%EB%8F%99%20%EC%9E%AC%EA%B1%B4%EC%B6%95"
+   },
+   {
+    "rank": 5,
+    "topic": "에어컨 던진 40대",
+    "title": "‘10㎏ 에어컨’ 설치 기사에게 던진 40대, 징역 6개월",
+    "category": "사회",
+    "channel": "조선일보",
+    "service": "news",
+    "summary": "설치 기사에 10kg 에어컨 던진 40대, 징역 6개월",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=102&oid=023&aid=0004012251",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EC%97%90%EC%96%B4%EC%BB%A8+%EB%8D%98%EC%A7%84+40%EB%8C%80",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%97%90%EC%96%B4%EC%BB%A8%20%EB%8D%98%EC%A7%84%2040%EB%8C%80"
+   },
+   {
+    "rank": 6,
+    "topic": "박정수 돌발발언",
+    "title": "“팬티만 빼고 다 벗어야 한다”…박정수 돌발발언에 한지민의 반응",
+    "category": "엔터",
+    "channel": "매일경제",
+    "service": "news",
+    "summary": "74세 박정수, 웨딩드레스 입고 화보 촬영 진행",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=103&oid=009&aid=0005770202",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EB%B0%95%EC%A0%95%EC%88%98+%EB%8F%8C%EB%B0%9C%EB%B0%9C%EC%96%B8",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%B0%95%EC%A0%95%EC%88%98%20%EB%8F%8C%EB%B0%9C%EB%B0%9C%EC%96%B8"
+   },
+   {
+    "rank": 7,
+    "topic": "제천 텐트 백골",
+    "title": "제천 야산서 백골 시신 발견…무슨 일?",
+    "category": "사회",
+    "channel": "대전일보",
+    "service": "news",
+    "summary": "산속 텐트 내 백골 시신 발견으로 경찰 수사 진행",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=102&oid=656&aid=0000193794",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EC%A0%9C%EC%B2%9C+%ED%85%90%ED%8A%B8+%EB%B0%B1%EA%B3%A8",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%A0%9C%EC%B2%9C%20%ED%85%90%ED%8A%B8%20%EB%B0%B1%EA%B3%A8"
+   },
+   {
+    "rank": 8,
+    "topic": "AI 커닝 논술고사",
+    "title": "\"수능 시계도 안 된다니\"…AI 커닝 대책에 논술 고사장도 '혼란'",
+    "category": "사회",
+    "channel": "뉴스1",
+    "service": "news",
+    "summary": "AI 커닝 대책으로 논술 고사장 혼란, 수험생 긴장",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=102&oid=421&aid=0009315160",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=AI+%EC%BB%A4%EB%8B%9D+%EB%85%BC%EC%88%A0%EA%B3%A0%EC%82%AC",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=AI%20%EC%BB%A4%EB%8B%9D%20%EB%85%BC%EC%88%A0%EA%B3%A0%EC%82%AC"
+   },
+   {
+    "rank": 9,
+    "topic": "성폭행 허위 신고 여성",
+    "title": "데이팅 앱서 만난 남성 성폭행 허위 신고…20대 여성 징역형 집유",
+    "category": "사회",
+    "channel": "강원일보",
+    "service": "news",
+    "summary": "호텔 성폭행 거짓 신고한 20대 여성, 법원 처벌 확정",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=102&oid=087&aid=0001233959",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EC%84%B1%ED%8F%AD%ED%96%89+%ED%97%88%EC%9C%84+%EC%8B%A0%EA%B3%A0+%EC%97%AC%EC%84%B1",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%84%B1%ED%8F%AD%ED%96%89%20%ED%97%88%EC%9C%84%20%EC%8B%A0%EA%B3%A0%20%EC%97%AC%EC%84%B1"
+   },
+   {
+    "rank": 10,
+    "topic": "코스피 급락 국민연금",
+    "title": "1866조에서 1664조로…코스피 19% 빠지자 국민연금 202조 ‘순삭’",
+    "category": "경제",
+    "channel": "서울신문",
+    "service": "news",
+    "summary": "코스피 19% 급락으로 국민연금 202조 손실 발생",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=101&oid=081&aid=0003704079",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EC%BD%94%EC%8A%A4%ED%94%BC+%EA%B8%89%EB%9D%BD+%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%BD%94%EC%8A%A4%ED%94%BC%20%EA%B8%89%EB%9D%BD%20%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88"
+   },
+   {
+    "rank": 11,
+    "topic": "야노시호 쌀누룩",
+    "title": "편스토랑 야노시호 천연 보톡스 쌀누룩간장 쌀누룩소금 만들기 피부관리 발효천연조미료",
+    "category": "엔터",
+    "channel": "핑크레이디",
+    "service": "blog",
+    "summary": "야노시호, 편스토랑에서 쌀누룩소금 천연 조미료 소개",
+    "is_new": false,
+    "url": "https://blog.naver.com/guslbi27/224495996700",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EC%95%BC%EB%85%B8%EC%8B%9C%ED%98%B8+%EC%8C%80%EB%88%84%EB%A3%A9",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%95%BC%EB%85%B8%EC%8B%9C%ED%98%B8%20%EC%8C%80%EB%88%84%EB%A3%A9"
+   },
+   {
+    "rank": 12,
+    "topic": "두산 잠실 작별",
+    "title": "잠실구장과 작별한 두산…'곰들의 모임'서 팬들과 추억",
+    "category": "스포츠",
+    "channel": "뉴시스",
+    "service": "news",
+    "summary": "두산, 잠실구장과의 작별 경기에서 팬들과 추억 나눔",
+    "is_new": false,
+    "url": "https://m.sports.naver.com/kbaseball/article/003/0014350857",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EB%91%90%EC%82%B0+%EC%9E%A0%EC%8B%A4+%EC%9E%91%EB%B3%84",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%91%90%EC%82%B0%20%EC%9E%A0%EC%8B%A4%20%EC%9E%91%EB%B3%84"
+   },
+   {
+    "rank": 13,
+    "topic": "캐나다 미국 대사 추방",
+    "title": "“미국 대사 추방하라”…29만명이나 국민청원, 분노한 이 나라",
+    "category": "세계",
+    "channel": "매일경제",
+    "service": "news",
+    "summary": "캐나다 국민 29만명, 미국 대사 추방 청원 제출",
+    "is_new": true,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=104&oid=009&aid=0005770213",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EC%BA%90%EB%82%98%EB%8B%A4+%EB%AF%B8%EA%B5%AD+%EB%8C%80%EC%82%AC+%EC%B6%94%EB%B0%A9",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%BA%90%EB%82%98%EB%8B%A4%20%EB%AF%B8%EA%B5%AD%20%EB%8C%80%EC%82%AC%20%EC%B6%94%EB%B0%A9"
+   },
+   {
+    "rank": 14,
+    "topic": "부산 해운대 빛축제",
+    "title": "해운대 빛축제 점등시간 맞춰 갔다가 주차 때문에 당황한 이유",
+    "category": "생활",
+    "channel": "정보 가득한 하루, 알뜰 정보 랩",
+    "service": "blog",
+    "summary": "해운대 빛축제 점등식 주차장 혼잡으로 방문객 불편",
+    "is_new": true,
+    "url": "https://blog.naver.com/chunimo77/224494982809",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EB%B6%80%EC%82%B0+%ED%95%B4%EC%9A%B4%EB%8C%80+%EB%B9%9B%EC%B6%95%EC%A0%9C",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%B9%9B%EC%B6%95%EC%A0%9C"
+   },
+   {
+    "rank": 15,
+    "topic": "슈 외모 변화",
+    "title": "\"S.E.S. 요정, 슈 맞아요?\"...지나 이어 '고속 노화' 맨얼굴, 어쩌다",
+    "category": "생활",
+    "channel": "파이낸셜뉴스",
+    "service": "news",
+    "summary": "S.E.S. 지나, 슈 고속 노화 논란으로 화제 재점화",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=103&oid=014&aid=0005611001",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EC%8A%88+%EC%99%B8%EB%AA%A8+%EB%B3%80%ED%99%94",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%8A%88%20%EC%99%B8%EB%AA%A8%20%EB%B3%80%ED%99%94"
+   },
+   {
+    "rank": 16,
+    "topic": "주말 눈비 반짝 추위",
+    "title": "주말 눈·비 오고 반짝 추위…월요일부터 다시 '포근'",
+    "category": "생활",
+    "channel": "한국경제TV",
+    "service": "news",
+    "summary": "주말 눈·비에 기온 급강하, 월요일부터 포근해짐",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=103&oid=215&aid=0001274272",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EC%A3%BC%EB%A7%90+%EB%88%88%EB%B9%84+%EB%B0%98%EC%A7%9D+%EC%B6%94%EC%9C%84",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%A3%BC%EB%A7%90%20%EB%88%88%EB%B9%84%20%EB%B0%98%EC%A7%9D%20%EC%B6%94%EC%9C%84"
+   },
+   {
+    "rank": 17,
+    "topic": "인천공항 공포탄 적발",
+    "title": "\"가방에 넣어둔 사실 잊었다\"는 전역자...인천공항서 또 공포탄 적발",
+    "category": "사회",
+    "channel": "데일리안",
+    "service": "news",
+    "summary": "전역군인 가방에서 공포탄 발견, 보안검색서 적발",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=102&oid=119&aid=0003160481",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD+%EA%B3%B5%ED%8F%AC%ED%83%84+%EC%A0%81%EB%B0%9C",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD%20%EA%B3%B5%ED%8F%AC%ED%83%84%20%EC%A0%81%EB%B0%9C"
+   },
+   {
+    "rank": 18,
+    "topic": "엔비디아 블랙웰 중국",
+    "title": "“젠슨 황 불륜 상대와 연계된 중국 데이터센터에 엔비디아 블랙웰 설치”",
+    "category": "세계",
+    "channel": "KBS",
+    "service": "news",
+    "summary": "앨리스 황 연계 중국 시설서 엔비디아 최첨단 칩 발견",
+    "is_new": false,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=104&oid=056&aid=0012303091",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EC%97%94%EB%B9%84%EB%94%94%EC%95%84+%EB%B8%94%EB%9E%99%EC%9B%B0+%EC%A4%91%EA%B5%AD",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EC%97%94%EB%B9%84%EB%94%94%EC%95%84%20%EB%B8%94%EB%9E%99%EC%9B%B0%20%EC%A4%91%EA%B5%AD"
+   },
+   {
+    "rank": 19,
+    "topic": "김현주 박진영 긴장",
+    "title": "'100일의 거짓말' 김현주, 박진영 향해 겨눈 총구...일촉즉발 대치",
+    "category": "엔터",
+    "channel": "아이즈 ize",
+    "service": "news",
+    "summary": "100일의 거짓말, 김현주가 박진영에 총 겨누는 반전",
+    "is_new": false,
+    "url": "https://m.entertain.naver.com/article/465/0000021343",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EA%B9%80%ED%98%84%EC%A3%BC+%EB%B0%95%EC%A7%84%EC%98%81+%EA%B8%B4%EC%9E%A5",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EA%B9%80%ED%98%84%EC%A3%BC%20%EB%B0%95%EC%A7%84%EC%98%81%20%EA%B8%B4%EC%9E%A5"
+   },
+   {
+    "rank": 20,
+    "topic": "김구라 현대차 투자",
+    "title": "김구라 “주가 70만원 때 일부만 정리” 아쉬움…현대차, 6개월 새 주가 60% 빠졌다",
+    "category": "경제",
+    "channel": "헤럴드경제",
+    "service": "news",
+    "summary": "현대차 주가 6개월 새 60% 급락, 투자자 손실",
+    "is_new": true,
+    "url": "http://m.news.naver.com/read.nhn?mode=LSD&mid=sec&sid1=101&oid=016&aid=0002729738",
+    "topic_url": "https://m.search.naver.com/search.naver?qvt=0&sm=mtp_clk.now&query=%EA%B9%80%EA%B5%AC%EB%9D%BC+%ED%98%84%EB%8C%80%EC%B0%A8+%ED%88%AC%EC%9E%90",
+    "blog_url": "https://search.naver.com/search.naver?where=blog&query=%EA%B9%80%EA%B5%AC%EB%9D%BC%20%ED%98%84%EB%8C%80%EC%B0%A8%20%ED%88%AC%EC%9E%90"
    }
   ]
  }
