@@ -723,12 +723,190 @@ html[data-theme="dark"] .bar-fill { background: linear-gradient(90deg, var(--acc
 
 .empty { padding: 22px 6px; text-align: center; color: var(--muted); font-size: 12.5px; }
 
+/* ══════════════════ 🔥 실시간 이슈 ══════════════════ */
+.trend-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 16px;
+  align-items: start;
+}
+.trend-col { min-width: 0; }
+.nate-card { position: sticky; top: 74px; }
+
+.trend-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.hint-trend { margin: -2px 0 8px; line-height: 1.5; }
+.filter-row-sm { max-width: none; }
+.filter-row-sm .pill { font-size: 11.5px; padding: 4px 9px; }
+
+.trend-list { list-style: none; margin: 0; padding: 0; }
+.trend-item {
+  display: flex;
+  gap: 9px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.trend-item:last-child { border-bottom: 0; }
+.trend-item:hover { background: var(--card-2); }
+.trend-rank {
+  flex: none;
+  min-width: 22px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+}
+.trend-body { min-width: 0; flex: 1; }
+.trend-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.trend-kw {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.35;
+}
+.trend-kw:hover { color: var(--accent-2); text-decoration: underline; }
+.traffic-badge {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid color-mix(in srgb, var(--amber) 30%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.trend-time { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.trend-news { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+.trend-news-link {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 11.5px;
+  color: var(--text-2);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.trend-news-link:hover .trend-news-title { color: var(--accent-2); text-decoration: underline; }
+.trend-news-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.press { font-size: 10.5px; color: var(--muted); flex: none; }
+.trend-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.btn-xs {
+  padding: 3px 9px;
+  font-size: 11px;
+  border-radius: 7px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.btn-copy { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-2); }
+.btn-copy:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+html[data-theme="dark"] .btn-copy:hover { color: #06231a; }
+
+.trend-title {
+  font-size: 12.8px;
+  font-weight: 620;
+  line-height: 1.4;
+  text-decoration: none;
+  display: block;
+}
+.trend-title:hover { color: var(--accent-2); text-decoration: underline; }
+.trend-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.trend-meta .emotion { color: var(--accent-2); font-weight: 650; }
+.chg { font-size: 9.5px; font-weight: 800; }
+.chg.up { color: var(--accent-2); }
+.chg.down { color: var(--red); }
+
+.mini-btn {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 650;
+  padding: 1px 7px;
+  border-radius: 6px;
+  transition: all .15s ease;
+}
+.mini-btn:hover { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent-2); }
+.mini-link { font-size: 10.5px; color: var(--muted); text-decoration: none; }
+.mini-link:hover { color: var(--accent-2); text-decoration: underline; }
+
+/* 다음 트렌드는 한 줄로 */
+.trend-compact .trend-item { padding: 6px 4px; align-items: center; }
+.trend-inline { display: flex; align-items: center; gap: 7px; }
+.trend-inline .trend-kw { font-size: 12.5px; flex: 1; min-width: 0; }
+.trend-actions-inline { display: flex; gap: 6px; flex: none; align-items: center; }
+.tag-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--bg-soft);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  flex: none;
+}
+
+.nate-card .trend-list { max-height: none; }
+.nate-card .trend-item { padding: 8px 4px; }
+.nate-card .trend-meta .mini-btn { margin-left: auto; }
+
+/* ── 🍯 빈집·꿀키워드 ───────────────────────────────────── */
+.head-tools { display: flex; align-items: center; gap: 8px; }
+.tag-honey {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid color-mix(in srgb, var(--amber) 34%, transparent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.honey-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border: 1px dashed color-mix(in srgb, var(--amber) 45%, var(--border));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--amber-soft) 60%, var(--card));
+}
+.honey-label { font-size: 11px; font-weight: 800; color: var(--amber); white-space: nowrap; }
+.honey-chip {
+  border-color: color-mix(in srgb, var(--amber) 34%, transparent);
+  background: var(--card);
+  color: var(--text);
+  font-size: 11.5px;
+  padding: 3px 8px;
+}
+.honey-chip .count { color: var(--amber); font-weight: 800; }
+.honey-chip.is-house { border-color: var(--amber); background: var(--amber-soft); }
+.honey-chip:hover { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+
 /* ── 반응형 ─────────────────────────────────────────────── */
 @media (max-width: 1200px) {
   .grid-3 { grid-template-columns: 290px minmax(0, 1fr); }
   .col-rising { grid-column: 1 / -1; position: static; }
   .rising-list { flex-direction: row; flex-wrap: wrap; max-height: none; }
   .rise-card { flex: 1 1 260px; }
+  .trend-grid { grid-template-columns: 1fr; }
+  .nate-card { position: static; }
 }
 
 @media (max-width: 860px) {
@@ -751,4 +929,7 @@ html[data-theme="dark"] .bar-fill { background: linear-gradient(90deg, var(--acc
   .summary-grid { grid-template-columns: 1fr; }
   .modal-panel { max-height: 92vh; }
   .week-table th:first-child, .week-table td:first-child { max-width: 130px; }
+  .trend-item { gap: 7px; }
+  .trend-actions .btn-xs { font-size: 10.5px; }
+  .honey-strip { padding: 7px 8px; }
 }

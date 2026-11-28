@@ -22,6 +22,7 @@
     <div class="seg" role="tablist" aria-label="보기 선택">
       <button class="seg-btn is-on" role="tab" aria-selected="true" data-tab="today">오늘</button>
       <button class="seg-btn" role="tab" aria-selected="false" data-tab="week">주간 추이</button>
+      <button class="seg-btn" role="tab" aria-selected="false" data-tab="trends">🔥 실시간 이슈</button>
     </div>
 
     <div class="filter-row" id="fieldFilter" role="group" aria-label="분야 필터">
@@ -69,9 +70,16 @@
             <span class="dot dot-green"></span>
             <h2>오늘 뭘 쓸까</h2>
           </div>
-          <span class="head-note" id="writeSummary"></span>
+          <div class="head-tools">
+            <span class="head-note" id="writeSummary"></span>
+            <div class="seg seg-sm" id="honeyToggle">
+              <button class="seg-btn is-on" data-honey="all">전체</button>
+              <button class="seg-btn" data-honey="only">🍯 빈집만</button>
+            </div>
+          </div>
         </div>
         <p class="card-sub">키워드를 누르면 초점 태그와 챗GPT 프롬프트가 열립니다.</p>
+        <div class="honey-strip" id="honeyStrip" hidden></div>
         <ol class="keyword-list" id="keywordList"></ol>
       </div>
 
@@ -124,6 +132,69 @@
       </table>
     </div>
   </section>
+</main>
+
+<main id="viewTrends" class="view" hidden>
+  <div class="trend-grid">
+
+    <div class="trend-col">
+      <!-- 구글 급상승 -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="dot dot-amber"></span>
+            <h2>🔥 구글 급상승 검색어</h2>
+          </div>
+          <span class="head-note" id="googleNote"></span>
+        </div>
+        <p class="card-sub">구글 트렌드 한국 급상승. 검색량은 구글이 주는 구간값(10000+ 등)입니다.</p>
+        <ol class="trend-list" id="googleList"></ol>
+      </section>
+
+      <!-- 다음 실시간 트렌드 -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="dot dot-green"></span>
+            <h2>🟢 다음 실시간 트렌드</h2>
+          </div>
+          <span class="head-note" id="daumTrendNote"></span>
+        </div>
+        <ol class="trend-list trend-compact" id="daumTrendList"></ol>
+      </section>
+
+      <!-- 다음 주요뉴스 -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="dot dot-green"></span>
+            <h2>📰 다음 이 시각 주요뉴스</h2>
+          </div>
+          <span class="head-note" id="daumNewsNote"></span>
+        </div>
+        <ol class="trend-list" id="daumNewsList"></ol>
+      </section>
+    </div>
+
+    <!-- 네이트 랭킹뉴스 -->
+    <section class="card trend-col nate-card">
+      <div class="card-head">
+        <div>
+          <span class="dot dot-amber"></span>
+          <h2>📊 네이트 랭킹뉴스</h2>
+        </div>
+        <span class="head-note" id="nateNote"></span>
+      </div>
+
+      <div class="trend-controls">
+        <div class="seg seg-sm" id="nateTabs" role="tablist" aria-label="네이트 랭킹 기준"></div>
+        <div class="filter-row filter-row-sm" id="nateCats" role="group" aria-label="네이트 분야"></div>
+      </div>
+      <p class="hint hint-trend" id="nateHint"></p>
+
+      <ol class="trend-list nate-list" id="nateList"></ol>
+    </section>
+  </div>
 </main>
 
 <!-- 키워드 분석 · 챗GPT 프롬프트 모달 -->

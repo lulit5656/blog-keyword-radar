@@ -13,6 +13,8 @@ const LS = {
 const state = {
   radar: null,
   history: null,
+  trends: null,
+  trendsError: '',
   field: '전체',
   blog: '전체',
   tab: 'today',
@@ -21,6 +23,9 @@ const state = {
   showAll: false,
   weekQuery: '',
   modal: null,
+  honeyOnly: false,
+  nateTab: 'interest',
+  nateCat: 'all',
 };
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -301,14 +306,73 @@ function renderMine() {
   list.innerHTML = html.join('') || '<li class="empty">키워드가 없습니다.</li>';
 }
 
-/* ── 가운데: 오늘 뭘 쓸까 ───────────────────────────────── */
+/* ── 🍯 빈집·꿀키워드 ───────────────────────────────────────
+   전체 검색 문서 수가 적은데(=경쟁 낮음) 오늘 새 글이 올라온 키워드.
+   네이버 블로그 검색이 1,000건에서 잘리므로 잘린 값(total_capped)은 판정에서 뺀다. */
+const HONEY_MAX_TOTAL = 300;   // 이보다 많으면 '경쟁 적음'이라 부르지 않는다
+const HONEY_HOUSE_MAX = 120;   // 이보다 적으면 '빈집'
+
+function honeyOf(kw) {
+  if (kw.total === null || kw.total === undefined) return null;
+  if (kw.total_capped) return null;          // 1,000건에서 잘린 값은 판정 불가
+  if (kw.total > HONEY_MAX_TOTAL) return null;
+  const today = kw.today || 0;
+  if (kw.total <= HONEY_HOUSE_MAX && today >= 1) return '빈집';   // 전체 글이 거의 없는 키워드
+  if (today >= 5) return '꿀키워드';                              // 오늘 5건 이상 새로 올라온 키워드
+  return null;
+}
+
+function honeyKeywords(list) {
+  return (list || []).filter((k) => honeyOf(k));
+}
+
+function sortHoney(list) {
+  return [...list].sort((a, b) => {
+    const at = a.total ?? 1e9;
+    const bt = b.total ?? 1e9;
+    if (at !== bt) return at - bt;          // 전체 글이 적은 순
+    return (b.today ?? -1) - (a.today ?? -1);
+  });
+}
+
+function renderHoneyStrip(all) {
+  const wrap = $('#honeyStrip');
+  if (!wrap) return;
+  const honey = sortHoney(honeyKeywords(all));
+  if (!honey.length) {
+    wrap.hidden = true;
+    wrap.innerHTML = '';
+    return;
+  }
+  wrap.hidden = false;
+  wrap.innerHTML =
+    `<span class="honey-label">🍯 빈집·꿀키워드 ${honey.length}</span>` +
+    honey
+      .slice(0, 10)
+      .map((k) => {
+        const label = honeyOf(k);
+        return `<button class="chip honey-chip${label === '빈집' ? ' is-house' : ''}" data-honey-open="${esc(k.keyword)}" title="전체 ${fmt(k.total)}건 · 오늘 ${fmt(k.today)}건 · ${esc(k.field)}">
+          ${esc(k.keyword)}<span class="count">${fmt(k.total)}</span>
+        </button>`;
+      })
+      .join('');
+}
+
+/* ── 가운데: 오늘 뭘 쓸까 ─────────────────────────────────── */
 function renderKeywordList() {
   const list = $('#keywordList');
-  const kws = sortByToday(visibleKeywords());
-  $('#writeSummary').textContent = `${kws.length}개`;
+  const all = visibleKeywords();
+  renderHoneyStrip(all);
+
+  const honeyAll = honeyKeywords(all);
+  const sorted = sortByToday(state.honeyOnly ? honeyAll : all);
+  const kws = state.honeyOnly ? sortHoney(sorted) : sorted;
+  $('#writeSummary').textContent = `${all.length}개${honeyAll.length ? ` · 🍯 ${honeyAll.length}` : ''}`;
 
   if (!kws.length) {
-    list.innerHTML = '<li class="empty">해당 분야 키워드가 없습니다.</li>';
+    list.innerHTML = state.honeyOnly
+      ? '<li class="empty">지금은 빈집·꿀키워드가 없습니다. 전체로 돌아가 보세요.</li>'
+      : '<li class="empty">해당 분야 키워드가 없습니다.</li>';
     return;
   }
 
@@ -335,6 +399,7 @@ function renderKeywordList() {
       }
       const isNew =
         kw.today !== null && kw.today >= 10 && (kw.yesterday === null || kw.yesterday === 0);
+      const honey = honeyOf(kw);
       const open = state.open.has(kw.keyword);
       return `
       <li class="kw-item" data-kw="${esc(kw.keyword)}">
@@ -344,6 +409,7 @@ function renderKeywordList() {
             <span class="kw-name">${esc(kw.keyword)}</span>
             <span class="kw-sub">
               <span class="tag-field">${esc(kw.field)}</span>
+              ${honey ? `<span class="tag-honey" title="전체 ${fmt(kw.total)}건 · 오늘 ${fmt(kw.today)}건">🍯 ${honey} · 전체 ${fmt(kw.total)}</span>` : ''}
               ${isNew ? '<span class="tag-new">NEW</span>' : ''}
               <span class="tag-src">${kw.kind === 'notion' ? esc(kw.source || '노션 소재') : '추적 키워드'}</span>
             </span>
@@ -671,6 +737,278 @@ function renderWeek() {
   $('tbody', table).innerHTML = rows || '<tr><td class="na" colspan="9">표시할 키워드가 없습니다.</td></tr>';
 }
 
+/* ── 🔥 실시간 이슈 (docs/data/trends.json) ───────────────── */
+async function loadTrendsData() {
+  try {
+    const res = await fetch(`data/trends.json?v=${Date.now()}`);
+    if (!res.ok) throw new Error(`trends.json ${res.status}`);
+    state.trends = await res.json();
+  } catch (err) {
+    state.trends = null;
+    state.trendsError = '실시간 데이터가 아직 없습니다. blog-keyword-radar에서 scripts/fetch_trends.py를 먼저 실행해 주세요.';
+    console.error(err);
+  }
+  renderTrends();
+}
+
+function trendsStamp() {
+  return state.trends?.generated_at_label ? `${state.trends.generated_at_label} 수집` : '';
+}
+
+function srcNote(src) {
+  if (!src) return '';
+  if (src.status === 'ok') return '';
+  if (src.status === 'skip') return src.note || '이번 수집에서 건너뛰었습니다.';
+  if (src.status === 'stale') return `지난 수집값(${src.stale_from || '-'})을 보여 주고 있습니다.`;
+  return src.note || '수집 실패';
+}
+
+function renderTrends() {
+  renderGoogle();
+  renderDaumTrends();
+  renderDaumNews();
+  renderNateTabs();
+  renderNate();
+}
+
+/* 구글 급상승 검색어 */
+function renderGoogle() {
+  const list = $('#googleList');
+  const note = $('#googleNote');
+  if (!list) return;
+  const g = state.trends?.google;
+  const items = g?.items || [];
+  if (!items.length) {
+    note.textContent = '';
+    list.innerHTML = `<li class="empty">${esc(srcNote(g) || state.trendsError || '구글 급상승을 받지 못했습니다.')}</li>`;
+    return;
+  }
+  note.textContent = `${items.length}개 · ${trendsStamp()}`;
+  list.innerHTML = items
+    .map((it, i) => {
+      const news = (it.news || [])
+        .slice(0, 2)
+        .map(
+          (n) => `<a class="trend-news-link" href="${esc(n.url)}" target="_blank" rel="noopener">
+            <span class="trend-news-title">${esc(n.title)}</span>${n.source ? `<span class="press">${esc(n.source)}</span>` : ''}
+          </a>`
+        )
+        .join('');
+      return `
+      <li class="trend-item">
+        <span class="trend-rank">${it.rank ?? i + 1}</span>
+        <div class="trend-body">
+          <div class="trend-top">
+            <a class="trend-kw" href="${esc(it.trends_url || '#')}" target="_blank" rel="noopener">${esc(it.keyword)}</a>
+            ${it.traffic ? `<span class="traffic-badge">${esc(it.traffic)}</span>` : ''}
+            ${it.published_label ? `<span class="trend-time">${esc(it.published_label)}</span>` : ''}
+          </div>
+          ${news ? `<div class="trend-news">${news}</div>` : ''}
+          <div class="trend-actions">
+            <a class="btn btn-xs" href="${esc(it.blog_url)}" target="_blank" rel="noopener">네이버 블로그 검색 ↗</a>
+            <button class="btn btn-xs btn-copy" data-pack="google" data-i="${i}">소재 팩 복사</button>
+          </div>
+        </div>
+      </li>`;
+    })
+    .join('');
+}
+
+/* 다음 실시간 트렌드 검색어 */
+function renderDaumTrends() {
+  const list = $('#daumTrendList');
+  const note = $('#daumTrendNote');
+  if (!list) return;
+  const d = state.trends?.daum;
+  const items = d?.trends || [];
+  if (!items.length) {
+    note.textContent = '';
+    list.innerHTML = `<li class="empty">${esc(srcNote(d) || '다음 실시간 트렌드를 받지 못했습니다.')}</li>`;
+    return;
+  }
+  note.textContent = `${items.length}개`;
+  list.innerHTML = items
+    .map(
+      (it, i) => `
+      <li class="trend-item">
+        <span class="trend-rank">${it.rank ?? i + 1}</span>
+        <div class="trend-body trend-inline">
+          <a class="trend-kw" href="${esc(it.url || '#')}" target="_blank" rel="noopener">${esc(it.keyword)}</a>
+          ${it.badge ? `<span class="tag-badge">${esc(it.badge)}</span>` : ''}
+          <span class="trend-actions-inline">
+            <a class="mini-link" href="${esc(it.blog_url)}" target="_blank" rel="noopener">블로그 ↗</a>
+            <button class="mini-btn" data-pack="daumTrend" data-i="${i}">복사</button>
+          </span>
+        </div>
+      </li>`
+    )
+    .join('');
+}
+
+/* 다음 주요뉴스 */
+function renderDaumNews() {
+  const list = $('#daumNewsList');
+  const note = $('#daumNewsNote');
+  if (!list) return;
+  const d = state.trends?.daum;
+  const items = d?.news || [];
+  if (!items.length) {
+    note.textContent = '';
+    list.innerHTML = `<li class="empty">${esc(srcNote(d) || '다음 주요뉴스를 받지 못했습니다.')}</li>`;
+    return;
+  }
+  note.textContent = `${items.length}건`;
+  list.innerHTML = items
+    .map(
+      (it, i) => `
+      <li class="trend-item">
+        <span class="trend-rank">${it.rank ?? i + 1}</span>
+        <div class="trend-body">
+          <a class="trend-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+          <div class="trend-meta">
+            ${it.press ? `<span class="press">${esc(it.press)}</span>` : ''}
+            ${it.ago ? `<span>${esc(it.ago)}</span>` : ''}
+            <button class="mini-btn" data-pack="daumNews" data-i="${i}">소재 팩 복사</button>
+          </div>
+        </div>
+      </li>`
+    )
+    .join('');
+}
+
+/* 네이트 랭킹뉴스 */
+function renderNateTabs() {
+  const tabsWrap = $('#nateTabs');
+  const catsWrap = $('#nateCats');
+  if (!tabsWrap || !catsWrap) return;
+  const tabs = state.trends?.nate?.tabs || [];
+  if (!tabs.length) {
+    tabsWrap.innerHTML = '';
+    catsWrap.innerHTML = '';
+    return;
+  }
+  if (!tabs.some((t) => t.key === state.nateTab)) state.nateTab = tabs[0].key;
+  tabsWrap.innerHTML = tabs
+    .map(
+      (t) =>
+        `<button class="seg-btn${t.key === state.nateTab ? ' is-on' : ''}" role="tab" aria-selected="${t.key === state.nateTab}" data-nate-tab="${esc(t.key)}">${esc(t.label)}</button>`
+    )
+    .join('');
+  const cats = tabs.find((t) => t.key === state.nateTab)?.categories || tabs[0].categories || [];
+  if (!cats.some((c) => c.key === state.nateCat)) state.nateCat = cats[0]?.key || 'all';
+  catsWrap.innerHTML = cats
+    .map(
+      (c) =>
+        `<button class="pill${c.key === state.nateCat ? ' is-on' : ''}" data-nate-cat="${esc(c.key)}">${esc(c.label)}</button>`
+    )
+    .join('');
+}
+
+function nateCurrent() {
+  const tabs = state.trends?.nate?.tabs || [];
+  const tab = tabs.find((t) => t.key === state.nateTab) || tabs[0];
+  const cats = tab?.categories || [];
+  const cat = cats.find((c) => c.key === state.nateCat) || cats[0];
+  return { tab, cat, items: cat?.items || [] };
+}
+
+function renderNate() {
+  const list = $('#nateList');
+  const note = $('#nateNote');
+  const hint = $('#nateHint');
+  if (!list) return;
+  const nate = state.trends?.nate;
+  const { tab, cat, items } = nateCurrent();
+  if (!items.length) {
+    note.textContent = '';
+    const msg = srcNote(nate) || (tab ? `${tab.label}·${cat?.label || ''} 목록이 비어 있습니다.` : '네이트 랭킹을 받지 못했습니다.');
+    list.innerHTML = `<li class="empty">${esc(msg)}</li>`;
+    if (hint) hint.textContent = tab?.note || '';
+    return;
+  }
+  note.textContent = `${tab?.label || ''} ${cat?.label || ''} · ${items.length}건`;
+  list.innerHTML = items
+    .map((it, i) => {
+      const chg = it.change === 'up' ? '<span class="chg up">▲</span>' : it.change === 'down' ? '<span class="chg down">▼</span>' : '';
+      return `
+      <li class="trend-item">
+        <span class="trend-rank">${it.rank ?? i + 1}</span>
+        <div class="trend-body">
+          <a class="trend-title" href="${esc(it.url || '#')}" target="_blank" rel="noopener">${esc(it.title)}</a>
+          <div class="trend-meta">
+            ${it.press ? `<span class="press">${esc(it.press)}</span>` : ''}
+            ${it.date ? `<span>${esc(it.date)}</span>` : ''}
+            ${it.emotion !== null && it.emotion !== undefined ? `<span class="emotion">공감 ${fmt(it.emotion)}</span>` : ''}
+            ${chg}
+            <button class="mini-btn" data-pack="nate" data-i="${i}">소재 팩 복사</button>
+          </div>
+        </div>
+      </li>`;
+    })
+    .join('');
+  if (hint) {
+    const bits = [trendsStamp(), `수집 페이지 ${nate?.pages_ok ?? '-'}/${nate?.pages_total ?? '-'}`];
+    if (tab?.note) bits.push(tab.note);
+    const extra = srcNote(nate);
+    if (extra) bits.push(extra);
+    hint.textContent = bits.filter(Boolean).join(' · ');
+  }
+}
+
+/* 소재 팩: 군더더기 없이 [키워드/이슈] [참고 기사 제목 & URL] [네이버 블로그 검색 URL] 만 */
+function buildTrendPack(ds) {
+  const t = state.trends;
+  if (!t) return '';
+  const pack = ds.pack;
+  const i = Number(ds.i);
+
+  const wrap = (issue, refs, blog) =>
+    [
+      '[키워드/이슈]',
+      issue,
+      '',
+      '[참고 기사 제목 & URL]',
+      refs.length ? refs.join('\n') : '(없음)',
+      '',
+      '[네이버 블로그 검색 URL]',
+      blog || '',
+    ].join('\n');
+
+  if (pack === 'google') {
+    const it = t.google?.items?.[i];
+    if (!it) return '';
+    const refs = (it.news || []).map((n) => `- ${n.title}\n  ${n.url}`);
+    return wrap(it.keyword, refs, it.blog_url);
+  }
+  if (pack === 'daumTrend') {
+    const it = t.daum?.trends?.[i];
+    if (!it) return '';
+    return wrap(it.keyword, [`- 다음 실시간 트렌드 검색\n  ${it.url}`], it.blog_url);
+  }
+  if (pack === 'daumNews') {
+    const it = t.daum?.news?.[i];
+    if (!it) return '';
+    return wrap(it.title, [`- ${it.title}\n  ${it.url}`], naverSearchUrl(it.title));
+  }
+  if (pack === 'nate') {
+    const { items } = nateCurrent();
+    const it = items[i];
+    if (!it) return '';
+    return wrap(it.title, [`- ${it.title}\n  ${it.url}`], naverSearchUrl(it.title));
+  }
+  return '';
+}
+
+async function copyTrendPack(ds) {
+  const text = buildTrendPack(ds);
+  if (!text) {
+    toast('복사할 내용을 찾지 못했습니다.');
+    return;
+  }
+  await copyText(text);
+  toast('소재 팩을 복사했습니다.');
+}
+
 /* ── 챗GPT 프롬프트 모달 ────────────────────────────────── */
 const BLOG_PROMPT = {
   damdam5656: {
@@ -988,8 +1326,50 @@ function wire() {
       });
       $('#viewToday').hidden = state.tab !== 'today';
       $('#viewWeek').hidden = state.tab !== 'week';
+      $('#viewTrends').hidden = state.tab !== 'trends';
+      const ff = $('#fieldFilter');
+      if (ff) ff.style.display = state.tab === 'trends' ? 'none' : '';
       if (state.tab === 'week') renderWeek();
+      if (state.tab === 'trends') renderTrends();
     });
+  });
+
+  // 🍯 빈집만 보기
+  $$('#honeyToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.honeyOnly = btn.dataset.honey === 'only';
+      $$('#honeyToggle .seg-btn').forEach((b) => b.classList.toggle('is-on', b === btn));
+      state.showAll = false;
+      renderKeywordList();
+    });
+  });
+
+  // 🍯 빈집 스트립 → 바로 프롬프트
+  $('#honeyStrip').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-honey-open]');
+    if (!btn) return;
+    const kw = (state.radar?.keywords || []).find((k) => k.keyword === btn.dataset.honeyOpen);
+    if (kw) openPrompt(kw);
+  });
+
+  // 실시간 이슈: 네이트 기준·분야 + 소재 팩 복사
+  $('#viewTrends').addEventListener('click', (e) => {
+    const tabBtn = e.target.closest('[data-nate-tab]');
+    if (tabBtn) {
+      state.nateTab = tabBtn.dataset.nateTab;
+      renderNateTabs();
+      renderNate();
+      return;
+    }
+    const catBtn = e.target.closest('[data-nate-cat]');
+    if (catBtn) {
+      state.nateCat = catBtn.dataset.nateCat;
+      renderNateTabs();
+      renderNate();
+      return;
+    }
+    const copyBtn = e.target.closest('[data-pack]');
+    if (copyBtn) copyTrendPack(copyBtn.dataset);
   });
 
   // 차트 시리즈
@@ -1058,4 +1438,5 @@ function esc(s) {
   state.blog = lsGet(LS.blog, '전체');
   wire();
   load();
+  loadTrendsData();
 })();
