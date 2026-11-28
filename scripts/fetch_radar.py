@@ -933,7 +933,9 @@ def update_history(history, items, today, yesterday, measured_at):
 # ---------------------------------------------------------------- main
 
 
-def build_keyword_plan(config, fields, include_notion, today, max_notion_per_field=2):
+def build_keyword_plan(config, fields, include_notion, today, max_notion_per_field=4):
+    # 노션 소재는 분야마다 '⭐ 당일 최우선' 항목이 보통 2건(키워드 2개씩)이라,
+    # 4개까지 받아야 두 항목이 모두 수집 대상에 들어간다.
     plan = []
     seen = set()
     notion = notion_sources(today) if include_notion else []
