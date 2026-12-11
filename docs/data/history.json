@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T19:19:34+0900",
+ "updated_at": "2026-12-11T19:31:18+0900",
  "dates": {
   "2026-11-28": {
    "measured_at": "2026-11-28T19:41:10+0900",
@@ -1475,10 +1475,10 @@
    "note": "오늘 실행에서 역산한 어제 새 글 수"
   },
   "2026-12-11": {
-   "measured_at": "2026-12-11T19:19:34+0900",
+   "measured_at": "2026-12-11T19:31:18+0900",
    "keywords": {
     "대덕구 50세 공무원 화제": {
-     "new": 91,
+     "new": 92,
      "new_capped": false,
      "total": 346,
      "total_capped": false,
@@ -1486,15 +1486,15 @@
      "my": {}
     },
     "안세영 연승 마감": {
-     "new": 126,
+     "new": 131,
      "new_capped": false,
-     "total": 730,
+     "total": 737,
      "total_capped": false,
      "field": "연예",
      "my": {}
     },
     "롯데 외국인 투수 재계약": {
-     "new": 377,
+     "new": 382,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1502,15 +1502,15 @@
      "my": {}
     },
     "김유정 독립유공자 기부": {
-     "new": 407,
+     "new": 413,
      "new_capped": false,
-     "total": 451,
+     "total": 455,
      "total_capped": false,
      "field": "연예",
      "my": {}
     },
     "천천히 강렬하게 공개": {
-     "new": 958,
+     "new": 970,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1518,7 +1518,7 @@
      "my": {}
     },
     "KIA 외국인 전원 재계약": {
-     "new": 279,
+     "new": 282,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1526,15 +1526,15 @@
      "my": {}
     },
     "혜리 시상식 태도 사과": {
-     "new": 506,
+     "new": 511,
      "new_capped": false,
-     "total": 377,
+     "total": 380,
      "total_capped": false,
      "field": "연예",
      "my": {}
     },
     "박상원 한화 FA 계약": {
-     "new": 392,
+     "new": 401,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1542,7 +1542,7 @@
      "my": {}
     },
     "삼성 보상선수 전망": {
-     "new": 116,
+     "new": 117,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1550,17 +1550,17 @@
      "my": {}
     },
     "남유정 결별 후 고백": {
-     "new": 5,
+     "new": 7,
      "new_capped": false,
-     "total": 242,
+     "total": 244,
      "total_capped": false,
      "field": "연예",
      "my": {}
     },
     "구준엽 홍록기 눈물": {
-     "new": 73,
+     "new": 75,
      "new_capped": false,
-     "total": 200,
+     "total": 202,
      "total_capped": false,
      "field": "연예",
      "my": {}
@@ -1574,7 +1574,7 @@
      "my": {}
     },
     "연예계 결혼": {
-     "new": 672,
+     "new": 682,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1590,7 +1590,7 @@
      "my": {}
     },
     "드라마 종영": {
-     "new": 913,
+     "new": 923,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1598,7 +1598,7 @@
      "my": {}
     },
     "예능 시청률": {
-     "new": 459,
+     "new": 460,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1614,7 +1614,7 @@
      "my": {}
     },
     "연예인 이혼": {
-     "new": 316,
+     "new": 321,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1622,7 +1622,7 @@
      "my": {}
     },
     "걸그룹 컴백": {
-     "new": 71,
+     "new": 72,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1630,7 +1630,7 @@
      "my": {}
     },
     "결혼식 축가": {
-     "new": 550,
+     "new": 557,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1638,15 +1638,15 @@
      "my": {}
     },
     "DL 회장 폭언 제보": {
-     "new": 9,
+     "new": 10,
      "new_capped": false,
-     "total": 292,
+     "total": 293,
      "total_capped": false,
      "field": "경제",
      "my": {}
     },
     "최태원 신현송 금리 대담": {
-     "new": 32,
+     "new": 33,
      "new_capped": false,
      "total": 60,
      "total_capped": false,
@@ -1662,9 +1662,9 @@
      "my": {}
     },
     "이지호 UAE 파병 자원": {
-     "new": 260,
+     "new": 263,
      "new_capped": false,
-     "total": 246,
+     "total": 249,
      "total_capped": false,
      "field": "경제",
      "my": {}
@@ -1678,7 +1678,7 @@
      "my": {}
     },
     "국민연금 보험료 지원": {
-     "new": 972,
+     "new": 982,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1694,7 +1694,7 @@
      "my": {}
     },
     "종부세": {
-     "new": 611,
+     "new": 617,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1702,7 +1702,7 @@
      "my": {}
     },
     "청년도약계좌": {
-     "new": 231,
+     "new": 234,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1710,7 +1710,7 @@
      "my": {}
     },
     "비대면진료": {
-     "new": 221,
+     "new": 222,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1718,7 +1718,7 @@
      "my": {}
     },
     "근로장려금": {
-     "new": 874,
+     "new": 884,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1750,7 +1750,7 @@
      "my": {}
     },
     "독감 예방접종": {
-     "new": 522,
+     "new": 525,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1758,7 +1758,7 @@
      "my": {}
     },
     "독감 증상": {
-     "new": 781,
+     "new": 787,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1774,7 +1774,7 @@
      "my": {}
     },
     "혈당 낮추는 방법": {
-     "new": 548,
+     "new": 550,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1782,7 +1782,7 @@
      "my": {}
     },
     "불면증": {
-     "new": 927,
+     "new": 934,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1798,7 +1798,7 @@
      "my": {}
     },
     "췌장암 초기증상": {
-     "new": 62,
+     "new": 63,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1806,7 +1806,7 @@
      "my": {}
     },
     "콜레스테롤 낮추는 음식": {
-     "new": 288,
+     "new": 289,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1830,9 +1830,9 @@
      "my": {}
     },
     "약수역 차량 돌진": {
-     "new": 144,
+     "new": 153,
      "new_capped": false,
-     "total": 253,
+     "total": 262,
      "total_capped": false,
      "field": "리빙",
      "my": {}
@@ -1840,15 +1840,15 @@
     "금호타이어 직장괴롭힘 의혹": {
      "new": 7,
      "new_capped": false,
-     "total": 134,
+     "total": 135,
      "total_capped": false,
      "field": "리빙",
      "my": {}
     },
     "에콰도르 갱단 악어 발견": {
-     "new": 9,
+     "new": 10,
      "new_capped": false,
-     "total": 20,
+     "total": 21,
      "total_capped": false,
      "field": "리빙",
      "my": {}
@@ -1862,7 +1862,7 @@
      "my": {}
     },
     "계란국 레시피": {
-     "new": 23,
+     "new": 22,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1870,7 +1870,7 @@
      "my": {}
     },
     "올리브영 세일": {
-     "new": 276,
+     "new": 280,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1902,7 +1902,7 @@
      "my": {}
     },
     "전기요금 절약": {
-     "new": 610,
+     "new": 612,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1910,7 +1910,7 @@
      "my": {}
     },
     "무선청소기 추천": {
-     "new": 688,
+     "new": 696,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1926,9 +1926,9 @@
      "my": {}
     },
     "김민하 지큐 나이트 패션": {
-     "new": 58,
+     "new": 59,
      "new_capped": false,
-     "total": 56,
+     "total": 57,
      "total_capped": false,
      "field": "연예",
      "my": {}
@@ -1958,7 +1958,7 @@
      "my": {}
     },
     "우리은행 중도상환수수료 면제 12월": {
-     "new": 751,
+     "new": 753,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1966,9 +1966,9 @@
      "my": {}
     },
     "우리은행 주담대 전세대출 금리 인하 0.36%": {
-     "new": 242,
+     "new": 244,
      "new_capped": false,
-     "total": 341,
+     "total": 342,
      "total_capped": false,
      "field": "경제",
      "my": {}
@@ -1982,7 +1982,7 @@
      "my": {}
     },
     "초등 예체능 학원비 세액공제 고향사랑기부금 44%": {
-     "new": 277,
+     "new": 281,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -1998,7 +1998,7 @@
      "my": {}
     },
     "생굴 노로바이러스 85도 1분 가열": {
-     "new": 221,
+     "new": 225,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
@@ -2006,7 +2006,7 @@
      "my": {}
     },
     "저체온증 초기증상 뜨거운 물 금지": {
-     "new": 42,
+     "new": 43,
      "new_capped": false,
      "total": 752,
      "total_capped": false,
@@ -2014,9 +2014,9 @@
      "my": {}
     },
     "한파 동상 저체온증 응급처치 순서": {
-     "new": 37,
+     "new": 40,
      "new_capped": false,
-     "total": 434,
+     "total": 435,
      "total_capped": false,
      "field": "건강",
      "my": {}
@@ -2594,7 +2594,7 @@
      "backfilled_from_today": true
     },
     "초등 예체능 학원비 세액공제 고향사랑기부금 44%": {
-     "new": 342,
+     "new": 341,
      "new_capped": false,
      "total": null,
      "total_capped": false,
