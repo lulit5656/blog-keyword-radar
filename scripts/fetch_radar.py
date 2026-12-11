@@ -507,14 +507,22 @@ def fetch_post_detail(url, delay=0.25, retries=2):
 # ---------------------------------------------------------------- 클립(숏폼)
 
 _CLIP_CARD = 'data-template-id="clipItem"'
-_CLIP_TITLE = re.compile(r'data-heatmap-target="\.title">([\s\S]*?)<span class="lYW4oX0lGF4sOu6U">')
-_CLIP_NAME = re.compile(r'data-nlog-area="cli_clp\.s\.channel"[\s\S]*?'
-                        r'sds-comps-text-type-caption[^>]*>([^<]*)</span>')
+# 2026-12 이후 클립검색 카드: 제목·채널 모두 data-heatmap-target 로 묶이고,
+# 안쪽 span 클래스는 매번 바뀌는 해시라 쓰지 않는다.
+_CLIP_TITLE = re.compile(r'data-heatmap-target="\.title">([\s\S]*?)</a>')
+_CLIP_NAME = re.compile(r'data-heatmap-target="\.channel">([\s\S]*?)</a>')
 _CLIP_AGE = re.compile(r"(\d+)\s*(초|분|시간|일|주|개월)\s*전")
 _CLIP_VIEWS = re.compile(r"조회\s*([\d,\.]+\s*[만천억]?)")
 _CLIP_HREF = re.compile(r'href="(https://m\.naver\.com/shorts/\?[^"]+)"')
 _CLIP_MEDIA = re.compile(r'data-media-id="([^"]+)"')
 _HASHTAG = re.compile(r"#([0-9A-Za-z가-힣_]{1,20})")
+_CLIP_JUNK = re.compile(r"새 창 열림|프로필 이미지")
+
+
+def _clip_plain(fragment):
+    """카드 조각에서 태그를 지우고 글자만 남긴다(강조 <mark> 로 갈린 단어도 붙여 준다)."""
+    fragment = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", fragment)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
 
 
 def parse_clip_page(page):
@@ -524,10 +532,18 @@ def parse_clip_page(page):
         m = _CLIP_TITLE.search(card)
         if not m:
             continue
-        title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip()
+        title = _clip_plain(m.group(1).replace("새 창 열림", ""))
         if not title:
             continue
         name = _CLIP_NAME.search(card)
+        creator = ""
+        if name:
+            frag = name.group(1)
+            # 채널 앵커 안에 '4시간 전 · 조회 5' 가 같이 들어 있다 → 나이 앞까지만 이름
+            am = _CLIP_AGE.search(frag)
+            if am:
+                frag = frag[:am.start()]
+            creator = re.sub(r"\s+", " ", _CLIP_JUNK.sub("", _clip_plain(frag))).strip()
         age = _CLIP_AGE.search(card)
         views = _CLIP_VIEWS.search(card)
         href = _CLIP_HREF.search(card)
@@ -539,7 +555,7 @@ def parse_clip_page(page):
                 tags.append(ct)
         items.append({
             "title": title,
-            "creator": html.unescape(name.group(1)).strip() if name else "",
+            "creator": creator,
             "age": f"{age.group(1)}{age.group(2)} 전" if age else "",
             "views": views.group(1).strip() if views else "",
             "url": html.unescape(href.group(1)) if href else "",
