@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T19:31:18+0900",
+ "updated_at": "2026-12-12T18:21:33+0900",
  "dates": {
   "2026-11-28": {
    "measured_at": "2026-11-28T19:41:10+0900",
@@ -2020,6 +2020,303 @@
      "total_capped": false,
      "field": "건강",
      "my": {}
+    },
+    "르세라핌 김채원 공항패션 알렉산더왕": {
+     "new": 5,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김채원 후디 셋업 더플백 허윤진 코트": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "놀면 뭐하니 95 서울가요제 이소라": {
+     "new": 29,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "놀뭐 95 서울가요제 라인업 음원 굿즈 기부": {
+     "new": 5,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "천천히 강렬하게 아역": {
+     "new": 205,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "삼성 박시후 보상 영입": {
+     "new": 465,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "박현호 은가은 딸 혈관종": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "정지선 직원 휴업 요구": {
+     "new": 44,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김가연 벤츠 등교": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "지예은 바타 결혼식": {
+     "new": 333,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김선근 퇴사 후 빚": {
+     "new": 11,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "황희찬 시즌 첫 골": {
+     "new": 20,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "현대모비스 5연패": {
+     "new": 9,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "광주 승강PO 역전승": {
+     "new": 72,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "IBK 미와 발목 부상": {
+     "new": 29,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "서울가요제 본선": {
+     "new": 85,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "하나은행 우리은행전 패배": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "우리은행 주담대 금리 인하 코픽스 변동금리": {
+     "new": 677,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "결혼 페널티 해소 청약 무주택": {
+     "new": 74,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "학자금 상환기준소득 3240만원 청년적금": {
+     "new": 46,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "비트코인 하락 전망": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "젠슨 황 GPU 임대 선언": {
+     "new": 112,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "풀무원 개인정보 유출": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "금호타이어 직원 사망": {
+     "new": 22,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "이원주 구글 입사": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "건강검진 소변검사 30mL 물 섞으면": {
+     "new": 20,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "소변검사 금식 물 한컵 중간뇨 받는법": {
+     "new": 71,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "영양제 감기약 같이 복용 간수치": {
+     "new": 209,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "약인성 간손상 아세트아미노펜 중복 황달": {
+     "new": 14,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "주식 손실 정신과 상담": {
+     "new": 85,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "50대 교사 살해 협박": {
+     "new": 32,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "여군 상관 모욕 벌금형": {
+     "new": 3,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "미국 풍선 집 비행": {
+     "new": 12,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
     }
    }
   },
@@ -2640,6 +2937,571 @@
     }
    },
    "note": "오늘 실행에서 역산한 어제 새 글 수"
+  },
+  "2026-12-12": {
+   "measured_at": "2026-12-12T18:21:33+0900",
+   "keywords": {
+    "르세라핌 김채원 공항패션 알렉산더왕": {
+     "new": 6,
+     "new_capped": false,
+     "total": 9,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "김채원 후디 셋업 더플백 허윤진 코트": {
+     "new": 1,
+     "new_capped": false,
+     "total": 0,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "놀면 뭐하니 95 서울가요제 이소라": {
+     "new": 157,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "놀뭐 95 서울가요제 라인업 음원 굿즈 기부": {
+     "new": 84,
+     "new_capped": false,
+     "total": 22,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "천천히 강렬하게 아역": {
+     "new": 671,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "삼성 박시후 보상 영입": {
+     "new": 461,
+     "new_capped": false,
+     "total": 578,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "박현호 은가은 딸 혈관종": {
+     "new": 48,
+     "new_capped": false,
+     "total": 48,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "정지선 직원 휴업 요구": {
+     "new": 80,
+     "new_capped": false,
+     "total": 68,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "김가연 벤츠 등교": {
+     "new": 44,
+     "new_capped": false,
+     "total": 48,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "지예은 바타 결혼식": {
+     "new": 566,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "김선근 퇴사 후 빚": {
+     "new": 75,
+     "new_capped": false,
+     "total": 318,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "황희찬 시즌 첫 골": {
+     "new": 113,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "현대모비스 5연패": {
+     "new": 56,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "광주 승강PO 역전승": {
+     "new": 101,
+     "new_capped": false,
+     "total": 176,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "IBK 미와 발목 부상": {
+     "new": 26,
+     "new_capped": false,
+     "total": 136,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "곽시양 유지애 결혼": {
+     "new": 7,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예계 결혼": {
+     "new": 711,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "아이돌 열애": {
+     "new": 41,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "드라마 종영": {
+     "new": 602,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "예능 시청률": {
+     "new": 469,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "배우 논란": {
+     "new": 991,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예인 이혼": {
+     "new": 216,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "걸그룹 컴백": {
+     "new": 32,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "결혼식 축가": {
+     "new": 719,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "서울가요제 본선": {
+     "new": 227,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "하나은행 우리은행전 패배": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "우리은행 중도상환수수료 면제 12월": {
+     "new": 496,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "우리은행 주담대 금리 인하 코픽스 변동금리": {
+     "new": 366,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "결혼 페널티 해소 청약 무주택": {
+     "new": 207,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "학자금 상환기준소득 3240만원 청년적금": {
+     "new": 136,
+     "new_capped": false,
+     "total": 45,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "비트코인 하락 전망": {
+     "new": 845,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "젠슨 황 GPU 임대 선언": {
+     "new": 129,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "풀무원 개인정보 유출": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "금호타이어 직원 사망": {
+     "new": 112,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "이원주 구글 입사": {
+     "new": 451,
+     "new_capped": false,
+     "total": 483,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "국민연금 보험료 지원": {
+     "new": 785,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "연말정산": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "종부세": {
+     "new": 461,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "청년도약계좌": {
+     "new": 180,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "비대면진료": {
+     "new": 115,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "근로장려금": {
+     "new": 642,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "주택청약": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "대출금리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "기초연금": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "건강검진 소변검사 30mL 물 섞으면": {
+     "new": 11,
+     "new_capped": false,
+     "total": 73,
+     "total_capped": false,
+     "field": "건강",
+     "my": {}
+    },
+    "소변검사 금식 물 한컵 중간뇨 받는법": {
+     "new": 44,
+     "new_capped": false,
+     "total": 69,
+     "total_capped": false,
+     "field": "건강",
+     "my": {}
+    },
+    "영양제 감기약 같이 복용 간수치": {
+     "new": 119,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "약인성 간손상 아세트아미노펜 중복 황달": {
+     "new": 3,
+     "new_capped": false,
+     "total": 45,
+     "total_capped": false,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 예방접종": {
+     "new": 482,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 증상": {
+     "new": 663,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈압 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈당 낮추는 방법": {
+     "new": 347,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "불면증": {
+     "new": 538,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "단백질 섭취량": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "췌장암 초기증상": {
+     "new": 39,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "콜레스테롤 낮추는 음식": {
+     "new": 177,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "도수치료 건보": {
+     "new": 6,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "주식 손실 정신과 상담": {
+     "new": 70,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "50대 교사 살해 협박": {
+     "new": 27,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "여군 상관 모욕 벌금형": {
+     "new": 13,
+     "new_capped": false,
+     "total": 181,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "미국 풍선 집 비행": {
+     "new": 17,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 이불 추천": {
+     "new": 987,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "계란국 레시피": {
+     "new": 24,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "올리브영 세일": {
+     "new": 190,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "김장 김치": {
+     "new": 954,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "가습기 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "집밥 반찬": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "전기요금 절약": {
+     "new": 504,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "무선청소기 추천": {
+     "new": 578,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 간식": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    }
+   }
   }
  }
 }
