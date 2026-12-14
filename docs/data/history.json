@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T18:11:35+0900",
+ "updated_at": "2026-12-14T18:13:21+0900",
  "dates": {
   "2026-11-28": {
    "measured_at": "2026-11-28T19:41:10+0900",
@@ -4306,6 +4306,834 @@
     },
     "무선청소기 추천": {
      "new": 569,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 간식": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "김종현 이현주 열애 동거설": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김종현 이현주 파자마 소속사 확인중": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "아이브 안유진 이서 리즈 공항패션": {
+     "new": 8,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "있지 예지 류진 김포공항 입국 패션": {
+     "new": 56,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "범죄도시5 개봉 확정": {
+     "new": 132,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "이혜영 채무 변제 사연": {
+     "new": 4,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "KT 김상수 잔류": {
+     "new": 39,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "이다해 세븐 딸 공개": {
+     "new": 31,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "류현진 런닝맨 출격": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "맨유 최하위팀 패배": {
+     "new": 15,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "키움 함덕주 영입": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김종현 이현주 열애설": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "최동원 스포츠영웅 헌액": {
+     "new": 1,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "우리은행 신용대출 한도 1천만원 마통": {
+     "new": 58,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "12월 15일 연말 가계대출 총량 관리": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "주담대 고정금리 변동금리 역전 신한 우리": {
+     "new": 187,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "예대금리차 0.94% 주담대 5년형 10년형": {
+     "new": 8,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "LH 대출규제 유지": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "국민연금 초기 가입자 수익": {
+     "new": 504,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "금값 반토막": {
+     "new": 54,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "경제 6단체 정년연장 반대": {
+     "new": 90,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "겨울 노로바이러스 첫날 증상 85도": {
+     "new": 80,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "노로바이러스 손소독제 비누 48시간": {
+     "new": 220,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "독감 백신 지금 맞아도 될까 항체 2주": {
+     "new": 149,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "독감 감기 구별 첫날 증상 타미플루 48시간": {
+     "new": 108,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "이진우 수능 시험지 확보": {
+     "new": 145,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "인천 흉기난동 의식불명": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "메타 서비스 접속 장애": {
+     "new": 740,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "모두의 AI 공개": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "녹십자MS 대표 폭언": {
+     "new": 2,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "정창성 불법촬영 추가 기소": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    }
+   }
+  },
+  "2026-12-14": {
+   "measured_at": "2026-12-14T18:13:21+0900",
+   "keywords": {
+    "김종현 이현주 열애 동거설": {
+     "new": 159,
+     "new_capped": false,
+     "total": 134,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "김종현 이현주 파자마 소속사 확인중": {
+     "new": 96,
+     "new_capped": false,
+     "total": 37,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "아이브 안유진 이서 리즈 공항패션": {
+     "new": 4,
+     "new_capped": false,
+     "total": 637,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "있지 예지 류진 김포공항 입국 패션": {
+     "new": 23,
+     "new_capped": false,
+     "total": 19,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "범죄도시5 개봉 확정": {
+     "new": 559,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "이혜영 채무 변제 사연": {
+     "new": 31,
+     "new_capped": false,
+     "total": 59,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "KT 김상수 잔류": {
+     "new": 188,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "이다해 세븐 딸 공개": {
+     "new": 177,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "류현진 런닝맨 출격": {
+     "new": 0,
+     "new_capped": false,
+     "total": 163,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "맨유 최하위팀 패배": {
+     "new": 74,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "키움 함덕주 영입": {
+     "new": 201,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "김종현 이현주 열애설": {
+     "new": 160,
+     "new_capped": false,
+     "total": 166,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "최동원 스포츠영웅 헌액": {
+     "new": 11,
+     "new_capped": false,
+     "total": 217,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "하정우 차정원 결혼식": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "곽시양 유지애 결혼": {
+     "new": 3,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예계 결혼": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "아이돌 열애": {
+     "new": 165,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "드라마 종영": {
+     "new": 534,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "예능 시청률": {
+     "new": 633,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "배우 논란": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예인 이혼": {
+     "new": 367,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "걸그룹 컴백": {
+     "new": 32,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "결혼식 축가": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "우리은행 신용대출 한도 1천만원 마통": {
+     "new": 59,
+     "new_capped": false,
+     "total": 333,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "12월 15일 연말 가계대출 총량 관리": {
+     "new": 1,
+     "new_capped": false,
+     "total": 15,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "주담대 고정금리 변동금리 역전 신한 우리": {
+     "new": 186,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "예대금리차 0.94% 주담대 5년형 10년형": {
+     "new": 12,
+     "new_capped": false,
+     "total": 26,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "LH 대출규제 유지": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "국민연금 초기 가입자 수익": {
+     "new": 645,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "금값 반토막": {
+     "new": 86,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "경제 6단체 정년연장 반대": {
+     "new": 162,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "국민연금 보험료 지원": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "연말정산": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "종부세": {
+     "new": 929,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "청년도약계좌": {
+     "new": 177,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "비대면진료": {
+     "new": 305,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "근로장려금": {
+     "new": 903,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "주택청약": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "대출금리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "기초연금": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "겨울 노로바이러스 첫날 증상 85도": {
+     "new": 74,
+     "new_capped": false,
+     "total": 75,
+     "total_capped": false,
+     "field": "건강",
+     "my": {}
+    },
+    "노로바이러스 손소독제 비누 48시간": {
+     "new": 177,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 백신 지금 맞아도 될까 항체 2주": {
+     "new": 171,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 감기 구별 첫날 증상 타미플루 48시간": {
+     "new": 80,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 예방접종": {
+     "new": 619,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 증상": {
+     "new": 791,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈압 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈당 낮추는 방법": {
+     "new": 485,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "불면증": {
+     "new": 881,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "단백질 섭취량": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "췌장암 초기증상": {
+     "new": 68,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "콜레스테롤 낮추는 음식": {
+     "new": 219,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "도수치료 건보": {
+     "new": 13,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "이진우 수능 시험지 확보": {
+     "new": 217,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "인천 흉기난동 의식불명": {
+     "new": 20,
+     "new_capped": false,
+     "total": 793,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "메타 서비스 접속 장애": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "모두의 AI 공개": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "녹십자MS 대표 폭언": {
+     "new": 54,
+     "new_capped": false,
+     "total": 57,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "정창성 불법촬영 추가 기소": {
+     "new": 0,
+     "new_capped": false,
+     "total": 0,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 이불 추천": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "계란국 레시피": {
+     "new": 29,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "올리브영 세일": {
+     "new": 238,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "김장 김치": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "가습기 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "집밥 반찬": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "전기요금 절약": {
+     "new": 628,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "무선청소기 추천": {
+     "new": 705,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
