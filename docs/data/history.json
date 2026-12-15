@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T18:13:21+0900",
+ "updated_at": "2026-12-15T18:24:51+0900",
  "dates": {
   "2026-11-28": {
    "measured_at": "2026-11-28T19:41:10+0900",
@@ -5134,6 +5134,860 @@
     },
     "무선청소기 추천": {
      "new": 705,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 간식": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "김태리 하정우 결혼식 하객룩 핫팬츠": {
+     "new": 489,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김태리 언니 이번 생엔 내가 왕비야": {
+     "new": 12,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "아이유 정규 6집 컴백 1월 4일": {
+     "new": 58,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "아이유 2027 월드투어 A Known Person 예매": {
+     "new": 9,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김태리 결혼식 하객룩": {
+     "new": 491,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "우리들의 발라드2 우승": {
+     "new": 244,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김종현 이현주 열애": {
+     "new": 436,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "세븐 첫딸 공개": {
+     "new": 284,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "이상민 이혜영 채무 공방": {
+     "new": 91,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "옥순 계약결혼 홍보": {
+     "new": 129,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "KBO 경쟁균형세 발표": {
+     "new": 62,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "효리수 겟잇뷰티": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "이동경 촬영 논란 사과": {
+     "new": 142,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "오현규 교체 멀티골": {
+     "new": 1,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "노구치 올스타 투표 1위": {
+     "new": 7,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "11월 코픽스 상승 주담대 변동금리 12월 16일": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "국민은행 우리은행 주담대 금리 6.45%": {
+     "new": 113,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "1주택자 종부세 기본공제 14억 실거주": {
+     "new": 382,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "장기보유특별공제 거주중심 주가 누르기 방지법": {
+     "new": 41,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "직장인 주식 손실": {
+     "new": 439,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "이명희 자택 공시가 1위": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "코스피 5000선 사수": {
+     "new": 8,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "국세청 고액 체납 추적": {
+     "new": 33,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "식사 순서 혈당 채소 단백질 탄수화물": {
+     "new": 769,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "식후 혈당 스파이크 125 147 이화여대 연구": {
+     "new": 3,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "겨울철 혈압 상승 아침 모닝서지": {
+     "new": 15,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "가정혈압 측정 방법 135 85 기준": {
+     "new": 318,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김어준 알바 발언 논란": {
+     "new": 31,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "모두의 AI 출시": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김연근 폭언 논란": {
+     "new": 80,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "장윤기 여고생 살해 재판": {
+     "new": 4,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "영등포 버스 8중 추돌": {
+     "new": 1,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "청담동 배달기사 분신 시도": {
+     "new": 1,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    }
+   }
+  },
+  "2026-12-15": {
+   "measured_at": "2026-12-15T18:24:51+0900",
+   "keywords": {
+    "김태리 하정우 결혼식 하객룩 핫팬츠": {
+     "new": 332,
+     "new_capped": false,
+     "total": 25,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "김태리 언니 이번 생엔 내가 왕비야": {
+     "new": 10,
+     "new_capped": false,
+     "total": 606,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "아이유 정규 6집 컴백 1월 4일": {
+     "new": 74,
+     "new_capped": false,
+     "total": 186,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "아이유 2027 월드투어 A Known Person 예매": {
+     "new": 103,
+     "new_capped": false,
+     "total": 50,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "김태리 결혼식 하객룩": {
+     "new": 337,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "우리들의 발라드2 우승": {
+     "new": 900,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "김종현 이현주 열애": {
+     "new": 669,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "세븐 첫딸 공개": {
+     "new": 159,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "이상민 이혜영 채무 공방": {
+     "new": 838,
+     "new_capped": false,
+     "total": 319,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "옥순 계약결혼 홍보": {
+     "new": 489,
+     "new_capped": false,
+     "total": 350,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "KBO 경쟁균형세 발표": {
+     "new": 56,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "효리수 겟잇뷰티": {
+     "new": 30,
+     "new_capped": false,
+     "total": 30,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "곽시양 유지애 결혼": {
+     "new": 5,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예계 결혼": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "아이돌 열애": {
+     "new": 532,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "드라마 종영": {
+     "new": 511,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "예능 시청률": {
+     "new": 584,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "배우 논란": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예인 이혼": {
+     "new": 763,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "걸그룹 컴백": {
+     "new": 33,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "결혼식 축가": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "이동경 촬영 논란 사과": {
+     "new": 318,
+     "new_capped": false,
+     "total": 218,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "오현규 교체 멀티골": {
+     "new": 137,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "노구치 올스타 투표 1위": {
+     "new": 9,
+     "new_capped": false,
+     "total": 59,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "11월 코픽스 상승 주담대 변동금리 12월 16일": {
+     "new": 2,
+     "new_capped": false,
+     "total": 89,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "국민은행 우리은행 주담대 금리 6.45%": {
+     "new": 129,
+     "new_capped": false,
+     "total": 268,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "1주택자 종부세 기본공제 14억 실거주": {
+     "new": 259,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "장기보유특별공제 거주중심 주가 누르기 방지법": {
+     "new": 20,
+     "new_capped": false,
+     "total": 499,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "직장인 주식 손실": {
+     "new": 325,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "이명희 자택 공시가 1위": {
+     "new": 26,
+     "new_capped": false,
+     "total": 423,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "코스피 5000선 사수": {
+     "new": 50,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "국세청 고액 체납 추적": {
+     "new": 105,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "국민연금 보험료 지원": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "연말정산": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "종부세": {
+     "new": 718,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "청년도약계좌": {
+     "new": 195,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "비대면진료": {
+     "new": 283,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "근로장려금": {
+     "new": 915,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "주택청약": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "대출금리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "기초연금": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "식사 순서 혈당 채소 단백질 탄수화물": {
+     "new": 501,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "식후 혈당 스파이크 125 147 이화여대 연구": {
+     "new": 0,
+     "new_capped": false,
+     "total": 37,
+     "total_capped": false,
+     "field": "건강",
+     "my": {}
+    },
+    "겨울철 혈압 상승 아침 모닝서지": {
+     "new": 9,
+     "new_capped": false,
+     "total": 412,
+     "total_capped": false,
+     "field": "건강",
+     "my": {}
+    },
+    "가정혈압 측정 방법 135 85 기준": {
+     "new": 258,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 예방접종": {
+     "new": 680,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 증상": {
+     "new": 822,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈압 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈당 낮추는 방법": {
+     "new": 435,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "불면증": {
+     "new": 833,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "단백질 섭취량": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "췌장암 초기증상": {
+     "new": 59,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "콜레스테롤 낮추는 음식": {
+     "new": 222,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "도수치료 건보": {
+     "new": 7,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "김어준 알바 발언 논란": {
+     "new": 237,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "모두의 AI 출시": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "김연근 폭언 논란": {
+     "new": 92,
+     "new_capped": false,
+     "total": 182,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "장윤기 여고생 살해 재판": {
+     "new": 42,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "영등포 버스 8중 추돌": {
+     "new": 164,
+     "new_capped": false,
+     "total": 630,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "청담동 배달기사 분신 시도": {
+     "new": 135,
+     "new_capped": false,
+     "total": 143,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 이불 추천": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "계란국 레시피": {
+     "new": 26,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "올리브영 세일": {
+     "new": 257,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "김장 김치": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "가습기 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "집밥 반찬": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "전기요금 절약": {
+     "new": 647,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "무선청소기 추천": {
+     "new": 689,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
