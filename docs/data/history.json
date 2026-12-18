@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T18:13:26+0900",
+ "updated_at": "2026-12-18T18:14:11+0900",
  "dates": {
   "2026-11-28": {
    "measured_at": "2026-11-28T19:41:10+0900",
@@ -7628,6 +7628,843 @@
     },
     "무선청소기 추천": {
      "new": 762,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 간식": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "2026 KBS 연예대상 대상 후보": {
+     "new": 146,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "KBS 연예대상 박서진 성시경 유재석": {
+     "new": 95,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "골때녀 FC히트트롯 멤버": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "골때녀 양지은 전유진 마이진 김태연": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "미스터트롯4 시청률": {
+     "new": 138,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "이혜영 이상민 빚 논란": {
+     "new": 805,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "정수빈 두산 재계약": {
+     "new": 53,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "이준호 건물 신축 추진": {
+     "new": 376,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "삼성 마타 영입": {
+     "new": 165,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "정은채 김충재 결별": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "LG 박민 보상선수 지명": {
+     "new": 238,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "29기 영철 정숙 이혼설": {
+     "new": 17,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "4%대 정기예금 특판 2026": {
+     "new": 820,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "농협은행 예금 금리 인상 SC제일 4.25%": {
+     "new": 119,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "2026 연말정산 초등학교 학원비 공제": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "연말정산 보육수당 비과세 자녀 1인당": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "한국은행 지방 이전 반발": {
+     "new": 877,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김포 아파트 41억 낙찰": {
+     "new": 56,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "마이크론 메모리 공급난 예고": {
+     "new": 349,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "서울 경기 토허구역 연장": {
+     "new": 408,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "코스피 5150 마감": {
+     "new": 125,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "감기약 비타민C 아연 같이 먹어도": {
+     "new": 96,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "비염약 영양제 상호작용 알레그라 주스": {
+     "new": 1,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "감기 걸리면 혈당 상승": {
+     "new": 307,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "겨울철 공복혈당 감기약 스테로이드 주의": {
+     "new": 8,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "아마스빈 폐점 번복": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "난임 식품 부당광고": {
+     "new": 69,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "평택 창고 붕괴 2명 사망": {
+     "new": 126,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "지하철 손도끼 위협": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "양산 조리원 침입 추행": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "선자령 추락 등산객 구조": {
+     "new": 18,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "서대문 화재 20대 구속": {
+     "new": 149,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    }
+   }
+  },
+  "2026-12-18": {
+   "measured_at": "2026-12-18T18:14:11+0900",
+   "keywords": {
+    "2026 KBS 연예대상 대상 후보": {
+     "new": 333,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "KBS 연예대상 박서진 성시경 유재석": {
+     "new": 280,
+     "new_capped": false,
+     "total": 278,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "골때녀 FC히트트롯 멤버": {
+     "new": 12,
+     "new_capped": false,
+     "total": 61,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "골때녀 양지은 전유진 마이진 김태연": {
+     "new": 8,
+     "new_capped": false,
+     "total": 10,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "미스터트롯4 시청률": {
+     "new": 586,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "이혜영 이상민 빚 논란": {
+     "new": 390,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "정수빈 두산 재계약": {
+     "new": 90,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "이준호 건물 신축 추진": {
+     "new": 332,
+     "new_capped": false,
+     "total": 126,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "삼성 마타 영입": {
+     "new": 110,
+     "new_capped": false,
+     "total": 925,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "정은채 김충재 결별": {
+     "new": 563,
+     "new_capped": false,
+     "total": 640,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "LG 박민 보상선수 지명": {
+     "new": 429,
+     "new_capped": false,
+     "total": 492,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "29기 영철 정숙 이혼설": {
+     "new": 194,
+     "new_capped": false,
+     "total": 545,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "곽시양 유지애 결혼": {
+     "new": 6,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예계 결혼": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "아이돌 열애": {
+     "new": 71,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "드라마 종영": {
+     "new": 823,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "예능 시청률": {
+     "new": 734,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "배우 논란": {
+     "new": 972,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예인 이혼": {
+     "new": 336,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "걸그룹 컴백": {
+     "new": 36,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "결혼식 축가": {
+     "new": 664,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "4%대 정기예금 특판 2026": {
+     "new": 691,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "농협은행 예금 금리 인상 SC제일 4.25%": {
+     "new": 142,
+     "new_capped": false,
+     "total": 221,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "2026 연말정산 초등학교 학원비 공제": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "연말정산 보육수당 비과세 자녀 1인당": {
+     "new": 749,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "한국은행 지방 이전 반발": {
+     "new": 665,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "김포 아파트 41억 낙찰": {
+     "new": 97,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "마이크론 메모리 공급난 예고": {
+     "new": 311,
+     "new_capped": false,
+     "total": 948,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "서울 경기 토허구역 연장": {
+     "new": 748,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "코스피 5150 마감": {
+     "new": 131,
+     "new_capped": false,
+     "total": 680,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "국민연금 보험료 지원": {
+     "new": 971,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "연말정산": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "종부세": {
+     "new": 445,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "청년도약계좌": {
+     "new": 181,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "비대면진료": {
+     "new": 249,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "근로장려금": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "주택청약": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "대출금리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "기초연금": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "감기약 비타민C 아연 같이 먹어도": {
+     "new": 61,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "비염약 영양제 상호작용 알레그라 주스": {
+     "new": 1,
+     "new_capped": false,
+     "total": 28,
+     "total_capped": false,
+     "field": "건강",
+     "my": {}
+    },
+    "감기 걸리면 혈당 상승": {
+     "new": 235,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "겨울철 공복혈당 감기약 스테로이드 주의": {
+     "new": 2,
+     "new_capped": false,
+     "total": 33,
+     "total_capped": false,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 예방접종": {
+     "new": 498,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 증상": {
+     "new": 734,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈압 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈당 낮추는 방법": {
+     "new": 446,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "불면증": {
+     "new": 852,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "단백질 섭취량": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "췌장암 초기증상": {
+     "new": 110,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "콜레스테롤 낮추는 음식": {
+     "new": 198,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "도수치료 건보": {
+     "new": 14,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "아마스빈 폐점 번복": {
+     "new": 22,
+     "new_capped": false,
+     "total": 25,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "난임 식품 부당광고": {
+     "new": 63,
+     "new_capped": false,
+     "total": 348,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "평택 창고 붕괴 2명 사망": {
+     "new": 354,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "지하철 손도끼 위협": {
+     "new": 32,
+     "new_capped": false,
+     "total": 184,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "양산 조리원 침입 추행": {
+     "new": 68,
+     "new_capped": false,
+     "total": 102,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "선자령 추락 등산객 구조": {
+     "new": 55,
+     "new_capped": false,
+     "total": 40,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "서대문 화재 20대 구속": {
+     "new": 86,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 이불 추천": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "계란국 레시피": {
+     "new": 24,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "올리브영 세일": {
+     "new": 285,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "김장 김치": {
+     "new": 995,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "가습기 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "집밥 반찬": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "전기요금 절약": {
+     "new": 612,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "무선청소기 추천": {
+     "new": 560,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
