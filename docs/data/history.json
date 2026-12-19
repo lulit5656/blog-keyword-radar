@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T18:14:11+0900",
+ "updated_at": "2026-12-19T18:13:46+0900",
  "dates": {
   "2026-11-28": {
    "measured_at": "2026-11-28T19:41:10+0900",
@@ -8465,6 +8465,885 @@
     },
     "무선청소기 추천": {
      "new": 560,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 간식": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "전참시 강주은 600억 홈쇼핑": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "전참시 솔비 이규한 결혼 매니저": {
+     "new": 28,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "설경구 가능한 사랑 남우주연상": {
+     "new": 43,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "이창동 가능한 사랑 전도연 오스카": {
+     "new": 83,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "나 혼자 산다 김민 출연": {
+     "new": 116,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "차정원 결혼 후 화보": {
+     "new": 111,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "ZFN 05 경기 진행": {
+     "new": 723,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "정동윤 강지은 열애": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "두번째 시그널 6% 기록": {
+     "new": 227,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "게바라 홍보현 결혼": {
+     "new": 2,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "밴쿠버 MLS컵 우승": {
+     "new": 19,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "솔비 이규한 스냅 공개": {
+     "new": 162,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "천천히 강렬하게 공개": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "우리은행 BNK전 승리": {
+     "new": 234,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "엔비디아 투자 비결 공개": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "현대캐피탈 선두 탈환": {
+     "new": 50,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "BTS 재키 량 추모": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "우리은행 신용대출 한도 1000만원": {
+     "new": 514,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "연말 가계대출 절벽 주담대 축소": {
+     "new": 51,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "2026 연말정산 초등 학원비 세액공제": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "다자녀 보육수당 비과세 카드 공제한도": {
+     "new": 792,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "비트코인 미실현 손실": {
+     "new": 595,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "트럼프 무역적자 발언": {
+     "new": 273,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "건강기능식품 과다복용 부작용 사례": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "루테인 피부 변색 비타민C 권장량": {
+     "new": 5,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "RSV 바이러스 영유아 고령층 증상": {
+     "new": 145,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "질병청 50주차 독감 RSV 노로바이러스": {
+     "new": 5,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "여경 강제추행 항소심": {
+     "new": 51,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "카페 사장 성폭행 판결": {
+     "new": 23,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "대전 숙박시설 화재": {
+     "new": 330,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "쓰레기집 초등생 발견": {
+     "new": 10,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "홋카이도 7.4 지진": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "연세대 편입시험 적발": {
+     "new": 62,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "전국 강추위 눈 예보": {
+     "new": 48,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    }
+   }
+  },
+  "2026-12-19": {
+   "measured_at": "2026-12-19T18:13:46+0900",
+   "keywords": {
+    "전참시 강주은 600억 홈쇼핑": {
+     "new": 21,
+     "new_capped": false,
+     "total": 15,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "전참시 솔비 이규한 결혼 매니저": {
+     "new": 60,
+     "new_capped": false,
+     "total": 162,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "설경구 가능한 사랑 남우주연상": {
+     "new": 96,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "이창동 가능한 사랑 전도연 오스카": {
+     "new": 107,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "나 혼자 산다 김민 출연": {
+     "new": 296,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "차정원 결혼 후 화보": {
+     "new": 69,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "ZFN 05 경기 진행": {
+     "new": 383,
+     "new_capped": false,
+     "total": 260,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "정동윤 강지은 열애": {
+     "new": 55,
+     "new_capped": false,
+     "total": 57,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "두번째 시그널 6% 기록": {
+     "new": 94,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "게바라 홍보현 결혼": {
+     "new": 32,
+     "new_capped": false,
+     "total": 35,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "밴쿠버 MLS컵 우승": {
+     "new": 19,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "솔비 이규한 스냅 공개": {
+     "new": 86,
+     "new_capped": false,
+     "total": 664,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "천천히 강렬하게 공개": {
+     "new": 991,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "우리은행 BNK전 승리": {
+     "new": 170,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "엔비디아 투자 비결 공개": {
+     "new": 726,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "삼성 마타 영입": {
+     "new": 138,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "곽시양 유지애 결혼": {
+     "new": 4,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예계 결혼": {
+     "new": 725,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "아이돌 열애": {
+     "new": 42,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "드라마 종영": {
+     "new": 581,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "예능 시청률": {
+     "new": 520,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "배우 논란": {
+     "new": 624,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예인 이혼": {
+     "new": 228,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "걸그룹 컴백": {
+     "new": 48,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "결혼식 축가": {
+     "new": 381,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "현대캐피탈 선두 탈환": {
+     "new": 57,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "BTS 재키 량 추모": {
+     "new": 20,
+     "new_capped": false,
+     "total": 282,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "우리은행 신용대출 한도 1000만원": {
+     "new": 300,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "연말 가계대출 절벽 주담대 축소": {
+     "new": 43,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "2026 연말정산 초등 학원비 세액공제": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "다자녀 보육수당 비과세 카드 공제한도": {
+     "new": 366,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "비트코인 미실현 손실": {
+     "new": 349,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "트럼프 무역적자 발언": {
+     "new": 863,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "국민연금 보험료 지원": {
+     "new": 751,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "연말정산": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "종부세": {
+     "new": 361,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "청년도약계좌": {
+     "new": 168,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "비대면진료": {
+     "new": 149,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "근로장려금": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "주택청약": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "대출금리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "기초연금": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "건강기능식품 과다복용 부작용 사례": {
+     "new": 951,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "루테인 피부 변색 비타민C 권장량": {
+     "new": 1,
+     "new_capped": false,
+     "total": 364,
+     "total_capped": false,
+     "field": "건강",
+     "my": {}
+    },
+    "RSV 바이러스 영유아 고령층 증상": {
+     "new": 88,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "질병청 50주차 독감 RSV 노로바이러스": {
+     "new": 5,
+     "new_capped": false,
+     "total": 17,
+     "total_capped": false,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 예방접종": {
+     "new": 355,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 증상": {
+     "new": 543,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈압 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈당 낮추는 방법": {
+     "new": 305,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "불면증": {
+     "new": 583,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "단백질 섭취량": {
+     "new": 995,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "췌장암 초기증상": {
+     "new": 52,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "콜레스테롤 낮추는 음식": {
+     "new": 172,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "도수치료 건보": {
+     "new": 6,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "여경 강제추행 항소심": {
+     "new": 49,
+     "new_capped": false,
+     "total": 135,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "카페 사장 성폭행 판결": {
+     "new": 56,
+     "new_capped": false,
+     "total": 744,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "대전 숙박시설 화재": {
+     "new": 328,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "쓰레기집 초등생 발견": {
+     "new": 17,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "홋카이도 7.4 지진": {
+     "new": 179,
+     "new_capped": false,
+     "total": 681,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "연세대 편입시험 적발": {
+     "new": 55,
+     "new_capped": false,
+     "total": 361,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "전국 강추위 눈 예보": {
+     "new": 47,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 이불 추천": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "계란국 레시피": {
+     "new": 26,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "올리브영 세일": {
+     "new": 166,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "김장 김치": {
+     "new": 737,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "가습기 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "집밥 반찬": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "전기요금 절약": {
+     "new": 529,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "무선청소기 추천": {
+     "new": 718,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
