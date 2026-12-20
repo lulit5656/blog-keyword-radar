@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T18:13:46+0900",
+ "updated_at": "2026-12-20T18:18:08+0900",
  "dates": {
   "2026-11-28": {
    "measured_at": "2026-11-28T19:41:10+0900",
@@ -9344,6 +9344,826 @@
     },
     "무선청소기 추천": {
      "new": 718,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 간식": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "놀면 뭐하니 서울가요제 대상 로이킴": {
+     "new": 374,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "유노윤호 도훈 나를 돌아봐 시청률": {
+     "new": 104,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "핑계고 시상식 유재석 감사상 이성민": {
+     "new": 125,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "유재석 송혜교 변우석 아이유 헌사": {
+     "new": 9,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "제이미 체중 악플 고백": {
+     "new": 2,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "윤경호 핑계고 대상": {
+     "new": 208,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김호령 키움 영입": {
+     "new": 134,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "윤주모 어머니 김추월": {
+     "new": 6,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "장나라 거액 기부 조명": {
+     "new": 2,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "솔비 전참시 출연": {
+     "new": 58,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "박종훈 멜버른 입단": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김윤식 팬미팅 난투극": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김민 산불 진화 영상": {
+     "new": 100,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "삼성화재 3위 도약": {
+     "new": 9,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "연금저축 IRP 납입 마감 12월 31일": {
+     "new": 392,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "ISA 만기 연금전환 300만원 세액공제": {
+     "new": 567,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "12월 정기예금 특판 4%대 SC제일은행": {
+     "new": 250,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "지도농협 특판 적금 5.5% 우대조건": {
+     "new": 80,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "코스피 산타랠리 전망": {
+     "new": 300,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "실손보험료 인상 전망": {
+     "new": 388,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "60세 실업급여 증가": {
+     "new": 756,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "독감 후 폐렴 증상 열 재발": {
+     "new": 164,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "독감 합병증 폐렴 가래 2주": {
+     "new": 201,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "영양제 같이 먹으면 안되는 조합 식약처": {
+     "new": 380,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "철분 칼슘 커피 2시간 간격": {
+     "new": 124,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "연세대 시험 부정 의혹": {
+     "new": 208,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "성심당 취업 학과 경쟁": {
+     "new": 162,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "금정산 함박눈": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "일본 여성 왕위 논쟁": {
+     "new": 58,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "조문객 성폭행 시도 집유": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "밴스 극우파 연설 방해": {
+     "new": 1,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    }
+   }
+  },
+  "2026-12-20": {
+   "measured_at": "2026-12-20T18:18:08+0900",
+   "keywords": {
+    "놀면 뭐하니 서울가요제 대상 로이킴": {
+     "new": 388,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "유노윤호 도훈 나를 돌아봐 시청률": {
+     "new": 114,
+     "new_capped": false,
+     "total": 518,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "핑계고 시상식 유재석 감사상 이성민": {
+     "new": 467,
+     "new_capped": false,
+     "total": 283,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "유재석 송혜교 변우석 아이유 헌사": {
+     "new": 31,
+     "new_capped": false,
+     "total": 10,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "제이미 체중 악플 고백": {
+     "new": 13,
+     "new_capped": false,
+     "total": 17,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "윤경호 핑계고 대상": {
+     "new": 511,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "김호령 키움 영입": {
+     "new": 535,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "윤주모 어머니 김추월": {
+     "new": 75,
+     "new_capped": false,
+     "total": 81,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "장나라 거액 기부 조명": {
+     "new": 29,
+     "new_capped": false,
+     "total": 26,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "솔비 전참시 출연": {
+     "new": 73,
+     "new_capped": false,
+     "total": 422,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "박종훈 멜버른 입단": {
+     "new": 5,
+     "new_capped": false,
+     "total": 28,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "김윤식 팬미팅 난투극": {
+     "new": 150,
+     "new_capped": false,
+     "total": 153,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "김민 산불 진화 영상": {
+     "new": 66,
+     "new_capped": false,
+     "total": 322,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "삼성화재 3위 도약": {
+     "new": 15,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "곽시양 유지애 결혼": {
+     "new": 4,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예계 결혼": {
+     "new": 677,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "아이돌 열애": {
+     "new": 38,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "드라마 종영": {
+     "new": 489,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "예능 시청률": {
+     "new": 559,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "배우 논란": {
+     "new": 653,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예인 이혼": {
+     "new": 239,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "걸그룹 컴백": {
+     "new": 43,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "결혼식 축가": {
+     "new": 364,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연금저축 IRP 납입 마감 12월 31일": {
+     "new": 291,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "ISA 만기 연금전환 300만원 세액공제": {
+     "new": 458,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "12월 정기예금 특판 4%대 SC제일은행": {
+     "new": 142,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "지도농협 특판 적금 5.5% 우대조건": {
+     "new": 32,
+     "new_capped": false,
+     "total": 42,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "코스피 산타랠리 전망": {
+     "new": 380,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "실손보험료 인상 전망": {
+     "new": 546,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "60세 실업급여 증가": {
+     "new": 660,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "국민연금 보험료 지원": {
+     "new": 778,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "연말정산": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "종부세": {
+     "new": 337,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "청년도약계좌": {
+     "new": 144,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "비대면진료": {
+     "new": 323,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "근로장려금": {
+     "new": 725,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "주택청약": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "대출금리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "기초연금": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "독감 후 폐렴 증상 열 재발": {
+     "new": 101,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 합병증 폐렴 가래 2주": {
+     "new": 120,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "영양제 같이 먹으면 안되는 조합 식약처": {
+     "new": 330,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "철분 칼슘 커피 2시간 간격": {
+     "new": 86,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 예방접종": {
+     "new": 317,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 증상": {
+     "new": 495,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈압 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈당 낮추는 방법": {
+     "new": 255,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "불면증": {
+     "new": 509,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "단백질 섭취량": {
+     "new": 925,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "췌장암 초기증상": {
+     "new": 44,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "콜레스테롤 낮추는 음식": {
+     "new": 144,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "도수치료 건보": {
+     "new": 7,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "연세대 시험 부정 의혹": {
+     "new": 255,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "성심당 취업 학과 경쟁": {
+     "new": 163,
+     "new_capped": false,
+     "total": 240,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "금정산 함박눈": {
+     "new": 4,
+     "new_capped": false,
+     "total": 112,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "일본 여성 왕위 논쟁": {
+     "new": 42,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "조문객 성폭행 시도 집유": {
+     "new": 32,
+     "new_capped": false,
+     "total": 49,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "밴스 극우파 연설 방해": {
+     "new": 5,
+     "new_capped": false,
+     "total": 9,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 이불 추천": {
+     "new": 912,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "계란국 레시피": {
+     "new": 22,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "올리브영 세일": {
+     "new": 183,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "김장 김치": {
+     "new": 706,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "가습기 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "집밥 반찬": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "전기요금 절약": {
+     "new": 466,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "무선청소기 추천": {
+     "new": 491,
      "new_capped": false,
      "total": 1000,
      "total_capped": true,
