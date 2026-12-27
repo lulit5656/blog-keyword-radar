@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T18:14:54+0900",
+ "updated_at": "2026-12-27T18:13:34+0900",
  "dates": {
   "2026-11-28": {
    "measured_at": "2026-11-28T19:41:10+0900",
@@ -13687,6 +13687,294 @@
      "total_capped": true,
      "field": "리빙",
      "my": {}
+    },
+    "런닝맨 류현진 이대호": {
+     "new": 43,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "1박2일 야구선수 특집": {
+     "new": 34,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "런닝맨류현진이대호": {
+     "new": 43,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "1박2일야구특집": {
+     "new": 104,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "LG 박지훈 보상 지명": {
+     "new": 142,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "현대모비스 SK 제압": {
+     "new": 318,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "엄지성 공격포인트 행진": {
+     "new": 112,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "벤 싱글맘 일상": {
+     "new": 1,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "김영희 KBS 대상 수상": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "서인영 재혼식 공개": {
+     "new": 401,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "구준엽 서희원 집 매각": {
+     "new": 8,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "안드레예바 더 식스 우승": {
+     "new": 122,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "연예",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "연금저축 IRP 납입 마감": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "연금저축 600만 IRP 300만": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "연금저축IRP납입마감": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "연금저축IRP세액공제": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "종신보험 불완전판매 경고": {
+     "new": 8,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "부동산 상위 1% 기준": {
+     "new": 527,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "SK하이닉스 HBM4E 양산": {
+     "new": 216,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "이삭토스트 매출 급증": {
+     "new": 35,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "서울 고가 아파트값 하락": {
+     "new": 1000,
+     "new_capped": true,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "아파트 종이팩 분리배출": {
+     "new": 115,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "삼성전자 배당락 전망": {
+     "new": 647,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "경제",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "노로바이러스 증상": {
+     "new": 534,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "노로바이러스 전염 기간": {
+     "new": 173,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "노로바이러스증상": {
+     "new": 534,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "노로바이러스전염기간": {
+     "new": 577,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "건강",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "홋카이도 폭설 결항": {
+     "new": 25,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "조석래 사망 의혹 내사": {
+     "new": 44,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "여의도 교복 행진": {
+     "new": 187,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "캄보디아 공무원 구금": {
+     "new": 0,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
+    },
+    "장흥 삼남매 참변 애도": {
+     "new": 135,
+     "new_capped": false,
+     "total": null,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {},
+     "backfilled_from_today": true
     }
    }
   },
@@ -14307,6 +14595,555 @@
     }
    },
    "note": "오늘 실행에서 역산한 어제 새 글 수"
+  },
+  "2026-12-27": {
+   "measured_at": "2026-12-27T18:13:34+0900",
+   "keywords": {
+    "런닝맨 류현진 이대호": {
+     "new": 108,
+     "new_capped": false,
+     "total": 470,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "1박2일 야구선수 특집": {
+     "new": 72,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "런닝맨류현진이대호": {
+     "new": 108,
+     "new_capped": false,
+     "total": 470,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "1박2일야구특집": {
+     "new": 166,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "LG 박지훈 보상 지명": {
+     "new": 309,
+     "new_capped": false,
+     "total": 346,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "현대모비스 SK 제압": {
+     "new": 229,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "엄지성 공격포인트 행진": {
+     "new": 128,
+     "new_capped": false,
+     "total": 357,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "벤 싱글맘 일상": {
+     "new": 1,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "김영희 KBS 대상 수상": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "서인영 재혼식 공개": {
+     "new": 350,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "구준엽 서희원 집 매각": {
+     "new": 121,
+     "new_capped": false,
+     "total": 205,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "안드레예바 더 식스 우승": {
+     "new": 125,
+     "new_capped": false,
+     "total": 428,
+     "total_capped": false,
+     "field": "연예",
+     "my": {}
+    },
+    "곽시양 유지애 결혼": {
+     "new": 6,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예계 결혼": {
+     "new": 760,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "아이돌 열애": {
+     "new": 33,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "드라마 종영": {
+     "new": 439,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "예능 시청률": {
+     "new": 844,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "배우 논란": {
+     "new": 434,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연예인 이혼": {
+     "new": 406,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "걸그룹 컴백": {
+     "new": 53,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "결혼식 축가": {
+     "new": 681,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "연예",
+     "my": {}
+    },
+    "연금저축 IRP 납입 마감": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "연금저축 600만 IRP 300만": {
+     "new": 979,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "연금저축IRP납입마감": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "연금저축IRP세액공제": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "종신보험 불완전판매 경고": {
+     "new": 36,
+     "new_capped": false,
+     "total": 887,
+     "total_capped": false,
+     "field": "경제",
+     "my": {}
+    },
+    "부동산 상위 1% 기준": {
+     "new": 522,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "SK하이닉스 HBM4E 양산": {
+     "new": 482,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "이삭토스트 매출 급증": {
+     "new": 137,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "서울 고가 아파트값 하락": {
+     "new": 841,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "아파트 종이팩 분리배출": {
+     "new": 164,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "삼성전자 배당락 전망": {
+     "new": 596,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "국민연금 보험료 지원": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "연말정산": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "종부세": {
+     "new": 340,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "청년도약계좌": {
+     "new": 211,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "비대면진료": {
+     "new": 260,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "근로장려금": {
+     "new": 638,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "주택청약": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "대출금리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "기초연금": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "경제",
+     "my": {}
+    },
+    "노로바이러스 증상": {
+     "new": 392,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "노로바이러스 전염 기간": {
+     "new": 162,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "노로바이러스증상": {
+     "new": 393,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "노로바이러스전염기간": {
+     "new": 442,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 예방접종": {
+     "new": 247,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "독감 증상": {
+     "new": 436,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈압 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "혈당 낮추는 방법": {
+     "new": 272,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "불면증": {
+     "new": 487,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "단백질 섭취량": {
+     "new": 895,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "췌장암 초기증상": {
+     "new": 44,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "콜레스테롤 낮추는 음식": {
+     "new": 149,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "도수치료 건보": {
+     "new": 5,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "건강",
+     "my": {}
+    },
+    "홋카이도 폭설 결항": {
+     "new": 57,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "조석래 사망 의혹 내사": {
+     "new": 59,
+     "new_capped": false,
+     "total": 20,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "여의도 교복 행진": {
+     "new": 334,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "캄보디아 공무원 구금": {
+     "new": 18,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "장흥 삼남매 참변 애도": {
+     "new": 87,
+     "new_capped": false,
+     "total": 54,
+     "total_capped": false,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 이불 추천": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "계란국 레시피": {
+     "new": 21,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "올리브영 세일": {
+     "new": 128,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "김장 김치": {
+     "new": 670,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "가습기 관리": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "집밥 반찬": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "전기요금 절약": {
+     "new": 541,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "무선청소기 추천": {
+     "new": 758,
+     "new_capped": false,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    },
+    "겨울 간식": {
+     "new": 1000,
+     "new_capped": true,
+     "total": 1000,
+     "total_capped": true,
+     "field": "리빙",
+     "my": {}
+    }
+   }
   }
  }
 }
